@@ -1,0 +1,30 @@
+<template>
+<style>
+@font-face{font-family:"Inter";font-weight:400;font-style:normal;src:url("assets/fonts/inter-latin-400-normal.woff2") format("woff2");}
+@font-face{font-family:"Inter";font-weight:700;font-style:normal;src:url("assets/fonts/inter-latin-700-normal.woff2") format("woff2");}
+@font-face{font-family:"Inter";font-weight:800;font-style:normal;src:url("assets/fonts/inter-latin-800-normal.woff2") format("woff2");}
+@font-face{font-family:"Inter";font-weight:900;font-style:normal;src:url("assets/fonts/inter-latin-900-normal.woff2") format("woff2");}
+@font-face{font-family:"Playfair Display";font-weight:600;font-style:italic;src:url("assets/fonts/playfair-display-latin-600-italic.woff2") format("woff2");}
+@font-face{font-family:"Playfair Display";font-weight:700;font-style:italic;src:url("assets/fonts/playfair-display-latin-700-italic.woff2") format("woff2");}
+@font-face{font-family:"Playfair Display";font-weight:700;font-style:normal;src:url("assets/fonts/playfair-display-latin-700-normal.woff2") format("woff2");}
+@font-face{font-family:"Playfair Display";font-weight:900;font-style:normal;src:url("assets/fonts/playfair-display-latin-900-normal.woff2") format("woff2");}
+@font-face{font-family:"Space Mono";font-weight:400;font-style:normal;src:url("assets/fonts/space-mono-latin-400-normal.woff2") format("woff2");}
+@font-face{font-family:"Space Mono";font-weight:700;font-style:normal;src:url("assets/fonts/space-mono-latin-700-normal.woff2") format("woff2");}
+#root{position:absolute;inset:0;pointer-events:none}
+#wm{position:absolute;top:296px;left:0;right:0;text-align:center;font:700 28px "Space Mono",monospace;letter-spacing:.06em;color:#1A1A1A;opacity:.55}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(60,45,20,.28) 100%)}
+#grain{position:absolute;inset:0;mix-blend-mode:multiply;opacity:.16}
+</style>
+<div id="root" data-composition-id="overlay" data-width="1080" data-height="1920" data-layout-ignore>
+  <div id="wm">@jasmerah1946</div>
+  <div id="vig"></div>
+  <svg id="grain" width="1080" height="1920"><filter id="gr"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="1080" height="1920" filter="url(#gr)"/></svg>
+</div>
+<script>
+(()=>{
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#wm",{opacity:0.55},{opacity:0.55,duration:90},0);
+window.__timelines["overlay"] = tl;
+})();
+</script>
+</template>

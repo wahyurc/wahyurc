@@ -1,0 +1,1710 @@
+{
+ "meta": {
+  "title": "Kerajaan Amarasi dan Raja-Raja di Timor",
+  "handle": "@jasmerah1946",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration": 90,
+  "vo": "audio/vo-amarasi.wav",
+  "bed": "audio/bed-music-sfx.wav",
+  "safe": {
+   "top": 288,
+   "bottom": 1248,
+   "left": 120,
+   "right": 888,
+   "rightLow": 780,
+   "lowFrom": 840
+  }
+ },
+ "captions": [
+  {
+   "t": "1751.",
+   "s": 0.8,
+   "e": 2.0
+  },
+  {
+   "t": "Di Banteo–Pahluman,",
+   "s": 2.74,
+   "e": 4.6
+  },
+  {
+   "t": "pasukan Amarasi berhadapan dengan Belanda.",
+   "s": 4.86,
+   "e": 7.3
+  },
+  {
+   "t": "Sebuah titik balik.",
+   "s": 7.94,
+   "e": 9.5
+  },
+  {
+   "t": "Di barat daya Pulau Timor,",
+   "s": 10.42,
+   "e": 12.3
+  },
+  {
+   "t": "Amarasi dipimpin para usif.",
+   "s": 12.6,
+   "e": 14.6
+  },
+  {
+   "t": "Salah satu kisah asal-usul",
+   "s": 15.04,
+   "e": 16.75
+  },
+  {
+   "t": "yang diwariskan turun-temurun",
+   "s": 16.8,
+   "e": 18.2
+  },
+  {
+   "t": "menyebut bayi bernama Nai Rasi",
+   "s": 18.26,
+   "e": 21.0
+  },
+  {
+   "t": "ditemukan di bawah pohon rasi.",
+   "s": 21.12,
+   "e": 23.1
+  },
+  {
+   "t": "Pusat kerajaan kemudian berpindah",
+   "s": 23.78,
+   "e": 25.6
+  },
+  {
+   "t": "antara Baun, Buraen, dan Oekabiti.",
+   "s": 25.66,
+   "e": 28.6
+  },
+  {
+   "t": "Amarasi bukan satu-satunya pusat kuasa.",
+   "s": 29.16,
+   "e": 31.5
+  },
+  {
+   "t": "Sonbai, Amanuban, Amanatun,",
+   "s": 31.82,
+   "e": 34.7
+  },
+  {
+   "t": "dan kerajaan lain menjaga wilayah",
+   "s": 34.74,
+   "e": 36.4
+  },
+  {
+   "t": "serta aliansinya.",
+   "s": 36.44,
+   "e": 37.9
+  },
+  {
+   "t": "Jalur perdagangan kayu cendana",
+   "s": 38.36,
+   "e": 39.98
+  },
+  {
+   "t": "menghubungkan kawasan pesisir dan pedalaman.",
+   "s": 40.0,
+   "e": 42.7
+  },
+  {
+   "t": "Sejak VOC bertapak di Kupang,",
+   "s": 43.2,
+   "e": 45.3
+  },
+  {
+   "t": "ketegangan politik meningkat.",
+   "s": 45.38,
+   "e": 46.9
+  },
+  {
+   "t": "Pada 1749,",
+   "s": 47.46,
+   "e": 49.9
+  },
+  {
+   "t": "Perang Penfui mengguncang Timor.",
+   "s": 50.02,
+   "e": 52.2
+  },
+  {
+   "t": "Dua tahun kemudian,",
+   "s": 52.8,
+   "e": 54.2
+  },
+  {
+   "t": "pasukan Raja Don Alfonso",
+   "s": 54.3,
+   "e": 55.62
+  },
+  {
+   "t": "kalah di Pahluman.",
+   "s": 55.68,
+   "e": 57.0
+  },
+  {
+   "t": "Namun perlawanan terus berlanjut.",
+   "s": 57.24,
+   "e": 59.4
+  },
+  {
+   "t": "Pada 1926 hingga 1951,",
+   "s": 60.08,
+   "e": 64.0
+  },
+  {
+   "t": "Hendrik Arnold Koroh memimpin Amarasi",
+   "s": 64.26,
+   "e": 66.48
+  },
+  {
+   "t": "dan ikut memperjuangkan kemerdekaan Indonesia.",
+   "s": 66.52,
+   "e": 69.5
+  },
+  {
+   "t": "Namun, status swapraja akhirnya dihapus;",
+   "s": 69.8,
+   "e": 73.0
+  },
+  {
+   "t": "warisan para usif tetap hidup",
+   "s": 73.24,
+   "e": 74.74
+  },
+  {
+   "t": "dalam adat dan ingatan masyarakat Amarasi",
+   "s": 74.78,
+   "e": 76.9
+  },
+  {
+   "t": "hingga kini.",
+   "s": 76.94,
+   "e": 78.6
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s01-hook",
+   "start": 0,
+   "end": 3.1,
+   "transition": "cut",
+   "elements": [
+    {
+     "type": "kicker",
+     "text": "PULAU TIMOR · ABAD KE-18",
+     "x": 134,
+     "y": 352,
+     "at": 0
+    },
+    {
+     "type": "year",
+     "text": "1751",
+     "x": 540,
+     "y": 600,
+     "size": 330,
+     "at": 0,
+     "hl": 0.75,
+     "instant": true
+    }
+   ]
+  },
+  {
+   "id": "s02-pertempuran",
+   "start": 2.7,
+   "end": 10.4,
+   "transition": "up",
+   "elements": [
+    {
+     "type": "kicker",
+     "text": "PERTEMPURAN · 1751",
+     "x": 134,
+     "y": 352,
+     "at": 2.9
+    },
+    {
+     "type": "headline",
+     "x": 134,
+     "y": 404,
+     "w": 754,
+     "size": 84,
+     "at": 2.9,
+     "lines": [
+      [
+       {
+        "t": "Banteo–",
+        "at": 3.0,
+        "hl": 3.12
+       }
+      ],
+      [
+       {
+        "t": "Pahluman",
+        "at": 3.7,
+        "hl": 3.84
+       }
+      ],
+      [
+       {
+        "t": "Amarasi",
+        "at": 5.1,
+        "color": "brick"
+       },
+       {
+        "t": " vs ",
+        "at": 6.3
+       },
+       {
+        "t": "Belanda",
+        "at": 6.6
+       }
+      ]
+     ]
+    },
+    {
+     "type": "photo",
+     "src": "img/gravur-pertempuran.jpg",
+     "x": 70,
+     "y": 700,
+     "w": 940,
+     "h": 400,
+     "rot": -1.5,
+     "at": 3.0,
+     "kb": {
+      "s0": 1.05,
+      "s1": 1.2,
+      "ox": 45,
+      "oy": 55
+     },
+     "filter": "bw",
+     "depth": 1,
+     "label": {
+      "kind": "ilustrasi",
+      "text": "Gravur pertempuran, abad ke-18"
+     }
+    },
+    {
+     "type": "circle",
+     "cx": 560,
+     "cy": 900,
+     "rx": 190,
+     "ry": 120,
+     "at": 5.2,
+     "dur": 0.7,
+     "color": "brick"
+    },
+    {
+     "type": "stamp",
+     "text": "TITIK BALIK",
+     "x": 700,
+     "y": 1010,
+     "rot": -8,
+     "size": 58,
+     "at": 7.94,
+     "color": "brick"
+    }
+   ]
+  },
+  {
+   "id": "s03-peta",
+   "start": 10.0,
+   "end": 12.9,
+   "transition": "left",
+   "elements": [
+    {
+     "type": "kicker",
+     "text": "GEOGRAFI",
+     "x": 134,
+     "y": 352,
+     "at": 10.2
+    },
+    {
+     "type": "headline",
+     "x": 134,
+     "y": 404,
+     "w": 754,
+     "size": 88,
+     "at": 10.2,
+     "lines": [
+      [
+       {
+        "t": "Barat daya",
+        "at": 10.4,
+        "hl": 10.68
+       }
+      ],
+      [
+       {
+        "t": "Pulau Timor",
+        "at": 11.4
+       }
+      ]
+     ]
+    },
+    {
+     "type": "map",
+     "src": "img/peta-timor-flinders-1803.jpg",
+     "iw": 1220,
+     "ih": 836,
+     "x": 40,
+     "y": 620,
+     "w": 1000,
+     "h": 470,
+     "rot": 0.8,
+     "at": 10.1,
+     "cam": [
+      {
+       "t": 10.1,
+       "cx": 610,
+       "cy": 418,
+       "s": 0.85
+      },
+      {
+       "t": 11.6,
+       "cx": 565,
+       "cy": 395,
+       "s": 2.6
+      }
+     ],
+     "label": {
+      "kind": "arsip",
+      "text": "Peta Timor, M. Flinders 1803"
+     },
+     "marks": [
+      {
+       "type": "pin",
+       "x": 513,
+       "y": 362,
+       "label": "Kupang",
+       "side": "left",
+       "at": 11.5
+      },
+      {
+       "type": "circle",
+       "cx": 590,
+       "cy": 403,
+       "rx": 42,
+       "ry": 26,
+       "at": 11.7,
+       "dur": 0.6,
+       "color": "brick"
+      },
+      {
+       "type": "maplabel",
+       "x": 590,
+       "y": 446,
+       "text": "BARAT DAYA TIMOR",
+       "at": 12.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s04-usif",
+   "start": 12.5,
+   "end": 15.3,
+   "transition": "up",
+   "elements": [
+    {
+     "type": "kicker",
+     "text": "AMARASI",
+     "x": 134,
+     "y": 352,
+     "at": 12.6
+    },
+    {
+     "type": "headline",
+     "x": 134,
+     "y": 404,
+     "w": 754,
+     "size": 96,
+     "at": 12.6,
+     "lines": [
+      [
+       {
+        "t": "Dipimpin para",
+        "at": 12.7
+       }
+      ],
+      [
+       {
+        "t": "usif",
+        "at": 13.6,
+        "hl": 13.76
+       }
+      ]
+     ]
+    },
+    {
+     "type": "photo",
+     "src": "img/raja-amarasi-prajurit.jpg",
+     "x": 60,
+     "y": 650,
+     "w": 960,
+     "h": 440,
+     "rot": 1.2,
+     "at": 12.6,
+     "kb": {
+      "s0": 1.0,
+      "s1": 1.1,
+      "ox": 60,
+      "oy": 40
+     },
+     "filter": "bw",
+     "depth": 1,
+     "label": {
+      "kind": "arsip",
+      "text": "Raja Amarasi & prajurit, sebelum 1910 · Wereldmuseum"
+     }
+    },
+    {
+     "type": "lowerthird",
+     "title": "USIF",
+     "sub": "sebutan raja/penguasa dalam bahasa Dawan",
+     "x": 134,
+     "y": 940,
+     "w": 646,
+     "at": 13.9
+    }
+   ]
+  },
+  {
+   "id": "s05-nai-rasi",
+   "start": 15.0,
+   "end": 23.6,
+   "transition": "right",
+   "elements": [
+    {
+     "type": "kicker",
+     "text": "KISAH ASAL-USUL",
+     "x": 134,
+     "y": 352,
+     "at": 15.1
+    },
+    {
+     "type": "headline",
+     "x": 134,
+     "y": 404,
+     "w": 754,
+     "size": 88,
+     "at": 15.1,
+     "out": 18.2,
+     "lines": [
+      [
+       {
+        "t": "Kisah",
+        "at": 15.2
+       }
+      ],
+      [
+       {
+        "t": "asal-usul",
+        "at": 16.0,
+        "hl": 16.12
+       }
+      ]
+     ]
+    },
+    {
+     "type": "headline",
+     "x": 134,
+     "y": 404,
+     "w": 754,
+     "size": 88,
+     "at": 18.25,
+     "lines": [
+      [
+       {
+        "t": "Bayi bernama",
+        "at": 18.3
+       }
+      ],
+      [
+       {
+        "t": "Nai Rasi",
+        "at": 19.85,
+        "hl": 19.94,
+        "color": "brick"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "photo",
+     "src": "img/gravur-makam-raja-taybeno.jpg",
+     "x": 90,
+     "y": 640,
+     "w": 900,
+     "h": 450,
+     "rot": -1,
+     "at": 15.2,
+     "kb": {
+      "s0": 1.35,
+      "s1": 1.6,
+      "ox": 50,
+      "oy": 28
+     },
+     "filter": "sepia",
+     "depth": 1,
+     "label": {
+      "kind": "ilustrasi",
+      "text": "Lanskap Timor, gravur 1820-an"
+     }
+    },
+    {
+     "type": "stamp",
+     "text": "TRADISI LISAN",
+     "x": 330,
+     "y": 1035,
+     "rot": -6,
+     "size": 40,
+     "at": 15.6,
+     "color": "brick"
+    },
+    {
+     "type": "circle",
+     "cx": 520,
+     "cy": 830,
+     "rx": 150,
+     "ry": 170,
+     "at": 21.6,
+     "dur": 0.7,
+     "color": "yellow"
+    },
+    {
+     "type": "tag",
+     "text": "pohon rasi",
+     "x": 690,
+     "y": 960,
+     "at": 22.0
+    }
+   ]
+  },
+  {
+   "id": "s06-pusat",
+   "start": 23.4,
+   "end": 29.1,
+   "transition": "up",
+   "elements": [
+    {
+     "type": "kicker",
+     "text": "PUSAT KERAJAAN",
+     "x": 134,
+     "y": 352,
+     "at": 23.6
+    },
+    {
+     "type": "headline",
+     "x": 134,
+     "y": 404,
+     "w": 754,
+     "size": 88,
+     "at": 23.6,
+     "lines": [
+      [
+       {
+        "t": "Pusat kerajaan",
+        "at": 23.75
+       }
+      ],
+      [
+       {
+        "t": "berpindah",
+        "at": 24.95,
+        "hl": 25.06
+       }
+      ]
+     ]
+    },
+    {
+     "type": "card",
+     "x": 80,
+     "y": 640,
+     "w": 920,
+     "h": 450,
+     "rot": 0.6,
+     "at": 23.7,
+     "tone": "map",
+     "label": {
+      "kind": "skema",
+      "text": "Peta skematis · tanpa skala"
+     }
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       300,
+       840
+      ],
+      [
+       530,
+       1015
+      ]
+     ],
+     "at": 26.5,
+     "dur": 0.5,
+     "dash": true,
+     "color": "ink"
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       530,
+       1015
+      ],
+      [
+       760,
+       850
+      ]
+     ],
+     "at": 27.25,
+     "dur": 0.5,
+     "dash": true,
+     "color": "ink"
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       760,
+       850
+      ],
+      [
+       300,
+       840
+      ]
+     ],
+     "at": 27.9,
+     "dur": 0.6,
+     "dash": true,
+     "color": "ink"
+    },
+    {
+     "type": "node",
+     "x": 300,
+     "y": 840,
+     "text": "Baun",
+     "at": 26.0
+    },
+    {
+     "type": "node",
+     "x": 530,
+     "y": 1015,
+     "text": "Buraen",
+     "at": 26.78
+    },
+    {
+     "type": "node",
+     "x": 760,
+     "y": 850,
+     "text": "Oekabiti",
+     "at": 27.54
+    },
+    {
+     "type": "compass",
+     "x": 905,
+     "y": 1020,
+     "at": 24.2
+    }
+   ]
+  },
+  {
+   "id": "s07-pusat-kuasa",
+   "start": 28.9,
+   "end": 31.9,
+   "transition": "left",
+   "elements": [
+    {
+     "type": "kicker",
+     "text": "KERAJAAN DI TIMOR",
+     "x": 134,
+     "y": 352,
+     "at": 29.0
+    },
+    {
+     "type": "headline",
+     "x": 134,
+     "y": 404,
+     "w": 754,
+     "size": 80,
+     "at": 29.0,
+     "lines": [
+      [
+       {
+        "t": "Bukan",
+        "at": 29.6
+       }
+      ],
+      [
+       {
+        "t": "satu-satunya",
+        "at": 29.75,
+        "hl": 29.85
+       }
+      ],
+      [
+       {
+        "t": "pusat kuasa",
+        "at": 30.35
+       }
+      ]
+     ]
+    },
+    {
+     "type": "photo",
+     "src": "img/bangsawan-hiasan-koin.jpg",
+     "x": 80,
+     "y": 700,
+     "w": 450,
+     "h": 390,
+     "rot": -2.5,
+     "at": 29.1,
+     "kb": {
+      "s0": 1.05,
+      "s1": 1.15,
+      "ox": 50,
+      "oy": 30
+     },
+     "filter": "bw",
+     "depth": 1.2,
+     "label": {
+      "kind": "arsip",
+      "text": "Bangsawan Timor"
+     }
+    },
+    {
+     "type": "photo",
+     "src": "img/raja-duduk-pejabat-belanda.jpg",
+     "x": 560,
+     "y": 680,
+     "w": 440,
+     "h": 410,
+     "rot": 2,
+     "at": 29.4,
+     "kb": {
+      "s0": 1.0,
+      "s1": 1.1,
+      "ox": 50,
+      "oy": 35
+     },
+     "filter": "bw",
+     "depth": 0.7,
+     "label": {
+      "kind": "arsip",
+      "text": "Raja & pejabat Belanda"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s08-aliansi",
+   "start": 31.6,
+   "end": 38.2,
+   "transition": "up",
+   "elements": [
+    {
+     "type": "photo",
+     "src": "img/peta-residentie-timor-1860.jpg",
+     "x": 40,
+     "y": 430,
+     "w": 1000,
+     "h": 680,
+     "rot": 0,
+     "at": 31.6,
+     "kb": {
+      "s0": 1.1,
+      "s1": 1.2,
+      "ox": 40,
+      "oy": 55
+     },
+     "filter": "faded",
+     "depth": 0.3,
+     "plain": true,
+     "label": {
+      "kind": "arsip",
+      "text": "Latar: peta Residentie Timor, 1860"
+     }
+    },
+    {
+     "type": "kicker",
+     "text": "PUSAT-PUSAT KUASA",
+     "x": 134,
+     "y": 352,
+     "at": 31.7
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       460,
+       700
+      ],
+      [
+       290,
+       520
+      ]
+     ],
+     "at": 31.82,
+     "dur": 0.45,
+     "color": "brick"
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       460,
+       700
+      ],
+      [
+       680,
+       560
+      ]
+     ],
+     "at": 32.82,
+     "dur": 0.45,
+     "color": "brick"
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       460,
+       700
+      ],
+      [
+       610,
+       880
+      ]
+     ],
+     "at": 33.7,
+     "dur": 0.45,
+     "color": "brick"
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       460,
+       700
+      ],
+      [
+       270,
+       870
+      ]
+     ],
+     "at": 34.74,
+     "dur": 0.45,
+     "color": "brick",
+     "dash": true
+    },
+    {
+     "type": "node",
+     "x": 460,
+     "y": 700,
+     "text": "AMARASI",
+     "at": 31.7,
+     "primary": true
+    },
+    {
+     "type": "node",
+     "x": 290,
+     "y": 520,
+     "text": "SONBAI",
+     "at": 31.82,
+     "chip": true
+    },
+    {
+     "type": "node",
+     "x": 680,
+     "y": 560,
+     "text": "AMANUBAN",
+     "at": 32.82,
+     "chip": true
+    },
+    {
+     "type": "node",
+     "x": 610,
+     "y": 880,
+     "text": "AMANATUN",
+     "at": 33.7,
+     "chip": true
+    },
+    {
+     "type": "node",
+     "x": 270,
+     "y": 870,
+     "text": "& lainnya",
+     "at": 34.74,
+     "chip": true,
+     "minor": true
+    },
+    {
+     "type": "headline",
+     "x": 134,
+     "y": 985,
+     "w": 646,
+     "size": 54,
+     "at": 35.4,
+     "lines": [
+      [
+       {
+        "t": "wilayah",
+        "at": 35.5,
+        "hl": 35.88
+       },
+       {
+        "t": " & ",
+        "at": 36.4
+       },
+       {
+        "t": "aliansi",
+        "at": 36.6,
+        "hl": 36.82
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s09-cendana",
+   "start": 37.9,
+   "end": 43.2,
+   "transition": "right",
+   "elements": [
+    {
+     "type": "kicker",
+     "text": "JALUR DAGANG",
+     "x": 134,
+     "y": 352,
+     "at": 38.1
+    },
+    {
+     "type": "headline",
+     "x": 134,
+     "y": 404,
+     "w": 754,
+     "size": 88,
+     "at": 38.1,
+     "lines": [
+      [
+       {
+        "t": "Jalur",
+        "at": 38.3
+       }
+      ],
+      [
+       {
+        "t": "kayu cendana",
+        "at": 39.4,
+        "hl": 39.58
+       }
+      ]
+     ]
+    },
+    {
+     "type": "map",
+     "src": "img/peta-timor-flinders-1803.jpg",
+     "iw": 1220,
+     "ih": 836,
+     "x": 40,
+     "y": 620,
+     "w": 1000,
+     "h": 470,
+     "rot": -0.8,
+     "at": 38.0,
+     "cam": [
+      {
+       "t": 38.0,
+       "cx": 540,
+       "cy": 395,
+       "s": 2.5
+      },
+      {
+       "t": 43.2,
+       "cx": 585,
+       "cy": 352,
+       "s": 2.15
+      }
+     ],
+     "label": {
+      "kind": "arsip",
+      "text": "Peta Timor, M. Flinders 1803"
+     },
+     "marks": [
+      {
+       "type": "route",
+       "points": [
+        [
+         505,
+         368
+        ],
+        [
+         540,
+         352
+        ],
+        [
+         585,
+         338
+        ],
+        [
+         640,
+         318
+        ]
+       ],
+       "at": 39.6,
+       "dur": 1.8,
+       "color": "brick"
+      },
+      {
+       "type": "maplabel",
+       "x": 502,
+       "y": 395,
+       "text": "PESISIR",
+       "at": 41.08
+      },
+      {
+       "type": "maplabel",
+       "x": 645,
+       "y": 300,
+       "text": "PEDALAMAN",
+       "at": 41.78
+      }
+     ]
+    },
+    {
+     "type": "photo",
+     "src": "img/gravur-kapal-pelabuhan.jpg",
+     "x": 560,
+     "y": 820,
+     "w": 420,
+     "h": 250,
+     "rot": 3.5,
+     "at": 38.6,
+     "kb": {
+      "s0": 1.0,
+      "s1": 1.12,
+      "ox": 70,
+      "oy": 50
+     },
+     "filter": "sepia",
+     "depth": 1.5,
+     "tape": true,
+     "label": {
+      "kind": "ilustrasi",
+      "text": "Kapal dagang"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s10-voc",
+   "start": 43.0,
+   "end": 47.3,
+   "transition": "up",
+   "elements": [
+    {
+     "type": "kicker",
+     "text": "KOMPENI DI TIMOR",
+     "x": 134,
+     "y": 352,
+     "at": 43.1
+    },
+    {
+     "type": "headline",
+     "x": 134,
+     "y": 404,
+     "w": 754,
+     "size": 100,
+     "at": 43.1,
+     "lines": [
+      [
+       {
+        "t": "VOC",
+        "at": 43.5,
+        "hl": 43.66
+       },
+       {
+        "t": " di",
+        "at": 44.4
+       }
+      ],
+      [
+       {
+        "t": "Kupang",
+        "at": 44.55,
+        "hl": 44.62
+       }
+      ]
+     ]
+    },
+    {
+     "type": "photo",
+     "src": "img/gravur-reede-batavia.jpg",
+     "x": 50,
+     "y": 660,
+     "w": 980,
+     "h": 430,
+     "rot": -1,
+     "at": 43.1,
+     "kb": {
+      "s0": 1.08,
+      "s1": 1.22,
+      "ox": 70,
+      "oy": 50
+     },
+     "filter": "sepia",
+     "depth": 1,
+     "label": {
+      "kind": "ilustrasi",
+      "text": "Kapal VOC, “De Reede van Batavia”"
+     }
+    },
+    {
+     "type": "stamp",
+     "text": "KETEGANGAN",
+     "x": 700,
+     "y": 1000,
+     "rot": -6,
+     "size": 54,
+     "at": 45.38,
+     "color": "brick"
+    }
+   ]
+  },
+  {
+   "id": "s11-penfui",
+   "start": 47.1,
+   "end": 52.7,
+   "transition": "left",
+   "elements": [
+    {
+     "type": "kicker",
+     "text": "KONFLIK DENGAN VOC",
+     "x": 134,
+     "y": 352,
+     "at": 47.2
+    },
+    {
+     "type": "headline",
+     "x": 134,
+     "y": 404,
+     "w": 754,
+     "size": 72,
+     "at": 50.6,
+     "lines": [
+      [
+       {
+        "t": "mengguncang",
+        "at": 50.7,
+        "hl": 50.75
+       },
+       {
+        "t": " Timor",
+        "at": 51.3
+       }
+      ]
+     ]
+    },
+    {
+     "type": "card",
+     "x": 90,
+     "y": 530,
+     "w": 900,
+     "h": 570,
+     "rot": -1.2,
+     "at": 47.2,
+     "tone": "news"
+    },
+    {
+     "type": "text",
+     "text": "— CATATAN PERISTIWA —",
+     "x": 140,
+     "y": 562,
+     "w": 800,
+     "size": 28,
+     "font": "mono",
+     "align": "center",
+     "at": 47.3
+    },
+    {
+     "type": "year",
+     "text": "1749",
+     "x": 540,
+     "y": 720,
+     "size": 210,
+     "at": 47.6,
+     "hl": 47.9
+    },
+    {
+     "type": "text",
+     "text": "PERANG PENFUI",
+     "x": 140,
+     "y": 830,
+     "w": 800,
+     "size": 76,
+     "font": "serifBold",
+     "align": "center",
+     "at": 50.02
+    },
+    {
+     "type": "photo",
+     "src": "img/gravur-pertempuran-crop.jpg",
+     "x": 150,
+     "y": 930,
+     "w": 780,
+     "h": 150,
+     "rot": 0,
+     "at": 50.3,
+     "kb": {
+      "s0": 1.0,
+      "s1": 1.08,
+      "ox": 50,
+      "oy": 55
+     },
+     "filter": "bw",
+     "plain": true,
+     "label": {
+      "kind": "ilustrasi",
+      "text": "Gravur konflik"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s12-pahluman",
+   "start": 52.5,
+   "end": 59.9,
+   "transition": "up",
+   "elements": [
+    {
+     "type": "kicker",
+     "text": "DUA TAHUN KEMUDIAN",
+     "x": 134,
+     "y": 352,
+     "at": 52.6
+    },
+    {
+     "type": "year",
+     "text": "1751",
+     "x": 540,
+     "y": 520,
+     "size": 230,
+     "at": 52.8,
+     "hl": 53.1,
+     "out": 57.15
+    },
+    {
+     "type": "headline",
+     "x": 134,
+     "y": 404,
+     "w": 754,
+     "size": 86,
+     "at": 57.2,
+     "lines": [
+      [
+       {
+        "t": "Perlawanan",
+        "at": 57.25
+       }
+      ],
+      [
+       {
+        "t": "terus berlanjut",
+        "at": 58.0,
+        "hl": 58.16
+       }
+      ]
+     ]
+    },
+    {
+     "type": "photo",
+     "src": "img/gravur-pertempuran.jpg",
+     "x": 60,
+     "y": 680,
+     "w": 960,
+     "h": 410,
+     "rot": 1,
+     "at": 52.7,
+     "kb": {
+      "s0": 1.25,
+      "s1": 1.45,
+      "ox": 70,
+      "oy": 50
+     },
+     "filter": "dark",
+     "depth": 1,
+     "label": {
+      "kind": "ilustrasi",
+      "text": "Gravur pertempuran, abad ke-18"
+     }
+    },
+    {
+     "type": "lowerthird",
+     "title": "Raja Don Alfonso",
+     "sub": "pasukannya kalah di Pahluman, 1751",
+     "x": 134,
+     "y": 930,
+     "w": 646,
+     "at": 54.8,
+     "out": 57.2,
+     "hlTitle": 54.9
+    }
+   ]
+  },
+  {
+   "id": "s13-koroh",
+   "start": 59.5,
+   "end": 69.7,
+   "transition": "tear",
+   "elements": [
+    {
+     "type": "kicker",
+     "text": "ABAD KE-20",
+     "x": 134,
+     "y": 352,
+     "at": 59.9
+    },
+    {
+     "type": "year",
+     "text": "1926",
+     "x": 540,
+     "y": 560,
+     "size": 200,
+     "at": 60.25,
+     "out": 64.0
+    },
+    {
+     "type": "year",
+     "text": "1951",
+     "x": 540,
+     "y": 790,
+     "size": 200,
+     "at": 62.1,
+     "hl": 62.2,
+     "out": 64.0
+    },
+    {
+     "type": "text",
+     "text": "hingga",
+     "x": 134,
+     "y": 655,
+     "w": 826,
+     "size": 48,
+     "font": "serif",
+     "align": "center",
+     "at": 61.7,
+     "out": 64.0
+    },
+    {
+     "type": "text",
+     "text": "1926–1951",
+     "x": 134,
+     "y": 404,
+     "w": 754,
+     "size": 44,
+     "font": "mono",
+     "at": 64.0,
+     "color": "brick"
+    },
+    {
+     "type": "typewriter",
+     "text": "Hendrik Arnold Koroh",
+     "x": 134,
+     "y": 460,
+     "w": 754,
+     "size": 76,
+     "at": 64.25,
+     "dur": 1.1
+    },
+    {
+     "type": "photo",
+     "src": "img/konferensi-1946.jpg",
+     "x": 60,
+     "y": 680,
+     "w": 960,
+     "h": 410,
+     "rot": -1.2,
+     "at": 66.4,
+     "kb": {
+      "s0": 1.05,
+      "s1": 1.15,
+      "ox": 50,
+      "oy": 50
+     },
+     "filter": "bw",
+     "depth": 1,
+     "label": {
+      "kind": "arsip",
+      "text": "Suasana konferensi, 1946"
+     }
+    },
+    {
+     "type": "lowerthird",
+     "title": "Kemerdekaan Indonesia",
+     "sub": "ikut diperjuangkan Raja Amarasi",
+     "x": 134,
+     "y": 935,
+     "w": 646,
+     "at": 67.7,
+     "hlTitle": 67.9
+    }
+   ]
+  },
+  {
+   "id": "s14-swapraja",
+   "start": 69.5,
+   "end": 73.4,
+   "transition": "right",
+   "elements": [
+    {
+     "type": "kicker",
+     "text": "STATUS SWAPRAJA",
+     "x": 134,
+     "y": 352,
+     "at": 69.6
+    },
+    {
+     "type": "photo",
+     "src": "img/meja-arsip-ilustrasi.jpg",
+     "x": 60,
+     "y": 640,
+     "w": 960,
+     "h": 450,
+     "rot": 1,
+     "at": 69.6,
+     "kb": {
+      "s0": 1.05,
+      "s1": 1.18,
+      "ox": 40,
+      "oy": 45
+     },
+     "filter": "faded",
+     "depth": 1,
+     "label": {
+      "kind": "ilustrasi",
+      "text": "Gambar ilustrasi dokumen"
+     }
+    },
+    {
+     "type": "headline",
+     "x": 134,
+     "y": 420,
+     "w": 754,
+     "size": 120,
+     "at": 70.8,
+     "lines": [
+      [
+       {
+        "t": "SWAPRAJA",
+        "at": 71.0,
+        "strike": 72.2
+       }
+      ]
+     ]
+    },
+    {
+     "type": "stamp",
+     "text": "DIHAPUS",
+     "x": 540,
+     "y": 800,
+     "rot": -10,
+     "size": 92,
+     "at": 72.3,
+     "color": "brick"
+    }
+   ]
+  },
+  {
+   "id": "s15-warisan",
+   "start": 73.1,
+   "end": 78.6,
+   "transition": "up",
+   "elements": [
+    {
+     "type": "kicker",
+     "text": "WARISAN",
+     "x": 134,
+     "y": 352,
+     "at": 73.2
+    },
+    {
+     "type": "headline",
+     "x": 134,
+     "y": 404,
+     "w": 754,
+     "size": 80,
+     "at": 73.2,
+     "lines": [
+      [
+       {
+        "t": "Warisan para ",
+        "at": 73.3
+       },
+       {
+        "t": "usif",
+        "at": 73.75,
+        "hl": 73.84
+       }
+      ],
+      [
+       {
+        "t": "adat",
+        "at": 74.85,
+        "hl": 74.94
+       },
+       {
+        "t": " & ",
+        "at": 75.2
+       },
+       {
+        "t": "ingatan",
+        "at": 75.4,
+        "hl": 75.48
+       }
+      ]
+     ]
+    },
+    {
+     "type": "photo",
+     "src": "img/keluarga-bangsawan-timor.jpg",
+     "x": 500,
+     "y": 620,
+     "w": 520,
+     "h": 400,
+     "rot": 2.4,
+     "at": 73.4,
+     "kb": {
+      "s0": 1.0,
+      "s1": 1.1,
+      "ox": 50,
+      "oy": 40
+     },
+     "filter": "bw",
+     "depth": 0.6,
+     "label": {
+      "kind": "arsip",
+      "text": "Keluarga bangsawan Timor"
+     }
+    },
+    {
+     "type": "photo",
+     "src": "img/tenun-amarasi-modern.jpg",
+     "x": 70,
+     "y": 660,
+     "w": 470,
+     "h": 440,
+     "rot": -2.5,
+     "at": 74.8,
+     "kb": {
+      "s0": 1.0,
+      "s1": 1.1,
+      "ox": 50,
+      "oy": 30
+     },
+     "filter": "none",
+     "depth": 1.3,
+     "tape": true,
+     "label": {
+      "kind": "modern",
+      "text": "Busana tenun Timor"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s16-penutup",
+   "start": 78.3,
+   "end": 90.0,
+   "transition": "up",
+   "elements": [
+    {
+     "type": "text",
+     "text": "KERAJAAN",
+     "x": 134,
+     "y": 400,
+     "w": 826,
+     "size": 104,
+     "font": "sansBlack",
+     "align": "center",
+     "at": 78.6
+    },
+    {
+     "type": "headline",
+     "x": 134,
+     "y": 505,
+     "w": 826,
+     "size": 104,
+     "at": 78.9,
+     "align": "center",
+     "lines": [
+      [
+       {
+        "t": "AMARASI",
+        "at": 78.9,
+        "hl": 79.3
+       }
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Jejak para usif di Pulau Timor",
+     "x": 134,
+     "y": 640,
+     "w": 826,
+     "size": 46,
+     "font": "serif",
+     "align": "center",
+     "at": 79.6
+    },
+    {
+     "type": "rule",
+     "x": 390,
+     "y": 722,
+     "w": 300,
+     "at": 80.2
+    },
+    {
+     "type": "text",
+     "text": "Warisan sejarah bukan hanya tersimpan dalam arsip, tetapi juga hidup dalam adat dan ingatan masyarakat.",
+     "x": 150,
+     "y": 752,
+     "w": 630,
+     "size": 34,
+     "font": "serif",
+     "align": "center",
+     "at": 80.6
+    },
+    {
+     "type": "text",
+     "text": "@jasmerah1946",
+     "x": 134,
+     "y": 945,
+     "w": 646,
+     "size": 44,
+     "font": "monoBold",
+     "align": "center",
+     "at": 81.6,
+     "color": "ink"
+    },
+    {
+     "type": "text",
+     "text": "Foto arsip: Collectie Wereldmuseum (v/h Tropenmuseum), CC BY-SA 3.0. Peta: M. Flinders (1803), W.F. Versteeg (1860). Ilustrasi & foto modern ditandai di layar.",
+     "x": 134,
+     "y": 1022,
+     "w": 646,
+     "size": 28,
+     "font": "mono",
+     "align": "center",
+     "at": 83.0,
+     "color": "muted"
+    }
+   ]
+  }
+ ]
+}

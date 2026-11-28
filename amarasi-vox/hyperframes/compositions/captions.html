@@ -1,0 +1,128 @@
+<template>
+<style>
+@font-face{font-family:"Inter";font-weight:400;font-style:normal;src:url("assets/fonts/inter-latin-400-normal.woff2") format("woff2");}
+@font-face{font-family:"Inter";font-weight:700;font-style:normal;src:url("assets/fonts/inter-latin-700-normal.woff2") format("woff2");}
+@font-face{font-family:"Inter";font-weight:800;font-style:normal;src:url("assets/fonts/inter-latin-800-normal.woff2") format("woff2");}
+@font-face{font-family:"Inter";font-weight:900;font-style:normal;src:url("assets/fonts/inter-latin-900-normal.woff2") format("woff2");}
+@font-face{font-family:"Playfair Display";font-weight:600;font-style:italic;src:url("assets/fonts/playfair-display-latin-600-italic.woff2") format("woff2");}
+@font-face{font-family:"Playfair Display";font-weight:700;font-style:italic;src:url("assets/fonts/playfair-display-latin-700-italic.woff2") format("woff2");}
+@font-face{font-family:"Playfair Display";font-weight:700;font-style:normal;src:url("assets/fonts/playfair-display-latin-700-normal.woff2") format("woff2");}
+@font-face{font-family:"Playfair Display";font-weight:900;font-style:normal;src:url("assets/fonts/playfair-display-latin-900-normal.woff2") format("woff2");}
+@font-face{font-family:"Space Mono";font-weight:400;font-style:normal;src:url("assets/fonts/space-mono-latin-400-normal.woff2") format("woff2");}
+@font-face{font-family:"Space Mono";font-weight:700;font-style:normal;src:url("assets/fonts/space-mono-latin-700-normal.woff2") format("woff2");}
+#root{position:absolute;inset:0}
+.capbox{position:absolute;left:120px;width:660px;bottom:680px;height:200px}
+.cap{position:absolute;left:0;right:0;bottom:0;margin:0 auto;width:fit-content;max-width:660px;background:rgba(251,250,246,.92);box-shadow:0 6px 18px rgba(0,0,0,.18);border-bottom:5px solid #1A1A1A;padding:12px 24px 14px;font:italic 600 42px/1.22 "Playfair Display",serif;color:#1A1A1A;text-align:center;text-wrap:balance}
+</style>
+<div id="root" data-composition-id="captions" data-width="1080" data-height="1920" data-layout-allow-caption-zone>
+  <div class="capbox">
+<div id="cap0" class="cap" style="opacity:0">1751.</div>
+<div id="cap1" class="cap" style="opacity:0">Di Banteo–Pahluman,</div>
+<div id="cap2" class="cap" style="opacity:0">pasukan Amarasi berhadapan dengan Belanda.</div>
+<div id="cap3" class="cap" style="opacity:0">Sebuah titik balik.</div>
+<div id="cap4" class="cap" style="opacity:0">Di barat daya Pulau Timor,</div>
+<div id="cap5" class="cap" style="opacity:0">Amarasi dipimpin para usif.</div>
+<div id="cap6" class="cap" style="opacity:0">Salah satu kisah asal-usul</div>
+<div id="cap7" class="cap" style="opacity:0">yang diwariskan turun-temurun</div>
+<div id="cap8" class="cap" style="opacity:0">menyebut bayi bernama Nai Rasi</div>
+<div id="cap9" class="cap" style="opacity:0">ditemukan di bawah pohon rasi.</div>
+<div id="cap10" class="cap" style="opacity:0">Pusat kerajaan kemudian berpindah</div>
+<div id="cap11" class="cap" style="opacity:0">antara Baun, Buraen, dan Oekabiti.</div>
+<div id="cap12" class="cap" style="opacity:0">Amarasi bukan satu-satunya pusat kuasa.</div>
+<div id="cap13" class="cap" style="opacity:0">Sonbai, Amanuban, Amanatun,</div>
+<div id="cap14" class="cap" style="opacity:0">dan kerajaan lain menjaga wilayah</div>
+<div id="cap15" class="cap" style="opacity:0">serta aliansinya.</div>
+<div id="cap16" class="cap" style="opacity:0">Jalur perdagangan kayu cendana</div>
+<div id="cap17" class="cap" style="opacity:0">menghubungkan kawasan pesisir dan pedalaman.</div>
+<div id="cap18" class="cap" style="opacity:0">Sejak VOC bertapak di Kupang,</div>
+<div id="cap19" class="cap" style="opacity:0">ketegangan politik meningkat.</div>
+<div id="cap20" class="cap" style="opacity:0">Pada 1749,</div>
+<div id="cap21" class="cap" style="opacity:0">Perang Penfui mengguncang Timor.</div>
+<div id="cap22" class="cap" style="opacity:0">Dua tahun kemudian,</div>
+<div id="cap23" class="cap" style="opacity:0">pasukan Raja Don Alfonso</div>
+<div id="cap24" class="cap" style="opacity:0">kalah di Pahluman.</div>
+<div id="cap25" class="cap" style="opacity:0">Namun perlawanan terus berlanjut.</div>
+<div id="cap26" class="cap" style="opacity:0">Pada 1926 hingga 1951,</div>
+<div id="cap27" class="cap" style="opacity:0">Hendrik Arnold Koroh memimpin Amarasi</div>
+<div id="cap28" class="cap" style="opacity:0">dan ikut memperjuangkan kemerdekaan Indonesia.</div>
+<div id="cap29" class="cap" style="opacity:0">Namun, status swapraja akhirnya dihapus;</div>
+<div id="cap30" class="cap" style="opacity:0">warisan para usif tetap hidup</div>
+<div id="cap31" class="cap" style="opacity:0">dalam adat dan ingatan masyarakat Amarasi</div>
+<div id="cap32" class="cap" style="opacity:0">hingga kini.</div>
+  </div>
+</div>
+<script>
+(()=>{
+const bz=(a,b,c,d)=>{const cx=3*a,bx=3*(c-a)-cx,ax=1-cx-bx,cy=3*b,by=3*(d-b)-cy,ay=1-cy-by;const X=t=>((ax*t+bx)*t+cx)*t,Y=t=>((ay*t+by)*t+cy)*t,D=t=>(3*ax*t+2*bx)*t+cx;return x=>{if(x<=0)return 0;if(x>=1)return 1;let t=x;for(let i=0;i<10;i++){const e=X(t)-x,dd=D(t);if(Math.abs(e)<1e-7||Math.abs(dd)<1e-7)break;t-=e/dd;}return Y(t);};};
+const SN=bz(.22,1,.36,1),IO=bz(.65,0,.35,1);
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#cap0",{opacity:0,y:14},{opacity:1,y:0,duration:0.25,ease:SN},0.75);
+tl.set("#cap0",{opacity:0},2.25);
+tl.fromTo("#cap1",{opacity:0,y:14},{opacity:1,y:0,duration:0.25,ease:SN},2.69);
+tl.set("#cap1",{opacity:0},4.86);
+tl.fromTo("#cap2",{opacity:0,y:14},{opacity:1,y:0,duration:0.25,ease:SN},4.81);
+tl.set("#cap2",{opacity:0},7.94);
+tl.fromTo("#cap3",{opacity:0,y:14},{opacity:1,y:0,duration:0.25,ease:SN},7.89);
+tl.set("#cap3",{opacity:0},9.75);
+tl.fromTo("#cap4",{opacity:0,y:14},{opacity:1,y:0,duration:0.25,ease:SN},10.37);
+tl.set("#cap4",{opacity:0},12.6);
+tl.fromTo("#cap5",{opacity:0,y:14},{opacity:1,y:0,duration:0.25,ease:SN},12.55);
+tl.set("#cap5",{opacity:0},15.04);
+tl.fromTo("#cap6",{opacity:0,y:14},{opacity:1,y:0,duration:0.25,ease:SN},14.99);
+tl.set("#cap6",{opacity:0},16.8);
+tl.fromTo("#cap7",{opacity:0,y:14},{opacity:1,y:0,duration:0.25,ease:SN},16.75);
+tl.set("#cap7",{opacity:0},18.26);
+tl.fromTo("#cap8",{opacity:0,y:14},{opacity:1,y:0,duration:0.25,ease:SN},18.21);
+tl.set("#cap8",{opacity:0},21.12);
+tl.fromTo("#cap9",{opacity:0,y:14},{opacity:1,y:0,duration:0.25,ease:SN},21.07);
+tl.set("#cap9",{opacity:0},23.78);
+tl.fromTo("#cap10",{opacity:0,y:14},{opacity:1,y:0,duration:0.25,ease:SN},23.73);
+tl.set("#cap10",{opacity:0},25.66);
+tl.fromTo("#cap11",{opacity:0,y:14},{opacity:1,y:0,duration:0.25,ease:SN},25.61);
+tl.set("#cap11",{opacity:0},29.16);
+tl.fromTo("#cap12",{opacity:0,y:14},{opacity:1,y:0,duration:0.25,ease:SN},29.11);
+tl.set("#cap12",{opacity:0},31.82);
+tl.fromTo("#cap13",{opacity:0,y:14},{opacity:1,y:0,duration:0.25,ease:SN},31.77);
+tl.set("#cap13",{opacity:0},34.74);
+tl.fromTo("#cap14",{opacity:0,y:14},{opacity:1,y:0,duration:0.25,ease:SN},34.69);
+tl.set("#cap14",{opacity:0},36.44);
+tl.fromTo("#cap15",{opacity:0,y:14},{opacity:1,y:0,duration:0.25,ease:SN},36.39);
+tl.set("#cap15",{opacity:0},38.36);
+tl.fromTo("#cap16",{opacity:0,y:14},{opacity:1,y:0,duration:0.25,ease:SN},38.31);
+tl.set("#cap16",{opacity:0},40);
+tl.fromTo("#cap17",{opacity:0,y:14},{opacity:1,y:0,duration:0.25,ease:SN},39.95);
+tl.set("#cap17",{opacity:0},43.2);
+tl.fromTo("#cap18",{opacity:0,y:14},{opacity:1,y:0,duration:0.25,ease:SN},43.15);
+tl.set("#cap18",{opacity:0},45.38);
+tl.fromTo("#cap19",{opacity:0,y:14},{opacity:1,y:0,duration:0.25,ease:SN},45.33);
+tl.set("#cap19",{opacity:0},47.46);
+tl.fromTo("#cap20",{opacity:0,y:14},{opacity:1,y:0,duration:0.25,ease:SN},47.41);
+tl.set("#cap20",{opacity:0},50.02);
+tl.fromTo("#cap21",{opacity:0,y:14},{opacity:1,y:0,duration:0.25,ease:SN},49.97);
+tl.set("#cap21",{opacity:0},52.8);
+tl.fromTo("#cap22",{opacity:0,y:14},{opacity:1,y:0,duration:0.25,ease:SN},52.75);
+tl.set("#cap22",{opacity:0},54.3);
+tl.fromTo("#cap23",{opacity:0,y:14},{opacity:1,y:0,duration:0.25,ease:SN},54.25);
+tl.set("#cap23",{opacity:0},55.68);
+tl.fromTo("#cap24",{opacity:0,y:14},{opacity:1,y:0,duration:0.25,ease:SN},55.63);
+tl.set("#cap24",{opacity:0},57.24);
+tl.fromTo("#cap25",{opacity:0,y:14},{opacity:1,y:0,duration:0.25,ease:SN},57.19);
+tl.set("#cap25",{opacity:0},60.08);
+tl.fromTo("#cap26",{opacity:0,y:14},{opacity:1,y:0,duration:0.25,ease:SN},60.03);
+tl.set("#cap26",{opacity:0},64.26);
+tl.fromTo("#cap27",{opacity:0,y:14},{opacity:1,y:0,duration:0.25,ease:SN},64.21);
+tl.set("#cap27",{opacity:0},66.52);
+tl.fromTo("#cap28",{opacity:0,y:14},{opacity:1,y:0,duration:0.25,ease:SN},66.47);
+tl.set("#cap28",{opacity:0},69.8);
+tl.fromTo("#cap29",{opacity:0,y:14},{opacity:1,y:0,duration:0.25,ease:SN},69.75);
+tl.set("#cap29",{opacity:0},73.24);
+tl.fromTo("#cap30",{opacity:0,y:14},{opacity:1,y:0,duration:0.25,ease:SN},73.19);
+tl.set("#cap30",{opacity:0},74.78);
+tl.fromTo("#cap31",{opacity:0,y:14},{opacity:1,y:0,duration:0.25,ease:SN},74.73);
+tl.set("#cap31",{opacity:0},76.94);
+tl.fromTo("#cap32",{opacity:0,y:14},{opacity:1,y:0,duration:0.25,ease:SN},76.89);
+tl.set("#cap32",{opacity:0},78.85);
+window.__timelines["captions"] = tl;
+})();
+</script>
+</template>
