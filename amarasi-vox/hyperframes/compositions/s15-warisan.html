@@ -30,6 +30,7 @@
 .strike{position:absolute;left:-8px;top:50%;height:.11em;background:#E65100;width:0}
 .year{font-family:Inter,sans-serif;font-weight:900;line-height:1;letter-spacing:-.045em;color:#1A1A1A;white-space:nowrap}
 .stamp{font-family:Inter,sans-serif;font-weight:900;letter-spacing:.08em;line-height:1;padding:12px 22px 10px;white-space:nowrap;background:rgba(244,241,234,.55);mix-blend-mode:multiply;outline-offset:5px}
+.src{display:flex;align-items:stretch;font:700 26px/1.25 "Space Mono",monospace;letter-spacing:.02em;white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.12)}
 .tape{position:absolute;top:-22px;width:160px;height:44px;background:#E5C158;opacity:.85;transform:rotate(-4deg);box-shadow:0 2px 4px rgba(0,0,0,.15);z-index:6}
 
 #root{position:absolute;inset:0;overflow:hidden}
@@ -46,14 +47,16 @@
     <div id="s15-out" class="fill"><div id="s15-cam" class="fill">
 <div id="s15-e0" class="abs kick" style="left:134px;top:352px"><div id="s15-e0-bar" class="kbar" style="width:0"></div><div id="s15-e0-t" class="ktxt" style="clip-path:inset(0 100% 0 0)">WARISAN</div></div>
 <div id="s15-e1" class="abs head" style="left:134px;top:404px;width:754px;font-size:80px;text-align:left"><div><span id="s15-e1-l0s0" class="seg" style="color:#1A1A1A;opacity:0"><span id="s15-e1-l0s0-i" class="segi">Warisan para </span></span><span id="s15-e1-l0s1" class="seg hl" style="color:#1A1A1A;opacity:0"><span id="s15-e1-l0s1-i" class="segi">usif</span></span></div><div><span id="s15-e1-l1s0" class="seg hl" style="color:#1A1A1A;opacity:0"><span id="s15-e1-l1s0-i" class="segi">adat</span></span><span id="s15-e1-l1s1" class="seg" style="color:#1A1A1A;opacity:0"><span id="s15-e1-l1s1-i" class="segi"> &amp; </span></span><span id="s15-e1-l1s2" class="seg hl" style="color:#1A1A1A;opacity:0"><span id="s15-e1-l1s2-i" class="segi">ingatan</span></span></div></div>
-<div id="s15-e2-par" class="fill"><div id="s15-e2" class="abs frame" style="left:500px;top:620px;width:520px;height:400px;opacity:0">
+<div id="s15-e2-par" class="fill"><div id="s15-e2" class="abs frame" style="left:500px;top:640px;width:510px;height:360px;opacity:0">
   
-  <div class="inner"><img id="s15-e2-img" class="ph" src="assets/fx/keluarga-bangsawan-timor__bw.jpg" style="object-position:50% 40%;transform-origin:50% 40%;" alt=""><div id="s15-e2-lbl" class="lbl" style="left:18px;max-width:370px;background:#1A1A1A;color:#FBFAF6;opacity:0">ARSIP · Keluarga bangsawan Timor</div></div>
+  <div class="inner"><img id="s15-e2-img" class="ph" src="assets/fx/keluarga-bangsawan-timor__bw.jpg" style="object-position:50% 40%;transform-origin:50% 40%;" alt=""></div>
 </div></div>
-<div id="s15-e3-par" class="fill"><div id="s15-e3" class="abs frame" style="left:70px;top:660px;width:470px;height:440px;opacity:0">
-  <div class="tape" style="left:155px"></div>
-  <div class="inner"><img id="s15-e3-img" class="ph" src="assets/img/tenun-amarasi-modern.jpg" style="object-position:50% 30%;transform-origin:50% 30%;" alt=""><div id="s15-e3-lbl" class="lbl" style="left:56px;max-width:396px;background:#FFE600;color:#1A1A1A;opacity:0">FOTO MODERN · Busana tenun Timor</div></div>
+<div id="s15-e3-par" class="fill"><div id="s15-e3" class="abs frame" style="left:70px;top:660px;width:450px;height:360px;opacity:0">
+  <div class="tape" style="left:145px"></div>
+  <div class="inner"><img id="s15-e3-img" class="ph" src="assets/img/tenun-amarasi-modern.jpg" style="object-position:50% 30%;transform-origin:50% 30%;" alt=""></div>
 </div></div>
+<div id="s15-e4" class="abs src" style="top:588px;left:500px;max-width:388px;opacity:0"><span style="background:#1A1A1A;color:#FBFAF6;padding:6px 12px">ARSIP</span><span style="background:#FBFAF6;color:#1A1A1A;padding:6px 12px;border:2px solid #1A1A1A;border-left:0">Keluarga Timor</span></div>
+<div id="s15-e5" class="abs src" style="top:1040px;left:120px;max-width:660px;opacity:0"><span style="background:#FFE600;color:#1A1A1A;padding:6px 12px">FOTO MODERN</span><span style="background:#FBFAF6;color:#1A1A1A;padding:6px 12px;border:2px solid #1A1A1A;border-left:0">Tenun Timor</span></div>
     </div></div>
     <div id="s15-dim" class="fill" style="background:#1A1A1A;opacity:0"></div>
   </div>
@@ -85,12 +88,12 @@ tl.fromTo("#s15-e1-l1s2-i",{"y":28},Object.assign({"y":0,"duration":0.45},{ease:
 tl.fromTo("#s15-e1-l1s2",{"backgroundSize":"0% 58%"},Object.assign({"backgroundSize":"100% 58%","duration":0.4},{ease:SN}),2.38);
 tl.fromTo("#s15-e2-img",{"scale":1},Object.assign({"scale":1.1,"duration":5.5},{ease:IO}),0);
 tl.fromTo("#s15-e2",{"opacity":0,"y":90,"rotation":6.4,"scale":0.92},Object.assign({"opacity":1,"y":0,"rotation":2.4,"scale":1,"duration":0.7},{ease:SN}),0.3);
-tl.fromTo("#s15-e2-lbl",{"opacity":0,"x":-20},Object.assign({"opacity":1,"x":0,"duration":0.5},{ease:SN}),0.65);
 tl.fromTo("#s15-e2-par",{"y":21},Object.assign({"y":-21,"duration":5.5,"ease":"none"},{}),0);
 tl.fromTo("#s15-e3-img",{"scale":1},Object.assign({"scale":1.1,"duration":5.5},{ease:IO}),0);
 tl.fromTo("#s15-e3",{"opacity":0,"y":90,"rotation":1.5,"scale":0.92},Object.assign({"opacity":1,"y":0,"rotation":-2.5,"scale":1,"duration":0.7},{ease:SN}),1.7);
-tl.fromTo("#s15-e3-lbl",{"opacity":0,"x":-20},Object.assign({"opacity":1,"x":0,"duration":0.5},{ease:SN}),2.05);
 tl.fromTo("#s15-e3-par",{"y":45.5},Object.assign({"y":-45.5,"duration":5.5,"ease":"none"},{}),0);
+tl.fromTo("#s15-e4",{"opacity":0,"y":-12},Object.assign({"opacity":1,"y":0,"duration":0.5},{ease:SN}),0.65);
+tl.fromTo("#s15-e5",{"opacity":0,"y":-12},Object.assign({"opacity":1,"y":0,"duration":0.5},{ease:SN}),2.05);
 window.__timelines["s15-warisan"] = tl;
 })();
 </script>

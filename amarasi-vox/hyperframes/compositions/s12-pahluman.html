@@ -30,6 +30,7 @@
 .strike{position:absolute;left:-8px;top:50%;height:.11em;background:#E65100;width:0}
 .year{font-family:Inter,sans-serif;font-weight:900;line-height:1;letter-spacing:-.045em;color:#1A1A1A;white-space:nowrap}
 .stamp{font-family:Inter,sans-serif;font-weight:900;letter-spacing:.08em;line-height:1;padding:12px 22px 10px;white-space:nowrap;background:rgba(244,241,234,.55);mix-blend-mode:multiply;outline-offset:5px}
+.src{display:flex;align-items:stretch;font:700 26px/1.25 "Space Mono",monospace;letter-spacing:.02em;white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.12)}
 .tape{position:absolute;top:-22px;width:160px;height:44px;background:#E5C158;opacity:.85;transform:rotate(-4deg);box-shadow:0 2px 4px rgba(0,0,0,.15);z-index:6}
 
 #root{position:absolute;inset:0;overflow:hidden}
@@ -47,13 +48,14 @@
 <div id="s12-e0" class="abs kick" style="left:134px;top:352px"><div id="s12-e0-bar" class="kbar" style="width:0"></div><div id="s12-e0-t" class="ktxt" style="clip-path:inset(0 100% 0 0)">DUA TAHUN KEMUDIAN</div></div>
 <div id="s12-e1" class="abs year" style="left:540px;top:520px;font-size:230px;opacity:0"><span id="s12-e1-s" class="hl" style="padding:0 .06em">1751</span></div>
 <div id="s12-e2" class="abs head" style="left:134px;top:404px;width:754px;font-size:86px;text-align:left"><div><span id="s12-e2-l0s0" class="seg" style="color:#1A1A1A;opacity:0"><span id="s12-e2-l0s0-i" class="segi">Perlawanan</span></span></div><div><span id="s12-e2-l1s0" class="seg hl" style="color:#1A1A1A;opacity:0"><span id="s12-e2-l1s0-i" class="segi">terus berlanjut</span></span></div></div>
-<div id="s12-e3-par" class="fill"><div id="s12-e3" class="abs frame" style="left:60px;top:680px;width:960px;height:410px;opacity:0">
+<div id="s12-e3-par" class="fill"><div id="s12-e3" class="abs frame" style="left:60px;top:660px;width:960px;height:360px;opacity:0">
   
-  <div class="inner"><img id="s12-e3-img" class="ph" src="assets/fx/gravur-pertempuran__dark.jpg" style="object-position:70% 50%;transform-origin:70% 50%;" alt=""><div id="s12-e3-lbl" class="lbl" style="left:66px;max-width:762px;background:#E65100;color:#FBFAF6;opacity:0">ILUSTRASI · Gravur pertempuran, abad ke-18</div></div>
+  <div class="inner"><img id="s12-e3-img" class="ph" src="assets/fx/gravur-pertempuran__dark.jpg" style="object-position:70% 50%;transform-origin:70% 50%;" alt=""></div>
 </div></div>
-<div id="s12-e4" class="abs" style="left:134px;top:930px;max-width:646px;background:#FBFAF6;border-left:12px solid #E65100;padding:14px 24px 16px 22px;box-shadow:0 14px 30px rgba(0,0,0,.25);clip-path:inset(-20px 100% -20px 0px)">
+<div id="s12-e4" class="abs" style="left:134px;top:880px;max-width:646px;background:#FBFAF6;border-left:12px solid #E65100;padding:14px 24px 16px 22px;box-shadow:0 14px 30px rgba(0,0,0,.25);clip-path:inset(-20px 100% -20px 0px)">
   <div id="s12-e4-t" style="font:900 46px/1.08 Inter,sans-serif;color:#1A1A1A"><span id="s12-e4-h" class="hl">Raja Don Alfonso</span></div>
   <div id="s12-e4-s" style="font:400 28px/1.3 'Space Mono',monospace;color:#5A554C;margin-top:6px;opacity:0">pasukannya kalah di Pahluman, 1751</div></div>
+<div id="s12-e5-par" class="fill"><div id="s12-e5" class="abs src" style="top:1040px;left:120px;max-width:660px;opacity:0"><span style="background:#E65100;color:#FBFAF6;padding:6px 12px">ILUSTRASI</span><span style="background:#FBFAF6;color:#1A1A1A;padding:6px 12px;border:2px solid #1A1A1A;border-left:0">Gravur perang, abad ke-18</span></div></div>
     </div></div>
     <div id="s12-dim" class="fill" style="background:#1A1A1A;opacity:0"></div>
   </div>
@@ -81,13 +83,14 @@ tl.fromTo("#s12-e2-l1s0-i",{"y":30.1},Object.assign({"y":0,"duration":0.45},{eas
 tl.fromTo("#s12-e2-l1s0",{"backgroundSize":"0% 58%"},Object.assign({"backgroundSize":"100% 58%","duration":0.4},{ease:SN}),5.66);
 tl.fromTo("#s12-e3-img",{"scale":1.25},Object.assign({"scale":1.45,"duration":7.4},{ease:IO}),0);
 tl.fromTo("#s12-e3",{"opacity":0,"y":90,"rotation":5,"scale":0.92},Object.assign({"opacity":1,"y":0,"rotation":1,"scale":1,"duration":0.7},{ease:SN}),0.2);
-tl.fromTo("#s12-e3-lbl",{"opacity":0,"x":-20},Object.assign({"opacity":1,"x":0,"duration":0.5},{ease:SN}),0.55);
 tl.fromTo("#s12-e3-par",{"y":35},Object.assign({"y":-35,"duration":7.4,"ease":"none"},{}),0);
 tl.fromTo("#s12-e4",{"clipPath":"inset(-20px 100% -20px 0px)"},Object.assign({"clipPath":"inset(-20px 0% -20px 0px)","duration":0.55},{ease:SN}),2.3);
 tl.fromTo("#s12-e4-t",{"x":-30},Object.assign({"x":0,"duration":0.5},{ease:SN}),2.45);
 tl.fromTo("#s12-e4-s",{"opacity":0},Object.assign({"opacity":1,"duration":0.5},{ease:SN}),2.45);
 tl.fromTo("#s12-e4-h",{"backgroundSize":"0% 58%"},Object.assign({"backgroundSize":"100% 58%","duration":0.45},{ease:SN}),2.4);
 tl.fromTo("#s12-e4",{opacity:1},{opacity:0,duration:0.25,ease:"none",immediateRender:false},4.7);
+tl.fromTo("#s12-e5",{"opacity":0,"y":-12},Object.assign({"opacity":1,"y":0,"duration":0.5},{ease:SN}),0.55);
+tl.fromTo("#s12-e5-par",{"y":35},Object.assign({"y":-35,"duration":7.4,"ease":"none"},{}),0);
 window.__timelines["s12-pahluman"] = tl;
 })();
 </script>

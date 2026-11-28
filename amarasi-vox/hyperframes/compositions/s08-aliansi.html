@@ -30,6 +30,7 @@
 .strike{position:absolute;left:-8px;top:50%;height:.11em;background:#E65100;width:0}
 .year{font-family:Inter,sans-serif;font-weight:900;line-height:1;letter-spacing:-.045em;color:#1A1A1A;white-space:nowrap}
 .stamp{font-family:Inter,sans-serif;font-weight:900;letter-spacing:.08em;line-height:1;padding:12px 22px 10px;white-space:nowrap;background:rgba(244,241,234,.55);mix-blend-mode:multiply;outline-offset:5px}
+.src{display:flex;align-items:stretch;font:700 26px/1.25 "Space Mono",monospace;letter-spacing:.02em;white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.12)}
 .tape{position:absolute;top:-22px;width:160px;height:44px;background:#E5C158;opacity:.85;transform:rotate(-4deg);box-shadow:0 2px 4px rgba(0,0,0,.15);z-index:6}
 
 #root{position:absolute;inset:0;overflow:hidden}
@@ -44,9 +45,9 @@
     <div class="fill dots"></div>
     
     <div id="s08-out" class="fill"><div id="s08-cam" class="fill">
-<div id="s08-e0-par" class="fill"><div id="s08-e0" class="abs " style="left:40px;top:430px;width:1000px;height:680px;overflow:hidden;opacity:0">
+<div id="s08-e0-par" class="fill"><div id="s08-e0" class="abs " style="left:40px;top:456px;width:1000px;height:640px;overflow:hidden;opacity:0">
   
-  <div class="inner"><img id="s08-e0-img" class="ph" src="assets/fx/peta-residentie-timor-1860__faded.jpg" style="object-position:40% 55%;transform-origin:40% 55%;opacity:.42;" alt=""><div id="s08-e0-lbl" class="lbl" style="left:86px;max-width:762px;background:#1A1A1A;color:#FBFAF6;opacity:0">ARSIP · Latar: peta Residentie Timor, 1860</div></div>
+  <div class="inner"><img id="s08-e0-img" class="ph" src="assets/fx/peta-residentie-timor-1860__faded.jpg" style="object-position:40% 55%;transform-origin:40% 55%;opacity:.42;" alt=""></div>
 </div></div>
 <div id="s08-e1" class="abs kick" style="left:134px;top:352px"><div id="s08-e1-bar" class="kbar" style="width:0"></div><div id="s08-e1-t" class="ktxt" style="clip-path:inset(0 100% 0 0)">PUSAT-PUSAT KUASA</div></div>
 <svg id="s08-e2" class="fill" width="1080" height="1920" viewBox="0 0 1080 1920" style="overflow:visible;opacity:0;"><path id="s08-e2-p" d="M460.0 700.0 L290.0 520.0" fill="none" stroke="#E65100" stroke-width="7" stroke-linecap="round" stroke-dasharray="247.588" stroke-dashoffset="247.588"/></svg>
@@ -59,6 +60,7 @@
 <div id="s08-e9" class="abs" style="left:610px;top:880px;border:4px solid #1A1A1A;white-space:nowrap;background:#FBFAF6;color:#1A1A1A;box-shadow:0 10px 22px rgba(0,0,0,.2);font:900 42px Inter,sans-serif;letter-spacing:.03em;padding:10px 22px;opacity:0">AMANATUN</div>
 <div id="s08-e10" class="abs" style="left:270px;top:870px;border:4px solid #1A1A1A;white-space:nowrap;background:#FBFAF6;color:#1A1A1A;box-shadow:0 10px 22px rgba(0,0,0,.2);font:italic 700 38px 'Playfair Display',serif;padding:6px 16px;opacity:0">&amp; lainnya</div>
 <div id="s08-e11" class="abs head" style="left:134px;top:985px;width:646px;font-size:54px;text-align:left"><div><span id="s08-e11-l0s0" class="seg hl" style="color:#1A1A1A;opacity:0"><span id="s08-e11-l0s0-i" class="segi">wilayah</span></span><span id="s08-e11-l0s1" class="seg" style="color:#1A1A1A;opacity:0"><span id="s08-e11-l0s1-i" class="segi"> &amp; </span></span><span id="s08-e11-l0s2" class="seg hl" style="color:#1A1A1A;opacity:0"><span id="s08-e11-l0s2-i" class="segi">aliansi</span></span></div></div>
+<div id="s08-e12" class="abs src" style="top:402px;left:134px;max-width:754px;opacity:0"><span style="background:#1A1A1A;color:#FBFAF6;padding:6px 12px">ARSIP</span><span style="background:#FBFAF6;color:#1A1A1A;padding:6px 12px;border:2px solid #1A1A1A;border-left:0">Latar: peta Residentie Timor, 1860</span></div>
     </div></div>
     <div id="s08-dim" class="fill" style="background:#1A1A1A;opacity:0"></div>
   </div>
@@ -75,7 +77,6 @@ tl.fromTo("#s08-out",{scale:1},{scale:0.94,duration:0.5,ease:"none",immediateRen
 tl.fromTo("#s08-dim",{opacity:0},{opacity:0.3,duration:0.5,ease:"none",immediateRender:false},6.3);
 tl.fromTo("#s08-e0-img",{"scale":1.1},Object.assign({"scale":1.2,"duration":6.6},{ease:IO}),0);
 tl.fromTo("#s08-e0",{"opacity":0,"y":90,"rotation":4,"scale":0.92},Object.assign({"opacity":1,"y":0,"rotation":0,"scale":1,"duration":0.7},{ease:SN}),0);
-tl.fromTo("#s08-e0-lbl",{"opacity":0,"x":-20},Object.assign({"opacity":1,"x":0,"duration":0.5},{ease:SN}),0.35);
 tl.fromTo("#s08-e0-par",{"y":10.5},Object.assign({"y":-10.5,"duration":6.6,"ease":"none"},{}),0);
 tl.fromTo("#s08-e1-bar",{"width":0},Object.assign({"width":44,"duration":0.55},{ease:SN}),0.1);
 tl.fromTo("#s08-e1-t",{"clipPath":"inset(0% 100% 0% 0%)"},Object.assign({"clipPath":"inset(0% 0% 0% 0%)","duration":0.55},{ease:SN}),0.1);
@@ -110,6 +111,7 @@ tl.fromTo("#s08-e11-l0s1-i",{"y":18.9},Object.assign({"y":0,"duration":0.45},{ea
 tl.fromTo("#s08-e11-l0s2",{"opacity":0},Object.assign({"opacity":1,"duration":0.22},{ease:"none"}),5);
 tl.fromTo("#s08-e11-l0s2-i",{"y":18.9},Object.assign({"y":0,"duration":0.45},{ease:SN}),5);
 tl.fromTo("#s08-e11-l0s2",{"backgroundSize":"0% 58%"},Object.assign({"backgroundSize":"100% 58%","duration":0.4},{ease:SN}),5.22);
+tl.fromTo("#s08-e12",{"opacity":0,"y":-12},Object.assign({"opacity":1,"y":0,"duration":0.5},{ease:SN}),0.3);
 window.__timelines["s08-aliansi"] = tl;
 })();
 </script>

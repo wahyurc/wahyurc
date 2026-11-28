@@ -79,6 +79,7 @@ const BASE_CSS = `${FONT_FACES}
 .strike{position:absolute;left:-8px;top:50%;height:.11em;background:${C.brick};width:0}
 .year{font-family:Inter,sans-serif;font-weight:900;line-height:1;letter-spacing:-.045em;color:${C.ink};white-space:nowrap}
 .stamp{font-family:Inter,sans-serif;font-weight:900;letter-spacing:.08em;line-height:1;padding:12px 22px 10px;white-space:nowrap;background:rgba(244,241,234,.55);mix-blend-mode:multiply;outline-offset:5px}
+.src{display:flex;align-items:stretch;font:700 26px/1.25 "Space Mono",monospace;letter-spacing:.02em;white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.12)}
 .tape{position:absolute;top:-22px;width:160px;height:44px;background:${C.mustard};opacity:.85;transform:rotate(-4deg);box-shadow:0 2px 4px rgba(0,0,0,.15);z-index:6}
 `;
 
@@ -334,6 +335,17 @@ function sceneParts(s, i) {
       case "compass": {
         html.push(`<div id="${id}" class="abs" style="left:${e.x}px;top:${e.y}px;opacity:0"><svg width="90" height="120" viewBox="-45 -60 90 120"><path d="M0 -40 L14 10 L0 2 L-14 10 Z" fill="${C.ink}"/><circle r="30" fill="none" stroke="${C.ink}" stroke-width="3"/><text x="0" y="-46" text-anchor="middle" font-family="Space Mono" font-weight="700" font-size="28" fill="${C.ink}">U</text></svg></div>`);
         tw(`#${id}`, { xPercent: -50, yPercent: -50, rotation: -90, opacity: 0 }, { xPercent: -50, yPercent: -50, rotation: 0, opacity: 1, duration: 0.6 }, L(e.at), "ease:SN");
+        break;
+      }
+      case "source": {
+        // Keterangan sumber di luar gambar (atas/bawah bingkai)
+        const [name, bg, fg, extra] = KIND[e.kind] ?? KIND.arsip;
+        const right = e.y > SAFE.lowFrom ? SAFE.rightLow : SAFE.right;
+        const pos = e.align === "right" ? `right:${W - e.x}px;max-width:${e.x - SAFE.left}px` : `left:${e.x}px;max-width:${right - e.x}px`;
+        html.push(`<div id="${id}" class="abs src" style="top:${e.y}px;${pos};opacity:0"><span style="background:${bg};color:${fg};${extra}padding:6px 12px">${name}</span><span style="background:${C.ivory};color:${C.ink};padding:6px 12px;border:2px solid ${C.ink};border-left:0">${esc(e.text)}</span></div>`);
+        tw(`#${id}`, { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.5 }, L(e.at), "ease:SN");
+        outTw(`#${id}`, e.out);
+        html[html.length - 1] = parWrap(e, id, html[html.length - 1]);
         break;
       }
       case "rule": {

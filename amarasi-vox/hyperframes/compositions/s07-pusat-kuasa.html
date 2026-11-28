@@ -30,6 +30,7 @@
 .strike{position:absolute;left:-8px;top:50%;height:.11em;background:#E65100;width:0}
 .year{font-family:Inter,sans-serif;font-weight:900;line-height:1;letter-spacing:-.045em;color:#1A1A1A;white-space:nowrap}
 .stamp{font-family:Inter,sans-serif;font-weight:900;letter-spacing:.08em;line-height:1;padding:12px 22px 10px;white-space:nowrap;background:rgba(244,241,234,.55);mix-blend-mode:multiply;outline-offset:5px}
+.src{display:flex;align-items:stretch;font:700 26px/1.25 "Space Mono",monospace;letter-spacing:.02em;white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.12)}
 .tape{position:absolute;top:-22px;width:160px;height:44px;background:#E5C158;opacity:.85;transform:rotate(-4deg);box-shadow:0 2px 4px rgba(0,0,0,.15);z-index:6}
 
 #root{position:absolute;inset:0;overflow:hidden}
@@ -46,14 +47,15 @@
     <div id="s07-out" class="fill"><div id="s07-cam" class="fill">
 <div id="s07-e0" class="abs kick" style="left:134px;top:352px"><div id="s07-e0-bar" class="kbar" style="width:0"></div><div id="s07-e0-t" class="ktxt" style="clip-path:inset(0 100% 0 0)">KERAJAAN DI TIMOR</div></div>
 <div id="s07-e1" class="abs head" style="left:134px;top:404px;width:754px;font-size:80px;text-align:left"><div><span id="s07-e1-l0s0" class="seg" style="color:#1A1A1A;opacity:0"><span id="s07-e1-l0s0-i" class="segi">Bukan</span></span></div><div><span id="s07-e1-l1s0" class="seg hl" style="color:#1A1A1A;opacity:0"><span id="s07-e1-l1s0-i" class="segi">satu-satunya</span></span></div><div><span id="s07-e1-l2s0" class="seg" style="color:#1A1A1A;opacity:0"><span id="s07-e1-l2s0-i" class="segi">pusat kuasa</span></span></div></div>
-<div id="s07-e2-par" class="fill"><div id="s07-e2" class="abs frame" style="left:80px;top:700px;width:450px;height:390px;opacity:0">
+<div id="s07-e2-par" class="fill"><div id="s07-e2" class="abs frame" style="left:80px;top:690px;width:450px;height:330px;opacity:0">
   
-  <div class="inner"><img id="s07-e2-img" class="ph" src="assets/fx/bangsawan-hiasan-koin__bw.jpg" style="object-position:50% 30%;transform-origin:50% 30%;" alt=""><div id="s07-e2-lbl" class="lbl" style="left:46px;max-width:386px;background:#1A1A1A;color:#FBFAF6;opacity:0">ARSIP · Bangsawan Timor</div></div>
+  <div class="inner"><img id="s07-e2-img" class="ph" src="assets/fx/bangsawan-hiasan-koin__bw.jpg" style="object-position:50% 30%;transform-origin:50% 30%;" alt=""></div>
 </div></div>
-<div id="s07-e3-par" class="fill"><div id="s07-e3" class="abs frame" style="left:560px;top:680px;width:440px;height:410px;opacity:0">
+<div id="s07-e3-par" class="fill"><div id="s07-e3" class="abs frame" style="left:560px;top:675px;width:440px;height:345px;opacity:0">
   
-  <div class="inner"><img id="s07-e3-img" class="ph" src="assets/fx/raja-duduk-pejabat-belanda__bw.jpg" style="object-position:50% 35%;transform-origin:50% 35%;" alt=""><div id="s07-e3-lbl" class="lbl" style="left:18px;max-width:310px;background:#1A1A1A;color:#FBFAF6;opacity:0">ARSIP · Raja &amp; pejabat Belanda</div></div>
+  <div class="inner"><img id="s07-e3-img" class="ph" src="assets/fx/raja-duduk-pejabat-belanda__bw.jpg" style="object-position:50% 35%;transform-origin:50% 35%;" alt=""></div>
 </div></div>
+<div id="s07-e4" class="abs src" style="top:1040px;left:120px;max-width:660px;opacity:0"><span style="background:#1A1A1A;color:#FBFAF6;padding:6px 12px">ARSIP</span><span style="background:#FBFAF6;color:#1A1A1A;padding:6px 12px;border:2px solid #1A1A1A;border-left:0">Bangsawan &amp; raja di Timor</span></div>
     </div></div>
     <div id="s07-dim" class="fill" style="background:#1A1A1A;opacity:0"></div>
   </div>
@@ -79,12 +81,11 @@ tl.fromTo("#s07-e1-l2s0",{"opacity":0},Object.assign({"opacity":1,"duration":0.2
 tl.fromTo("#s07-e1-l2s0-i",{"y":28},Object.assign({"y":0,"duration":0.45},{ease:SN}),1.45);
 tl.fromTo("#s07-e2-img",{"scale":1.05},Object.assign({"scale":1.15,"duration":3},{ease:IO}),0);
 tl.fromTo("#s07-e2",{"opacity":0,"y":90,"rotation":1.5,"scale":0.92},Object.assign({"opacity":1,"y":0,"rotation":-2.5,"scale":1,"duration":0.7},{ease:SN}),0.2);
-tl.fromTo("#s07-e2-lbl",{"opacity":0,"x":-20},Object.assign({"opacity":1,"x":0,"duration":0.5},{ease:SN}),0.55);
 tl.fromTo("#s07-e2-par",{"y":42},Object.assign({"y":-42,"duration":3,"ease":"none"},{}),0);
 tl.fromTo("#s07-e3-img",{"scale":1},Object.assign({"scale":1.1,"duration":3},{ease:IO}),0);
 tl.fromTo("#s07-e3",{"opacity":0,"y":90,"rotation":6,"scale":0.92},Object.assign({"opacity":1,"y":0,"rotation":2,"scale":1,"duration":0.7},{ease:SN}),0.5);
-tl.fromTo("#s07-e3-lbl",{"opacity":0,"x":-20},Object.assign({"opacity":1,"x":0,"duration":0.5},{ease:SN}),0.85);
 tl.fromTo("#s07-e3-par",{"y":24.5},Object.assign({"y":-24.5,"duration":3,"ease":"none"},{}),0);
+tl.fromTo("#s07-e4",{"opacity":0,"y":-12},Object.assign({"opacity":1,"y":0,"duration":0.5},{ease:SN}),0.7);
 window.__timelines["s07-pusat-kuasa"] = tl;
 })();
 </script>

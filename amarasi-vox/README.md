@@ -61,7 +61,8 @@ Jika Remotion tidak bisa mengunduh Chrome (jaringan tertutup), arahkan ke Chrome
 - **Ganti VO**: timpa `assets/audio/vo-amarasi.wav`, lalu transkripsi ulang untuk mendapatkan timestamp kata,
   sesuaikan `captions` dan waktu `at`/`hl` di storyboard.
 - Tipe elemen yang tersedia: `photo`, `map`, `card`, `kicker`, `headline` (per segmen: `at`, `hl` = highlighter, `strike`),
-  `year`, `text`, `typewriter`, `stamp`, `circle`, `line`, `arrow`, `node`, `tag`, `lowerthird`, `compass`, `rule`.
+  `year`, `text`, `typewriter`, `stamp`, `circle`, `line`, `arrow`, `node`, `tag`, `lowerthird`, `compass`, `rule`,
+  `source` (label ARSIP/ILUSTRASI/FOTO MODERN/SKEMA yang diletakkan di luar gambar: `kind`, `text`, `x`, `y`, `align`).
 
 ## Desain (Vox DNA)
 

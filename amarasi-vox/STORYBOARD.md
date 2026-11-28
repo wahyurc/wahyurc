@@ -32,7 +32,7 @@ Satu-satunya sumber kebenaran adalah `data/storyboard.json`. Remotion dan HyperF
 - Subtitle: panel gading di dasar safe zone (bawah = 1240 px, lebar maks 660 px, Playfair Display italic 42 px, 1–2 baris, `text-wrap: balance`).
 - Watermark `@jasmerah1946` di tengah atas (y 296), kecil, opasitas 55%.
 - Area di bawah 1248 px hanya berisi dekorasi: foto utama scene diulang sebagai "ghost" grayscale pudar.
-- Setiap gambar diberi label sumber: **ARSIP**, **ILUSTRASI**, **FOTO MODERN**, atau **SKEMA**.
+- Setiap gambar diberi label sumber (**ARSIP**, **ILUSTRASI**, **FOTO MODERN**, **SKEMA**) yang diletakkan **di luar gambar**, menempel di bawah bingkai (y 1040), atau di atas bingkai bila ruang bawah dipakai subtitle (peta latar scene 08, strip gravur di kartu koran scene 11, foto keluarga scene 15). Label tidak menutupi isi gambar.
 
 ## Audio
 

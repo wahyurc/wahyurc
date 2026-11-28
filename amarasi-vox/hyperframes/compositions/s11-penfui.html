@@ -30,6 +30,7 @@
 .strike{position:absolute;left:-8px;top:50%;height:.11em;background:#E65100;width:0}
 .year{font-family:Inter,sans-serif;font-weight:900;line-height:1;letter-spacing:-.045em;color:#1A1A1A;white-space:nowrap}
 .stamp{font-family:Inter,sans-serif;font-weight:900;letter-spacing:.08em;line-height:1;padding:12px 22px 10px;white-space:nowrap;background:rgba(244,241,234,.55);mix-blend-mode:multiply;outline-offset:5px}
+.src{display:flex;align-items:stretch;font:700 26px/1.25 "Space Mono",monospace;letter-spacing:.02em;white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.12)}
 .tape{position:absolute;top:-22px;width:160px;height:44px;background:#E5C158;opacity:.85;transform:rotate(-4deg);box-shadow:0 2px 4px rgba(0,0,0,.15);z-index:6}
 
 #root{position:absolute;inset:0;overflow:hidden}
@@ -49,11 +50,12 @@
 <div id="s11-e2" class="abs" style="left:90px;top:530px;width:900px;height:570px;background:#EFEADF;border-top:8px double #1A1A1A;border-bottom:8px double #1A1A1A;box-shadow:0 22px 44px rgba(26,26,26,.22);opacity:0"></div>
 <div id="s11-e3" class="abs" style="left:140px;top:562px;width:800px;font-size:28px;color:#1A1A1A;text-align:center;font-family:'Space Mono',monospace;font-weight:400;line-height:1.45;opacity:0">— CATATAN PERISTIWA —</div>
 <div id="s11-e4" class="abs year" style="left:540px;top:720px;font-size:210px;opacity:0"><span id="s11-e4-s" class="hl" style="padding:0 .06em">1749</span></div>
-<div id="s11-e5" class="abs" style="left:140px;top:830px;width:800px;font-size:76px;color:#1A1A1A;text-align:center;font-family:'Playfair Display',serif;font-weight:900;line-height:1.1;letter-spacing:.01em;opacity:0">PERANG PENFUI</div>
-<div id="s11-e6" class="abs " style="left:150px;top:930px;width:780px;height:150px;overflow:hidden;opacity:0">
+<div id="s11-e5" class="abs" style="left:140px;top:812px;width:800px;font-size:76px;color:#1A1A1A;text-align:center;font-family:'Playfair Display',serif;font-weight:900;line-height:1.1;letter-spacing:.01em;opacity:0">PERANG PENFUI</div>
+<div id="s11-e6" class="abs " style="left:150px;top:964px;width:780px;height:116px;overflow:hidden;opacity:0">
   
-  <div class="inner"><img id="s11-e6-img" class="ph" src="assets/fx/gravur-pertempuran-crop__bw.jpg" style="object-position:50% 55%;transform-origin:50% 55%;" alt=""><div id="s11-e6-lbl" class="lbl" style="left:18px;max-width:612px;background:#E65100;color:#FBFAF6;opacity:0">ILUSTRASI · Gravur konflik</div></div>
+  <div class="inner"><img id="s11-e6-img" class="ph" src="assets/fx/gravur-pertempuran-crop__bw.jpg" style="object-position:50% 55%;transform-origin:50% 55%;" alt=""></div>
 </div>
+<div id="s11-e7" class="abs src" style="top:914px;left:150px;max-width:630px;opacity:0"><span style="background:#E65100;color:#FBFAF6;padding:6px 12px">ILUSTRASI</span><span style="background:#FBFAF6;color:#1A1A1A;padding:6px 12px;border:2px solid #1A1A1A;border-left:0">Gravur konflik</span></div>
     </div></div>
     <div id="s11-dim" class="fill" style="background:#1A1A1A;opacity:0"></div>
   </div>
@@ -83,7 +85,7 @@ tl.fromTo("#s11-e4-s",{"backgroundSize":"0% 58%"},Object.assign({"backgroundSize
 tl.fromTo("#s11-e5",{"opacity":0,"y":24},Object.assign({"opacity":1,"y":0,"duration":0.55},{ease:SN}),2.92);
 tl.fromTo("#s11-e6-img",{"scale":1},Object.assign({"scale":1.08,"duration":5.6},{ease:IO}),0);
 tl.fromTo("#s11-e6",{"opacity":0,"y":90,"rotation":4,"scale":0.92},Object.assign({"opacity":1,"y":0,"rotation":0,"scale":1,"duration":0.7},{ease:SN}),3.2);
-tl.fromTo("#s11-e6-lbl",{"opacity":0,"x":-20},Object.assign({"opacity":1,"x":0,"duration":0.5},{ease:SN}),3.55);
+tl.fromTo("#s11-e7",{"opacity":0,"y":-12},Object.assign({"opacity":1,"y":0,"duration":0.5},{ease:SN}),3.5);
 window.__timelines["s11-penfui"] = tl;
 })();
 </script>

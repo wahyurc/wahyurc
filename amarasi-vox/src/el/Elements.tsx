@@ -666,7 +666,43 @@ export const Rule: React.FC<P> = ({ e, t }) => {
   return <div style={{ position: "absolute", left: e.x + (e.w * (1 - p)) / 2, top: e.y, width: e.w * p, height: 4, background: C.brick }} />;
 };
 
+/** Keterangan sumber (ARSIP/ILUSTRASI/…) – diletakkan di luar gambar, di atas/bawah bingkai */
+export const Source: React.FC<P> = ({ e, t }) => {
+  const k = KIND[e.kind] ?? KIND.arsip;
+  const p = prog(t, e.at, 0.5);
+  const o = outP(t, e.out);
+  const right = e.y > SAFE.lowFrom ? SAFE.rightLow : SAFE.right;
+  const pos: React.CSSProperties =
+    e.align === "right" ? { right: 1080 - e.x, maxWidth: e.x - SAFE.left } : { left: e.x, maxWidth: right - e.x };
+  return (
+    <div
+      style={{
+        position: "absolute",
+        top: e.y,
+        ...pos,
+        display: "flex",
+        alignItems: "stretch",
+        fontFamily: FONT.mono,
+        fontWeight: 700,
+        fontSize: 26,
+        lineHeight: 1.25,
+        letterSpacing: "0.02em",
+        whiteSpace: "nowrap",
+        opacity: p * o,
+        transform: `translateY(${(1 - p) * -12}px)`,
+        boxShadow: "0 4px 10px rgba(0,0,0,.12)",
+      }}
+    >
+      <span style={{ background: k.bg, color: k.fg, border: k.border ? `2px solid ${k.border}` : undefined, padding: "6px 12px" }}>{k.name}</span>
+      <span style={{ background: C.ivory, color: C.ink, padding: "6px 12px", borderTop: `2px solid ${C.ink}`, borderBottom: `2px solid ${C.ink}`, borderRight: `2px solid ${C.ink}` }}>
+        {e.text}
+      </span>
+    </div>
+  );
+};
+
 export const RENDERERS: Record<string, React.FC<P>> = {
+  source: Source,
   photo: Photo,
   card: Card,
   map: MapEl,
