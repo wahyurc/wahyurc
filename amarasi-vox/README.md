@@ -47,7 +47,10 @@ npx hyperframes check                # lint + layout/safe-zone audit
 npx hyperframes preview              # preview di Studio
 npx hyperframes render -o ../out/amarasi-hyperframes.mp4
 
-# atau keduanya sekaligus
+# audit tata letak (teks tertutup gambar, bertumpuk, keluar safe-zone, menabrak subtitle)
+node scripts/audit-layout.cjs
+
+# atau semuanya sekaligus (audit → Remotion → HyperFrames → normalisasi -14 LUFS)
 bash scripts/render-all.sh
 ```
 
