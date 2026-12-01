@@ -1,0 +1,1548 @@
+{
+ "meta": {
+  "title": "Perempuan Muda Indonesia di Forbes 30 Under 30 Asia 2026",
+  "handle": "@jasmerah1946",
+  "ghostText": "30U30",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration": 87.04,
+  "vo": "audio/vo-guide.wav",
+  "bed": "audio/bed-music-sfx.wav",
+  "safe": {
+   "top": 288,
+   "bottom": 1248,
+   "left": 120,
+   "right": 888,
+   "rightLow": 780,
+   "lowFrom": 840
+  }
+ },
+ "captions": [
+  {
+   "t": "Hampir 4.000 nominasi.",
+   "s": 0.0,
+   "e": 1.574
+  },
+  {
+   "t": "Hanya sekitar 300 yang terpilih.",
+   "s": 1.685,
+   "e": 4.537
+  },
+  {
+   "t": "Dan 18 di antaranya, dari Indonesia.",
+   "s": 4.667,
+   "e": 7.407
+  },
+  {
+   "t": "Setiap tahun, Forbes memilih anak muda",
+   "s": 7.704,
+   "e": 10.139
+  },
+  {
+   "t": "di bawah 30 tahun",
+   "s": 10.296,
+   "e": 11.574
+  },
+  {
+   "t": "yang dinilai paling berpengaruh di Asia-Pasifik.",
+   "s": 11.685,
+   "e": 14.167
+  },
+  {
+   "t": "Tahun ini, Indonesia sejajar",
+   "s": 14.389,
+   "e": 16.111
+  },
+  {
+   "t": "dengan Singapura dan Korea Selatan",
+   "s": 16.148,
+   "e": 17.963
+  },
+  {
+   "t": "sebagai negara dengan wakil terbanyak.",
+   "s": 18.037,
+   "e": 20.0
+  },
+  {
+   "t": "Kita kenalan dengan perempuan-perempuan mudanya.",
+   "s": 20.259,
+   "e": 22.685
+  },
+  {
+   "t": "Di panggung musik, ada Tiara Andini,",
+   "s": 22.852,
+   "e": 25.0
+  },
+  {
+   "t": "di kategori Hiburan dan Olahraga.",
+   "s": 25.111,
+   "e": 27.315
+  },
+  {
+   "t": "Di daftar yang sama, girl group No Na:",
+   "s": 27.407,
+   "e": 29.815
+  },
+  {
+   "t": "Baila, Christy, Esther, dan Shazfa.",
+   "s": 29.926,
+   "e": 32.5
+  },
+  {
+   "t": "Dari dunia visual, pelukis dan kreator konten",
+   "s": 32.63,
+   "e": 35.463
+  },
+  {
+   "t": "Erika Richardo.",
+   "s": 35.537,
+   "e": 36.852
+  },
+  {
+   "t": "Salah satu karyanya yang disorot:",
+   "s": 36.963,
+   "e": 38.889
+  },
+  {
+   "t": "mural untuk Garuda Indonesia.",
+   "s": 39.019,
+   "e": 40.648
+  },
+  {
+   "t": "Lalu Eunike Tanzil, komposer dan pianis",
+   "s": 40.833,
+   "e": 43.241
+  },
+  {
+   "t": "berusia 27 tahun.",
+   "s": 43.296,
+   "e": 45.0
+  },
+  {
+   "t": "Di usia 22, Brigitta Gunawan",
+   "s": 45.111,
+   "e": 47.778
+  },
+  {
+   "t": "menggerakkan kampanye 30x30 Indonesia",
+   "s": 47.852,
+   "e": 50.926
+  },
+  {
+   "t": "dan program edukasi laut Diverseas.",
+   "s": 51.037,
+   "e": 53.704
+  },
+  {
+   "t": "Dan di dunia investasi, Nisrina Firyal Fadhlannisa,",
+   "s": 53.852,
+   "e": 57.315
+  },
+  {
+   "t": "27 tahun, dari Arsari Group.",
+   "s": 57.444,
+   "e": 60.0
+  },
+  {
+   "t": "Tapi ada satu angka yang perlu dicatat:",
+   "s": 60.093,
+   "e": 62.13
+  },
+  {
+   "t": "dari seluruh penerima tahun ini,",
+   "s": 62.222,
+   "e": 63.981
+  },
+  {
+   "t": "hanya sekitar seperempat yang perempuan.",
+   "s": 64.037,
+   "e": 66.296
+  },
+  {
+   "t": "Jalannya masih panjang.",
+   "s": 66.444,
+   "e": 67.593
+  },
+  {
+   "t": "Tapi dari panggung, kanvas, piano, sampai lautan,",
+   "s": 67.685,
+   "e": 71.111
+  },
+  {
+   "t": "mereka membuktikan bahwa perempuan muda Indonesia",
+   "s": 71.167,
+   "e": 73.519
+  },
+  {
+   "t": "layak diperhitungkan di Asia.",
+   "s": 73.556,
+   "e": 75.648
+  },
+  {
+   "t": "Siapa yang paling menginspirasimu?",
+   "s": 75.759,
+   "e": 77.778
+  },
+  {
+   "t": "Tulis di kolom komentar.",
+   "s": 77.833,
+   "e": 79.63
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s01-hook",
+   "start": 0.0,
+   "end": 7.685,
+   "transition": "cut",
+   "elements": [
+    {
+     "type": "kicker",
+     "text": "FORBES 30 UNDER 30 ASIA 2026",
+     "x": 134,
+     "y": 352,
+     "at": 0.0
+    },
+    {
+     "type": "stat",
+     "x": 134,
+     "y": 400,
+     "value": 4000,
+     "prefix": "±",
+     "label": "nominasi",
+     "size": 130,
+     "at": 0.0,
+     "instant": true
+    },
+    {
+     "type": "stat",
+     "x": 134,
+     "y": 615,
+     "value": 300,
+     "prefix": "±",
+     "label": "terpilih se-Asia Pasifik",
+     "size": 130,
+     "at": 2.87,
+     "countDur": 0.741
+    },
+    {
+     "type": "stat",
+     "x": 134,
+     "y": 830,
+     "value": 18,
+     "label": "dari Indonesia",
+     "size": 180,
+     "at": 4.722,
+     "countDur": 0.648,
+     "hl": 5.463,
+     "color": "brick"
+    }
+   ]
+  },
+  {
+   "id": "s02-konteks",
+   "start": 7.407,
+   "end": 14.537,
+   "transition": "up",
+   "elements": [
+    {
+     "type": "kicker",
+     "text": "APA ITU 30 UNDER 30?",
+     "x": 134,
+     "y": 352,
+     "at": 7.593
+    },
+    {
+     "type": "headline",
+     "x": 134,
+     "y": 404,
+     "w": 754,
+     "size": 76,
+     "at": 7.685,
+     "lines": [
+      [
+       {
+        "t": "Di bawah ",
+        "at": 10.185
+       },
+       {
+        "t": "30 tahun",
+        "at": 10.648,
+        "hl": 10.778
+       }
+      ],
+      [
+       {
+        "t": "paling berpengaruh",
+        "at": 12.315,
+        "hl": 12.537
+       }
+      ]
+     ]
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       460,
+       690
+      ],
+      [
+       270,
+       830
+      ]
+     ],
+     "at": 11.111,
+     "dur": 0.324,
+     "color": "brick"
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       460,
+       690
+      ],
+      [
+       650,
+       830
+      ]
+     ],
+     "at": 11.481,
+     "dur": 0.324,
+     "color": "brick"
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       460,
+       690
+      ],
+      [
+       300,
+       960
+      ]
+     ],
+     "at": 11.852,
+     "dur": 0.324,
+     "color": "brick"
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       460,
+       690
+      ],
+      [
+       620,
+       960
+      ]
+     ],
+     "at": 12.222,
+     "dur": 0.324,
+     "color": "brick"
+    },
+    {
+     "type": "node",
+     "x": 460,
+     "y": 690,
+     "text": "FORBES",
+     "at": 8.907,
+     "chip": false,
+     "primary": true
+    },
+    {
+     "type": "node",
+     "x": 270,
+     "y": 830,
+     "text": "Hiburan",
+     "at": 11.111,
+     "chip": true
+    },
+    {
+     "type": "node",
+     "x": 650,
+     "y": 830,
+     "text": "Seni",
+     "at": 11.481,
+     "chip": true
+    },
+    {
+     "type": "node",
+     "x": 300,
+     "y": 960,
+     "text": "Keuangan",
+     "at": 11.852,
+     "chip": true
+    },
+    {
+     "type": "node",
+     "x": 620,
+     "y": 960,
+     "text": "Media Sosial",
+     "at": 12.222,
+     "chip": true
+    },
+    {
+     "type": "source",
+     "kind": "data",
+     "text": "Asia Pasifik · edisi ke-11",
+     "x": 134,
+     "y": 1048,
+     "at": 13.333,
+     "align": "left"
+    }
+   ]
+  },
+  {
+   "id": "s03-negara",
+   "start": 14.259,
+   "end": 20.278,
+   "transition": "left",
+   "elements": [
+    {
+     "type": "kicker",
+     "text": "JUMLAH WAKIL PER NEGARA",
+     "x": 134,
+     "y": 352,
+     "at": 14.444
+    },
+    {
+     "type": "headline",
+     "x": 134,
+     "y": 404,
+     "w": 754,
+     "size": 84,
+     "at": 14.444,
+     "lines": [
+      [
+       {
+        "t": "Wakil ",
+        "at": 14.537
+       },
+       {
+        "t": "terbanyak",
+        "at": 19.352,
+        "hl": 19.537
+       }
+      ]
+     ]
+    },
+    {
+     "type": "bars",
+     "x": 134,
+     "y": 560,
+     "w": 646,
+     "max": 18,
+     "items": [
+      {
+       "label": "Indonesia",
+       "value": 18,
+       "at": 15.185,
+       "color": "yellow"
+      },
+      {
+       "label": "Singapura",
+       "value": 18,
+       "at": 16.37,
+       "color": "ink"
+      },
+      {
+       "label": "Korea Selatan",
+       "value": 18,
+       "at": 17.241,
+       "color": "ink"
+      }
+     ]
+    },
+    {
+     "type": "stamp",
+     "text": "SEJAJAR",
+     "x": 640,
+     "y": 975,
+     "rot": -5,
+     "size": 44,
+     "at": 18.056,
+     "color": "brick"
+    },
+    {
+     "type": "source",
+     "kind": "data",
+     "text": "Forbes Asia, Mei 2026",
+     "x": 134,
+     "y": 1048,
+     "at": 14.815,
+     "align": "left"
+    }
+   ]
+  },
+  {
+   "id": "s04-kenalan",
+   "start": 20.093,
+   "end": 22.963,
+   "transition": "up",
+   "elements": [
+    {
+     "type": "kicker",
+     "text": "KENALAN",
+     "x": 134,
+     "y": 352,
+     "at": 20.278
+    },
+    {
+     "type": "headline",
+     "x": 134,
+     "y": 404,
+     "w": 754,
+     "size": 80,
+     "at": 20.278,
+     "lines": [
+      [
+       {
+        "t": "Kenalan dengan",
+        "at": 20.37
+       }
+      ],
+      [
+       {
+        "t": "perempuan-",
+        "at": 21.111
+       }
+      ],
+      [
+       {
+        "t": "perempuan muda",
+        "at": 21.667,
+        "hl": 21.852
+       }
+      ]
+     ]
+    },
+    {
+     "type": "portrait",
+     "initials": "TA",
+     "tone": "yellow",
+     "x": 134,
+     "y": 700,
+     "w": 200,
+     "h": 155,
+     "rot": 2,
+     "at": 20.556,
+     "depth": 0.8,
+     "size": 74
+    },
+    {
+     "type": "portrait",
+     "initials": "NN",
+     "tone": "brick",
+     "x": 354,
+     "y": 700,
+     "w": 200,
+     "h": 155,
+     "rot": -2,
+     "at": 20.852,
+     "depth": 0.8,
+     "size": 74
+    },
+    {
+     "type": "portrait",
+     "initials": "ER",
+     "tone": "mustard",
+     "x": 574,
+     "y": 700,
+     "w": 200,
+     "h": 155,
+     "rot": 2,
+     "at": 21.148,
+     "depth": 0.8,
+     "size": 74
+    },
+    {
+     "type": "portrait",
+     "initials": "ET",
+     "tone": "ink",
+     "x": 134,
+     "y": 875,
+     "w": 200,
+     "h": 155,
+     "rot": -2,
+     "at": 21.444,
+     "depth": 0.8,
+     "size": 74
+    },
+    {
+     "type": "portrait",
+     "initials": "BG",
+     "tone": "yellow",
+     "x": 354,
+     "y": 875,
+     "w": 200,
+     "h": 155,
+     "rot": 2,
+     "at": 21.741,
+     "depth": 0.8,
+     "size": 74
+    },
+    {
+     "type": "portrait",
+     "initials": "NF",
+     "tone": "brick",
+     "x": 574,
+     "y": 875,
+     "w": 200,
+     "h": 155,
+     "rot": -2,
+     "at": 22.037,
+     "depth": 0.8,
+     "size": 74
+    }
+   ]
+  },
+  {
+   "id": "s05-tiara",
+   "start": 22.778,
+   "end": 27.5,
+   "transition": "right",
+   "elements": [
+    {
+     "type": "kicker",
+     "text": "PROFIL 1 · MUSIK",
+     "x": 134,
+     "y": 352,
+     "at": 22.917
+    },
+    {
+     "type": "headline",
+     "x": 134,
+     "y": 404,
+     "w": 754,
+     "size": 88,
+     "at": 22.963,
+     "lines": [
+      [
+       {
+        "t": "Tiara Andini",
+        "at": 24.167,
+        "hl": 24.315
+       }
+      ]
+     ]
+    },
+    {
+     "type": "portrait",
+     "initials": "TA",
+     "tone": "yellow",
+     "x": 110,
+     "y": 560,
+     "w": 360,
+     "h": 360,
+     "rot": -2,
+     "at": 23.056,
+     "depth": 0.8
+    },
+    {
+     "type": "text",
+     "text": "BIDANG",
+     "x": 510,
+     "y": 560,
+     "w": 370,
+     "size": 26,
+     "font": "monoBold",
+     "color": "brick",
+     "at": 23.611
+    },
+    {
+     "type": "text",
+     "text": "Penyanyi",
+     "x": 510,
+     "y": 598,
+     "w": 370,
+     "size": 40,
+     "font": "serifBold",
+     "at": 23.704
+    },
+    {
+     "type": "text",
+     "text": "KATEGORI FORBES",
+     "x": 510,
+     "y": 680,
+     "w": 370,
+     "size": 26,
+     "font": "monoBold",
+     "color": "brick",
+     "at": 25.463
+    },
+    {
+     "type": "text",
+     "text": "Entertainment & Sports",
+     "x": 510,
+     "y": 718,
+     "w": 370,
+     "size": 36,
+     "font": "serifBold",
+     "at": 25.556
+    },
+    {
+     "type": "stamp",
+     "text": "30 UNDER 30",
+     "x": 590,
+     "y": 1000,
+     "rot": -6,
+     "size": 40,
+     "at": 26.296,
+     "color": "brick"
+    }
+   ]
+  },
+  {
+   "id": "s06-nona",
+   "start": 27.315,
+   "end": 32.731,
+   "transition": "up",
+   "elements": [
+    {
+     "type": "kicker",
+     "text": "PROFIL 2 · MUSIK",
+     "x": 134,
+     "y": 352,
+     "at": 27.5
+    },
+    {
+     "type": "headline",
+     "x": 134,
+     "y": 404,
+     "w": 754,
+     "size": 96,
+     "at": 27.593,
+     "lines": [
+      [
+       {
+        "t": "No Na",
+        "at": 29.167,
+        "hl": 29.315
+       }
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "text": "FORMAT",
+     "x": 510,
+     "y": 560,
+     "w": 370,
+     "size": 26,
+     "font": "monoBold",
+     "color": "brick",
+     "at": 28.704
+    },
+    {
+     "type": "text",
+     "text": "Girl group",
+     "x": 510,
+     "y": 598,
+     "w": 370,
+     "size": 40,
+     "font": "serifBold",
+     "at": 28.796
+    },
+    {
+     "type": "text",
+     "text": "KATEGORI FORBES",
+     "x": 510,
+     "y": 680,
+     "w": 370,
+     "size": 26,
+     "font": "monoBold",
+     "color": "brick",
+     "at": 29.537
+    },
+    {
+     "type": "text",
+     "text": "Entertainment & Sports",
+     "x": 510,
+     "y": 718,
+     "w": 370,
+     "size": 36,
+     "font": "serifBold",
+     "at": 29.63
+    },
+    {
+     "type": "portrait",
+     "initials": "B",
+     "tone": "brick",
+     "x": 110,
+     "y": 560,
+     "w": 175,
+     "h": 175,
+     "rot": 2,
+     "at": 29.926,
+     "depth": 0.8,
+     "name": "Baila",
+     "size": 72
+    },
+    {
+     "type": "portrait",
+     "initials": "C",
+     "tone": "yellow",
+     "x": 300,
+     "y": 560,
+     "w": 175,
+     "h": 175,
+     "rot": -2,
+     "at": 30.611,
+     "depth": 0.8,
+     "name": "Christy",
+     "size": 72
+    },
+    {
+     "type": "portrait",
+     "initials": "E",
+     "tone": "mustard",
+     "x": 110,
+     "y": 750,
+     "w": 175,
+     "h": 175,
+     "rot": -2,
+     "at": 31.204,
+     "depth": 0.8,
+     "name": "Esther",
+     "size": 72
+    },
+    {
+     "type": "portrait",
+     "initials": "S",
+     "tone": "ink",
+     "x": 300,
+     "y": 750,
+     "w": 175,
+     "h": 175,
+     "rot": 2,
+     "at": 31.944,
+     "depth": 0.8,
+     "name": "Shazfa",
+     "size": 72
+    }
+   ]
+  },
+  {
+   "id": "s07-erika",
+   "start": 32.593,
+   "end": 40.926,
+   "transition": "left",
+   "elements": [
+    {
+     "type": "kicker",
+     "text": "PROFIL 3 · SENI VISUAL",
+     "x": 134,
+     "y": 352,
+     "at": 32.731
+    },
+    {
+     "type": "headline",
+     "x": 134,
+     "y": 404,
+     "w": 754,
+     "size": 80,
+     "at": 32.778,
+     "lines": [
+      [
+       {
+        "t": "Erika Richardo",
+        "at": 35.37,
+        "hl": 35.537
+       }
+      ]
+     ]
+    },
+    {
+     "type": "portrait",
+     "initials": "ER",
+     "tone": "mustard",
+     "x": 110,
+     "y": 560,
+     "w": 360,
+     "h": 360,
+     "rot": -2,
+     "at": 32.87,
+     "depth": 0.8
+    },
+    {
+     "type": "text",
+     "text": "BIDANG",
+     "x": 510,
+     "y": 545,
+     "w": 370,
+     "size": 26,
+     "font": "monoBold",
+     "color": "brick",
+     "at": 33.981
+    },
+    {
+     "type": "text",
+     "text": "Pelukis & kreator konten",
+     "x": 510,
+     "y": 583,
+     "w": 370,
+     "size": 36,
+     "font": "serifBold",
+     "at": 34.074
+    },
+    {
+     "type": "text",
+     "text": "KATEGORI FORBES",
+     "x": 510,
+     "y": 690,
+     "w": 370,
+     "size": 26,
+     "font": "monoBold",
+     "color": "brick",
+     "at": 36.019
+    },
+    {
+     "type": "text",
+     "text": "Social Media, Marketing & Advertising",
+     "x": 510,
+     "y": 728,
+     "w": 370,
+     "size": 30,
+     "font": "serifBold",
+     "at": 36.111
+    },
+    {
+     "type": "lowerthird",
+     "title": "Mural Garuda Indonesia",
+     "sub": "salah satu karya yang disorot",
+     "x": 134,
+     "y": 955,
+     "w": 646,
+     "at": 38.796,
+     "hlTitle": 39.537
+    }
+   ]
+  },
+  {
+   "id": "s08-eunike",
+   "start": 40.741,
+   "end": 45.231,
+   "transition": "right",
+   "elements": [
+    {
+     "type": "kicker",
+     "text": "PROFIL 4 · SENI",
+     "x": 134,
+     "y": 352,
+     "at": 40.88
+    },
+    {
+     "type": "headline",
+     "x": 134,
+     "y": 404,
+     "w": 754,
+     "size": 84,
+     "at": 40.926,
+     "lines": [
+      [
+       {
+        "t": "Eunike Tanzil",
+        "at": 41.019,
+        "hl": 41.157
+       }
+      ]
+     ]
+    },
+    {
+     "type": "portrait",
+     "initials": "ET",
+     "tone": "ink",
+     "x": 110,
+     "y": 560,
+     "w": 360,
+     "h": 360,
+     "rot": -2,
+     "at": 41.019,
+     "depth": 0.8
+    },
+    {
+     "type": "text",
+     "text": "BIDANG",
+     "x": 510,
+     "y": 560,
+     "w": 370,
+     "size": 26,
+     "font": "monoBold",
+     "color": "brick",
+     "at": 42.13
+    },
+    {
+     "type": "text",
+     "text": "Komposer & pianis",
+     "x": 510,
+     "y": 598,
+     "w": 370,
+     "size": 40,
+     "font": "serifBold",
+     "at": 42.222
+    },
+    {
+     "type": "stat",
+     "x": 510,
+     "y": 690,
+     "value": 27,
+     "label": "tahun",
+     "size": 120,
+     "at": 43.704,
+     "countDur": 0.463
+    }
+   ]
+  },
+  {
+   "id": "s09-brigitta",
+   "start": 45.093,
+   "end": 53.981,
+   "transition": "up",
+   "elements": [
+    {
+     "type": "kicker",
+     "text": "PROFIL 5 · KELAUTAN",
+     "x": 134,
+     "y": 352,
+     "at": 45.231
+    },
+    {
+     "type": "headline",
+     "x": 134,
+     "y": 404,
+     "w": 754,
+     "size": 74,
+     "at": 45.278,
+     "lines": [
+      [
+       {
+        "t": "Brigitta Gunawan",
+        "at": 46.898,
+        "hl": 47.037
+       }
+      ]
+     ]
+    },
+    {
+     "type": "portrait",
+     "initials": "BG",
+     "tone": "yellow",
+     "x": 110,
+     "y": 560,
+     "w": 360,
+     "h": 360,
+     "rot": -2,
+     "at": 45.37,
+     "depth": 0.8
+    },
+    {
+     "type": "stat",
+     "x": 510,
+     "y": 560,
+     "value": 22,
+     "label": "tahun",
+     "size": 120,
+     "at": 45.833,
+     "countDur": 0.463
+    },
+    {
+     "type": "text",
+     "text": "KAMPANYE",
+     "x": 510,
+     "y": 735,
+     "w": 370,
+     "size": 26,
+     "font": "monoBold",
+     "color": "brick",
+     "at": 48.796
+    },
+    {
+     "type": "text",
+     "text": "30x30 Indonesia",
+     "x": 510,
+     "y": 773,
+     "w": 370,
+     "size": 36,
+     "font": "serifBold",
+     "at": 48.889
+    },
+    {
+     "type": "lowerthird",
+     "title": "Diverseas",
+     "sub": "program edukasi laut",
+     "x": 134,
+     "y": 955,
+     "w": 646,
+     "at": 52.685,
+     "hlTitle": 52.963
+    }
+   ]
+  },
+  {
+   "id": "s10-nisrina",
+   "start": 53.796,
+   "end": 60.185,
+   "transition": "left",
+   "elements": [
+    {
+     "type": "kicker",
+     "text": "PROFIL 6 · INVESTASI",
+     "x": 134,
+     "y": 352,
+     "at": 53.935
+    },
+    {
+     "type": "headline",
+     "x": 134,
+     "y": 404,
+     "w": 754,
+     "size": 72,
+     "at": 53.981,
+     "lines": [
+      [
+       {
+        "t": "Nisrina Firyal",
+        "at": 55.463,
+        "hl": 55.611
+       }
+      ],
+      [
+       {
+        "t": "Fadhlannisa",
+        "at": 56.296,
+        "hl": 56.407
+       }
+      ]
+     ]
+    },
+    {
+     "type": "portrait",
+     "initials": "NF",
+     "tone": "brick",
+     "x": 110,
+     "y": 590,
+     "w": 360,
+     "h": 340,
+     "rot": -2,
+     "at": 54.074,
+     "depth": 0.8
+    },
+    {
+     "type": "text",
+     "text": "BIDANG",
+     "x": 510,
+     "y": 590,
+     "w": 370,
+     "size": 26,
+     "font": "monoBold",
+     "color": "brick",
+     "at": 54.537
+    },
+    {
+     "type": "text",
+     "text": "Investasi",
+     "x": 510,
+     "y": 628,
+     "w": 370,
+     "size": 40,
+     "font": "serifBold",
+     "at": 54.63
+    },
+    {
+     "type": "stat",
+     "x": 510,
+     "y": 700,
+     "value": 27,
+     "label": "tahun",
+     "size": 96,
+     "at": 57.315,
+     "countDur": 0.463
+    },
+    {
+     "type": "text",
+     "text": "ORGANISASI",
+     "x": 510,
+     "y": 860,
+     "w": 370,
+     "size": 26,
+     "font": "monoBold",
+     "color": "brick",
+     "at": 58.889
+    },
+    {
+     "type": "text",
+     "text": "Arsari Group",
+     "x": 510,
+     "y": 898,
+     "w": 370,
+     "size": 36,
+     "font": "serifBold",
+     "at": 58.981
+    }
+   ]
+  },
+  {
+   "id": "s11-angka",
+   "start": 60.0,
+   "end": 66.574,
+   "transition": "up",
+   "elements": [
+    {
+     "type": "kicker",
+     "text": "SATU ANGKA LAGI",
+     "x": 134,
+     "y": 352,
+     "at": 60.139
+    },
+    {
+     "type": "headline",
+     "x": 134,
+     "y": 404,
+     "w": 754,
+     "size": 80,
+     "at": 60.185,
+     "lines": [
+      [
+       {
+        "t": "Satu angka",
+        "at": 60.185
+       }
+      ],
+      [
+       {
+        "t": "yang perlu dicatat",
+        "at": 61.389,
+        "hl": 61.685
+       }
+      ]
+     ],
+     "out": 63.889
+    },
+    {
+     "type": "headline",
+     "x": 134,
+     "y": 404,
+     "w": 754,
+     "size": 66,
+     "at": 63.935,
+     "lines": [
+      [
+       {
+        "t": "±1 dari 4",
+        "at": 63.981,
+        "hl": 64.852,
+        "color": "brick"
+       }
+      ],
+      [
+       {
+        "t": "penerima perempuan",
+        "at": 65.37
+       }
+      ]
+     ]
+    },
+    {
+     "type": "waffle",
+     "x": 168,
+     "y": 640,
+     "cols": 10,
+     "rows": 4,
+     "cell": 60,
+     "gap": 16,
+     "at": 62.222,
+     "fill": 10,
+     "fillAt": 64.352,
+     "fillDur": 1.111
+    },
+    {
+     "type": "text",
+     "text": "tiap titik = 2,5% penerima",
+     "x": 134,
+     "y": 950,
+     "w": 646,
+     "size": 30,
+     "font": "mono",
+     "color": "muted",
+     "at": 65.185
+    },
+    {
+     "type": "source",
+     "kind": "data",
+     "text": "Forbes Middle East, 2026",
+     "x": 134,
+     "y": 1048,
+     "at": 62.407,
+     "align": "left"
+    }
+   ]
+  },
+  {
+   "id": "s12-penutup",
+   "start": 66.389,
+   "end": 75.88,
+   "transition": "right",
+   "elements": [
+    {
+     "type": "kicker",
+     "text": "PENUTUP",
+     "x": 134,
+     "y": 352,
+     "at": 66.574
+    },
+    {
+     "type": "headline",
+     "x": 134,
+     "y": 404,
+     "w": 754,
+     "size": 88,
+     "at": 66.574,
+     "lines": [
+      [
+       {
+        "t": "Jalannya",
+        "at": 66.574
+       }
+      ],
+      [
+       {
+        "t": "masih panjang.",
+        "at": 67.037
+       }
+      ]
+     ],
+     "out": 71.019
+    },
+    {
+     "type": "headline",
+     "x": 134,
+     "y": 404,
+     "w": 754,
+     "size": 80,
+     "at": 71.157,
+     "lines": [
+      [
+       {
+        "t": "Layak",
+        "at": 71.204
+       }
+      ],
+      [
+       {
+        "t": "diperhitungkan",
+        "at": 73.981,
+        "hl": 74.204
+       }
+      ],
+      [
+       {
+        "t": "di Asia.",
+        "at": 74.815
+       }
+      ]
+     ]
+    },
+    {
+     "type": "node",
+     "x": 300,
+     "y": 720,
+     "text": "panggung",
+     "at": 68.426,
+     "chip": true
+    },
+    {
+     "type": "node",
+     "x": 640,
+     "y": 720,
+     "text": "kanvas",
+     "at": 69.093,
+     "chip": true
+    },
+    {
+     "type": "node",
+     "x": 300,
+     "y": 840,
+     "text": "piano",
+     "at": 69.444,
+     "chip": true
+    },
+    {
+     "type": "node",
+     "x": 640,
+     "y": 840,
+     "text": "lautan",
+     "at": 70.648,
+     "chip": true
+    },
+    {
+     "type": "portrait",
+     "initials": "TA",
+     "tone": "yellow",
+     "x": 134,
+     "y": 930,
+     "w": 96,
+     "h": 96,
+     "rot": 0,
+     "at": 71.481,
+     "depth": 0.8,
+     "size": 40
+    },
+    {
+     "type": "portrait",
+     "initials": "NN",
+     "tone": "brick",
+     "x": 242,
+     "y": 930,
+     "w": 96,
+     "h": 96,
+     "rot": 0,
+     "at": 71.713,
+     "depth": 0.8,
+     "size": 40
+    },
+    {
+     "type": "portrait",
+     "initials": "ER",
+     "tone": "mustard",
+     "x": 350,
+     "y": 930,
+     "w": 96,
+     "h": 96,
+     "rot": 0,
+     "at": 71.944,
+     "depth": 0.8,
+     "size": 40
+    },
+    {
+     "type": "portrait",
+     "initials": "ET",
+     "tone": "ink",
+     "x": 458,
+     "y": 930,
+     "w": 96,
+     "h": 96,
+     "rot": 0,
+     "at": 72.176,
+     "depth": 0.8,
+     "size": 40
+    },
+    {
+     "type": "portrait",
+     "initials": "BG",
+     "tone": "yellow",
+     "x": 566,
+     "y": 930,
+     "w": 96,
+     "h": 96,
+     "rot": 0,
+     "at": 72.407,
+     "depth": 0.8,
+     "size": 40
+    },
+    {
+     "type": "portrait",
+     "initials": "NF",
+     "tone": "brick",
+     "x": 674,
+     "y": 930,
+     "w": 96,
+     "h": 96,
+     "rot": 0,
+     "at": 72.639,
+     "depth": 0.8,
+     "size": 40
+    }
+   ]
+  },
+  {
+   "id": "s13-cta",
+   "start": 75.741,
+   "end": 87.037,
+   "transition": "up",
+   "elements": [
+    {
+     "type": "headline",
+     "x": 134,
+     "y": 430,
+     "w": 754,
+     "size": 80,
+     "at": 75.833,
+     "lines": [
+      [
+       {
+        "t": "Siapa yang paling",
+        "at": 75.833
+       }
+      ],
+      [
+       {
+        "t": "menginspirasimu?",
+        "at": 76.296,
+        "hl": 76.481
+       }
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Tulis di kolom komentar",
+     "x": 134,
+     "y": 640,
+     "w": 754,
+     "size": 52,
+     "font": "serif",
+     "at": 77.778
+    },
+    {
+     "type": "arrow",
+     "points": [
+      [
+       700,
+       720
+      ],
+      [
+       700,
+       860
+      ]
+     ],
+     "at": 78.148,
+     "dur": 0.417,
+     "color": "brick"
+    },
+    {
+     "type": "rule",
+     "x": 134,
+     "y": 900,
+     "w": 300,
+     "at": 79.63
+    },
+    {
+     "type": "text",
+     "text": "@jasmerah1946",
+     "x": 134,
+     "y": 925,
+     "w": 646,
+     "size": 44,
+     "font": "monoBold",
+     "at": 79.815
+    },
+    {
+     "type": "text",
+     "text": "Sumber: Forbes 30 Under 30 Asia 2026 (rilis 27 Mei 2026), Forbes Middle East, dan pemberitaan media nasional.",
+     "x": 134,
+     "y": 995,
+     "w": 646,
+     "size": 28,
+     "font": "mono",
+     "color": "muted",
+     "at": 80.185
+    }
+   ]
+  }
+ ]
+}

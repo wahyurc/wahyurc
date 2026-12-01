@@ -1,0 +1,103 @@
+<template>
+<style>
+@font-face{font-family:"Inter";font-weight:400;font-style:normal;src:url("assets/fonts/inter-latin-400-normal.woff2") format("woff2");}
+@font-face{font-family:"Inter";font-weight:700;font-style:normal;src:url("assets/fonts/inter-latin-700-normal.woff2") format("woff2");}
+@font-face{font-family:"Inter";font-weight:800;font-style:normal;src:url("assets/fonts/inter-latin-800-normal.woff2") format("woff2");}
+@font-face{font-family:"Inter";font-weight:900;font-style:normal;src:url("assets/fonts/inter-latin-900-normal.woff2") format("woff2");}
+@font-face{font-family:"Playfair Display";font-weight:600;font-style:italic;src:url("assets/fonts/playfair-display-latin-600-italic.woff2") format("woff2");}
+@font-face{font-family:"Playfair Display";font-weight:700;font-style:italic;src:url("assets/fonts/playfair-display-latin-700-italic.woff2") format("woff2");}
+@font-face{font-family:"Playfair Display";font-weight:700;font-style:normal;src:url("assets/fonts/playfair-display-latin-700-normal.woff2") format("woff2");}
+@font-face{font-family:"Playfair Display";font-weight:900;font-style:normal;src:url("assets/fonts/playfair-display-latin-900-normal.woff2") format("woff2");}
+@font-face{font-family:"Space Mono";font-weight:400;font-style:normal;src:url("assets/fonts/space-mono-latin-400-normal.woff2") format("woff2");}
+@font-face{font-family:"Space Mono";font-weight:700;font-style:normal;src:url("assets/fonts/space-mono-latin-700-normal.woff2") format("woff2");}
+.abs{position:absolute}
+.fill{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.paper{background:#F4F1EA}
+.tex{width:100%;height:100%;object-fit:cover;opacity:.3;mix-blend-mode:multiply}
+.dots{background-image:radial-gradient(rgba(26,26,26,.11) 2px,transparent 2.5px);background-size:36px 36px;background-position:18px 18px}
+.ghost{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;opacity:.2;-webkit-mask-image:linear-gradient(to bottom,transparent 52%,#000 85%);mask-image:linear-gradient(to bottom,transparent 52%,#000 85%)}
+.frame{background:#FBFAF6;padding:12px;box-shadow:0 22px 44px rgba(26,26,26,.28),0 3px 8px rgba(26,26,26,.18)}
+.inner{position:relative;width:100%;height:100%;overflow:hidden}
+.ph{width:100%;height:100%;object-fit:cover}
+.lbl{position:absolute;top:18px;font:700 26px/1.25 "Space Mono",monospace;letter-spacing:.02em;padding:6px 12px;z-index:5}
+.hl{background-image:linear-gradient(#FFE600,#FFE600);background-repeat:no-repeat;background-position:0 82%;background-size:0% 58%;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.kick{display:flex;align-items:center;gap:14px}
+.kbar{width:44px;height:8px;background:#E65100}
+.ktxt{font:700 30px "Space Mono",monospace;letter-spacing:.12em;color:#1A1A1A;white-space:nowrap}
+.head{font-family:Inter,sans-serif;font-weight:900;line-height:1.06;letter-spacing:-.025em;color:#1A1A1A}
+.seg{position:relative;display:inline;white-space:pre}
+.segi{display:inline-block}
+.strike{position:absolute;left:-8px;top:50%;height:.11em;background:#E65100;width:0}
+.year{font-family:Inter,sans-serif;font-weight:900;line-height:1;letter-spacing:-.045em;color:#1A1A1A;white-space:nowrap}
+.stamp{font-family:Inter,sans-serif;font-weight:900;letter-spacing:.08em;line-height:1;padding:12px 22px 10px;white-space:nowrap;background:rgba(244,241,234,.55);mix-blend-mode:multiply;outline-offset:5px}
+.src{display:flex;align-items:stretch;font:700 26px/1.25 "Space Mono",monospace;letter-spacing:.02em;white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.12)}
+.tape{position:absolute;top:-22px;width:160px;height:44px;background:#E5C158;opacity:.85;transform:rotate(-4deg);box-shadow:0 2px 4px rgba(0,0,0,.15);z-index:6}
+
+#root{position:absolute;inset:0;overflow:hidden}
+#s09-wrap{}
+#s09-sheet{overflow:hidden;box-shadow:0 0 70px rgba(0,0,0,.35)}
+#s09-cam,#s09-out{transform-origin:50% 45%}
+</style>
+<div id="root" data-composition-id="s09-brigitta" data-width="1080" data-height="1920" data-layout-allow-overlap data-layout-allow-overflow>
+  <div id="s09-wrap" class="fill">
+  <div id="s09-sheet" class="fill paper">
+    <img class="tex abs" style="left:0;top:0" src="assets/fx/paper-texture__paper.jpg" alt="">
+    <div class="fill dots"></div>
+    <div class="abs" style="left:-40px;top:1180px;font:900 620px/1 Inter,sans-serif;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:3px rgba(26,26,26,.12);white-space:nowrap" data-layout-ignore>30U30</div>
+    <div id="s09-out" class="fill"><div id="s09-cam" class="fill">
+<div id="s09-e0" class="abs kick" style="left:134px;top:352px"><div id="s09-e0-bar" class="kbar" style="width:0"></div><div id="s09-e0-t" class="ktxt" style="clip-path:inset(0 100% 0 0)">PROFIL 5 · KELAUTAN</div></div>
+<div id="s09-e1" class="abs head" style="left:134px;top:404px;width:754px;font-size:74px;text-align:left"><div><span id="s09-e1-l0s0" class="seg hl" style="color:#1A1A1A;opacity:0"><span id="s09-e1-l0s0-i" class="segi">Brigitta Gunawan</span></span></div></div>
+<div id="s09-e2-par" class="fill"><div id="s09-e2" class="abs frame" style="left:110px;top:560px;width:360px;height:360px;opacity:0"><div class="inner" style="background:#FFE600"><div class="fill" style="width:100%;height:100%;background-image:radial-gradient(rgba(26,26,26,.16) 2.5px,transparent 3px);background-size:16px 16px"></div><div class="abs" style="inset:0;display:flex;align-items:center;justify-content:center;font:900 150px 'Playfair Display',serif;color:#1A1A1A;letter-spacing:-.02em;padding-bottom:0px">BG</div></div></div></div>
+<div id="s09-e3" class="abs" style="left:510px;top:560px;opacity:0"><div style="font:900 120px/.95 Inter,sans-serif;letter-spacing:-.045em;color:#1A1A1A;white-space:nowrap"><span id="s09-e3-n" class="hl" style="padding:0 .04em">0</span></div><div style="font:italic 600 34px/1.2 'Playfair Display',serif;color:#1A1A1A;margin-top:4px">tahun</div></div>
+<div id="s09-e4" class="abs" style="left:510px;top:735px;width:370px;font-size:26px;color:#E65100;text-align:left;font-family:'Space Mono',monospace;font-weight:700;line-height:1.3;opacity:0">KAMPANYE</div>
+<div id="s09-e5" class="abs" style="left:510px;top:773px;width:370px;font-size:36px;color:#1A1A1A;text-align:left;font-family:'Playfair Display',serif;font-weight:900;line-height:1.1;letter-spacing:.01em;opacity:0">30x30 Indonesia</div>
+<div id="s09-e6" class="abs" style="left:134px;top:955px;max-width:646px;background:#FBFAF6;border-left:12px solid #E65100;padding:14px 24px 16px 22px;box-shadow:0 14px 30px rgba(0,0,0,.25);clip-path:inset(-20px 100% -20px 0px)">
+  <div id="s09-e6-t" style="font:900 46px/1.08 Inter,sans-serif;color:#1A1A1A"><span id="s09-e6-h" class="hl">Diverseas</span></div>
+  <div id="s09-e6-s" style="font:400 28px/1.3 'Space Mono',monospace;color:#5A554C;margin-top:6px;opacity:0">program edukasi laut</div></div>
+    </div></div>
+    <div id="s09-dim" class="fill" style="background:#1A1A1A;opacity:0"></div>
+  </div>
+  </div>
+</div>
+<script>
+(()=>{
+const bz=(a,b,c,d)=>{const cx=3*a,bx=3*(c-a)-cx,ax=1-cx-bx,cy=3*b,by=3*(d-b)-cy,ay=1-cy-by;const X=t=>((ax*t+bx)*t+cx)*t,Y=t=>((ay*t+by)*t+cy)*t,D=t=>(3*ax*t+2*bx)*t+cx;return x=>{if(x<=0)return 0;if(x>=1)return 1;let t=x;for(let i=0;i<10;i++){const e=X(t)-x,dd=D(t);if(Math.abs(e)<1e-7||Math.abs(dd)<1e-7)break;t-=e/dd;}return Y(t);};};
+const SN=bz(.22,1,.36,1),IO=bz(.65,0,.35,1);
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#s09-sheet",{y:1920,rotation:3},{y:0,rotation:0,duration:0.5,ease:SN},0);
+tl.fromTo("#s09-cam",{scale:1},{scale:1.035,duration:8.888,ease:"none"},0);
+tl.fromTo("#s09-out",{scale:1},{scale:0.94,duration:0.5,ease:"none",immediateRender:false},8.703);
+tl.fromTo("#s09-dim",{opacity:0},{opacity:0.3,duration:0.5,ease:"none",immediateRender:false},8.703);
+tl.fromTo("#s09-e0-bar",{"width":0},Object.assign({"width":44,"duration":0.55},{ease:SN}),0.138);
+tl.fromTo("#s09-e0-t",{"clipPath":"inset(0% 100% 0% 0%)"},Object.assign({"clipPath":"inset(0% 0% 0% 0%)","duration":0.55},{ease:SN}),0.138);
+tl.fromTo("#s09-e1-l0s0",{"opacity":0},Object.assign({"opacity":1,"duration":0.22},{ease:"none"}),1.805);
+tl.fromTo("#s09-e1-l0s0-i",{"y":25.9},Object.assign({"y":0,"duration":0.45},{ease:SN}),1.805);
+tl.fromTo("#s09-e1-l0s0",{"backgroundSize":"0% 58%"},Object.assign({"backgroundSize":"100% 58%","duration":0.4},{ease:SN}),1.944);
+tl.fromTo("#s09-e2",{"opacity":0,"y":90,"rotation":2,"scale":0.92},Object.assign({"opacity":1,"y":0,"rotation":-2,"scale":1,"duration":0.7},{ease:SN}),0.277);
+tl.fromTo("#s09-e2-par",{"y":28},Object.assign({"y":-28,"duration":8.888,"ease":"none"},{}),0);
+tl.fromTo("#s09-e3",{"opacity":0,"y":30},Object.assign({"opacity":1,"y":0,"duration":0.45},{ease:SN}),0.74);
+tl.set("#s09-e3-n",{textContent:"0"},0.74);
+tl.set("#s09-e3-n",{textContent:"0"},0.773);
+tl.set("#s09-e3-n",{textContent:"0"},0.806);
+tl.set("#s09-e3-n",{textContent:"1"},0.839);
+tl.set("#s09-e3-n",{textContent:"2"},0.872);
+tl.set("#s09-e3-n",{textContent:"4"},0.905);
+tl.set("#s09-e3-n",{textContent:"7"},0.938);
+tl.set("#s09-e3-n",{textContent:"11"},0.972);
+tl.set("#s09-e3-n",{textContent:"15"},1.005);
+tl.set("#s09-e3-n",{textContent:"18"},1.038);
+tl.set("#s09-e3-n",{textContent:"20"},1.071);
+tl.set("#s09-e3-n",{textContent:"21"},1.104);
+tl.set("#s09-e3-n",{textContent:"22"},1.137);
+tl.set("#s09-e3-n",{textContent:"22"},1.17);
+tl.set("#s09-e3-n",{textContent:"22"},1.203);
+tl.fromTo("#s09-e4",{"opacity":0,"y":24},Object.assign({"opacity":1,"y":0,"duration":0.55},{ease:SN}),3.703);
+tl.fromTo("#s09-e5",{"opacity":0,"y":24},Object.assign({"opacity":1,"y":0,"duration":0.55},{ease:SN}),3.796);
+tl.fromTo("#s09-e6",{"clipPath":"inset(-20px 100% -20px 0px)"},Object.assign({"clipPath":"inset(-20px 0% -20px 0px)","duration":0.55},{ease:SN}),7.592);
+tl.fromTo("#s09-e6-t",{"x":-30},Object.assign({"x":0,"duration":0.5},{ease:SN}),7.742);
+tl.fromTo("#s09-e6-s",{"opacity":0},Object.assign({"opacity":1,"duration":0.5},{ease:SN}),7.742);
+tl.fromTo("#s09-e6-h",{"backgroundSize":"0% 58%"},Object.assign({"backgroundSize":"100% 58%","duration":0.45},{ease:SN}),7.87);
+window.__timelines["s09-brigitta"] = tl;
+})();
+</script>
+</template>

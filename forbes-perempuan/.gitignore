@@ -1,0 +1,7 @@
+node_modules/
+out/
+hyperframes/assets/
+.cache/
+*.log
+hyperframes/.hyperframes/
+hyperframes/renders/

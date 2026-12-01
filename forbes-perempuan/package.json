@@ -1,0 +1,27 @@
+{
+  "name": "forbes-perempuan-explainer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts Forbes out/forbes-remotion.mp4",
+    "hf:build": "node scripts/build-hyperframes.mjs",
+    "hf:preview": "cd hyperframes && hyperframes preview",
+    "hf:render": "cd hyperframes && hyperframes render -o ../out/forbes-hyperframes.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": {
+    "@fontsource/inter": "5.2.8",
+    "@fontsource/playfair-display": "5.2.8",
+    "@fontsource/space-mono": "5.2.9",
+    "@types/react": "19.2.2",
+    "gsap": "^3.13.0",
+    "hyperframes": "0.9.104",
+    "typescript": "5.9.3"
+  }
+}
