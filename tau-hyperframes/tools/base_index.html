@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="id" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #eaecef;
+        --ink: #1f2937;
+        --red: #c62828;
+        --yellow: #ffb703;
+        --font-display: Arial, Helvetica, sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px; height: 1920px; overflow: hidden;
+        background: var(--ground);
+      }
+      #root {
+        position: relative; width: 100%; height: 100%;
+        font-family: var(--font-display);
+        background:
+          radial-gradient(ellipse 70% 45% at 50% 42%, #ffffff 0%, #f3f4f6 45%, #eaecef 75%, #dfe2e7 100%);
+      }
+      #stage { position: absolute; inset: 0; }
+      #tau-svg {
+        position: absolute; left: 150px; top: 350px;
+        width: 780px; height: 1560px; overflow: visible;
+      }
+      #chip {
+        position: absolute; top: 250px; left: 50%; transform: translateX(-50%);
+        height: 76px; padding: 0 34px 0 26px; border-radius: 38px;
+        background: var(--ink); color: #fff;
+        display: flex; align-items: center; gap: 16px;
+        box-shadow: 0 10px 24px rgba(31, 41, 55, 0.22);
+        font-size: 34px; font-weight: 700; letter-spacing: 0.01em; white-space: nowrap;
+      }
+      #chip .dot { width: 18px; height: 18px; border-radius: 50%; background: var(--yellow); }
+      #chip .lbl { position: relative; display: inline-block; width: 230px; height: 40px; }
+      #chip .lbl span {
+        position: absolute; left: 0; top: 0; line-height: 40px;
+        color: var(--yellow); opacity: 0;
+      }
+      #wm {
+        position: absolute; top: 342px; left: 0; right: 0; text-align: center;
+        font-size: 28px; font-weight: 700; color: rgb(108, 114, 124); letter-spacing: 0.04em;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="15" data-track-index="0">
+        <!--
+          TAU — karakter mau.tau.semua, SVG berlapis dengan shading ala 3D.
+          Cahaya utama dari kiri-atas, rim light tipis di kanan.
+          Grup untuk rigging: #hair-back, #head, #hair, #eyebrows, #eyes, #mouth,
+          #torso-hoodie, #arm-left (lengan kiri Tau = kanan layar, ada jam),
+          #arm-right, #pants-cargo, #sneakers.
+          ViewBox 600x1200, pusat badan x=300.
+        -->
+        <svg id="tau-svg" viewBox="0 0 600 1200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- ===== Kulit ===== -->
+            <radialGradient id="g-skin-face" cx="0.45" cy="0.42" r="0.74" fx="0.38" fy="0.32">
+              <stop offset="0" stop-color="#FFDCC6" />
+              <stop offset="0.16" stop-color="#FCCDAE" />
+              <stop offset="0.32" stop-color="#F8C1A0" />
+              <stop offset="0.48" stop-color="#F4B896" />
+              <stop offset="0.62" stop-color="#EFAC88" />
+              <stop offset="0.76" stop-color="#E8A07B" />
+              <stop offset="0.9" stop-color="#DE936D" />
+              <stop offset="1" stop-color="#D4865F" />
+            </radialGradient>
+            <!-- falloff vertikal wajah: dahi terang, rahang lebih hangat & gelap -->
+            <linearGradient id="g-face-vert" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#FFF1E6" stop-opacity="0.18" />
+              <stop offset="0.35" stop-color="#FFF1E6" stop-opacity="0" />
+              <stop offset="0.7" stop-color="#C97B55" stop-opacity="0" />
+              <stop offset="1" stop-color="#B8693F" stop-opacity="0.28" />
+            </linearGradient>
+            <!-- falloff horizontal: sisi kanan wajah menjauhi cahaya kunci -->
+            <linearGradient id="g-face-side" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#C9785A" stop-opacity="0.1" />
+              <stop offset="0.22" stop-color="#C9785A" stop-opacity="0" />
+              <stop offset="0.62" stop-color="#B8663F" stop-opacity="0" />
+              <stop offset="0.85" stop-color="#B8663F" stop-opacity="0.16" />
+              <stop offset="1" stop-color="#A9592F" stop-opacity="0.3" />
+            </linearGradient>
+            <linearGradient id="g-skin-neck" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#B9704D" />
+              <stop offset="0.55" stop-color="#DE9C77" />
+              <stop offset="1" stop-color="#E7A883" />
+            </linearGradient>
+            <radialGradient id="g-skin-hand" cx="0.38" cy="0.3" r="0.8">
+              <stop offset="0" stop-color="#FFD5BA" />
+              <stop offset="0.5" stop-color="#F4B896" />
+              <stop offset="1" stop-color="#CF7F59" />
+            </radialGradient>
+            <radialGradient id="g-ear" cx="0.4" cy="0.4" r="0.7">
+              <stop offset="0" stop-color="#F9C6A6" />
+              <stop offset="1" stop-color="#D98A64" />
+            </radialGradient>
+            <radialGradient id="g-nose" cx="0.4" cy="0.35" r="0.7">
+              <stop offset="0" stop-color="#FFDCC6" />
+              <stop offset="1" stop-color="#EDA884" />
+            </radialGradient>
+
+            <!-- ===== Rambut ===== -->
+            <radialGradient id="g-hair-back" cx="0.42" cy="0.3" r="0.75">
+              <stop offset="0" stop-color="#3A2116" />
+              <stop offset="0.55" stop-color="#2B1810" />
+              <stop offset="1" stop-color="#170C07" />
+            </radialGradient>
+            <radialGradient id="g-hair" cx="0.36" cy="0.22" r="0.85">
+              <stop offset="0" stop-color="#5A3624" />
+              <stop offset="0.38" stop-color="#3A2116" />
+              <stop offset="0.7" stop-color="#2B1810" />
+              <stop offset="1" stop-color="#170C07" />
+            </radialGradient>
+            <radialGradient id="g-curl" cx="0.34" cy="0.28" r="0.78">
+              <stop offset="0" stop-color="#5C3826" />
+              <stop offset="0.5" stop-color="#2B1810" />
+              <stop offset="1" stop-color="#170C07" />
+            </radialGradient>
+
+            <!-- ===== Mata ===== -->
+            <radialGradient id="g-eye-white" cx="0.5" cy="0.68" r="0.62">
+              <stop offset="0" stop-color="#FFFFFF" />
+              <stop offset="0.7" stop-color="#F3EFEC" />
+              <stop offset="1" stop-color="#D8CBC4" />
+            </radialGradient>
+            <radialGradient id="g-iris" cx="0.46" cy="0.64" r="0.6">
+              <stop offset="0" stop-color="#8A5636" />
+              <stop offset="0.45" stop-color="#4E2D1D" />
+              <stop offset="0.85" stop-color="#2A1810" />
+              <stop offset="1" stop-color="#1E120D" />
+            </radialGradient>
+
+            <!-- ===== Hoodie ===== -->
+            <radialGradient id="g-hoodie" cx="0.36" cy="0.22" r="0.95">
+              <stop offset="0" stop-color="#D93B40" />
+              <stop offset="0.45" stop-color="#B8252A" />
+              <stop offset="0.85" stop-color="#97191E" />
+              <stop offset="1" stop-color="#8A171B" />
+            </radialGradient>
+            <linearGradient id="g-sleeve" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#D23439" />
+              <stop offset="0.45" stop-color="#B8252A" />
+              <stop offset="1" stop-color="#7E1418" />
+            </linearGradient>
+            <linearGradient id="g-sleeve-r" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#9E1E22" />
+              <stop offset="0.4" stop-color="#B8252A" />
+              <stop offset="1" stop-color="#8A171B" />
+            </linearGradient>
+            <linearGradient id="g-cuff" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#A41F24" />
+              <stop offset="1" stop-color="#78131A" />
+            </linearGradient>
+            <linearGradient id="g-hood-back" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#9E1E22" />
+              <stop offset="1" stop-color="#6E1014" />
+            </linearGradient>
+            <linearGradient id="g-collar" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#D2353A" />
+              <stop offset="0.6" stop-color="#B02328" />
+              <stop offset="1" stop-color="#8A171B" />
+            </linearGradient>
+            <linearGradient id="g-pocket" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#B7262B" />
+              <stop offset="1" stop-color="#931A1F" />
+            </linearGradient>
+
+            <!-- ===== Celana kargo ===== -->
+            <linearGradient id="g-pants" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#C29770" />
+              <stop offset="0.45" stop-color="#A67B56" />
+              <stop offset="1" stop-color="#7D593A" />
+            </linearGradient>
+            <linearGradient id="g-pants-r" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#8A6444" />
+              <stop offset="0.4" stop-color="#A67B56" />
+              <stop offset="1" stop-color="#7D593A" />
+            </linearGradient>
+            <linearGradient id="g-pants-cuff" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#957050" />
+              <stop offset="1" stop-color="#755336" />
+            </linearGradient>
+            <linearGradient id="g-flap" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#BC9069" />
+              <stop offset="1" stop-color="#9A7150" />
+            </linearGradient>
+
+            <!-- ===== Sepatu ===== -->
+            <linearGradient id="g-shoe-white" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#FFFFFF" />
+              <stop offset="1" stop-color="#DCDFE4" />
+            </linearGradient>
+            <linearGradient id="g-shoe-red" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#DC3A40" />
+              <stop offset="0.55" stop-color="#C4282D" />
+              <stop offset="1" stop-color="#8F1B20" />
+            </linearGradient>
+            <linearGradient id="g-sole" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#FFFFFF" />
+              <stop offset="1" stop-color="#D3D7DC" />
+            </linearGradient>
+
+            <!-- ===== Jam ===== -->
+            <radialGradient id="g-watch" cx="0.35" cy="0.3" r="0.8">
+              <stop offset="0" stop-color="#3D434C" />
+              <stop offset="1" stop-color="#0C0E11" />
+            </radialGradient>
+
+            <!-- Rib (kerut rajut) untuk manset & hem -->
+            <pattern id="p-rib" width="6" height="12" patternUnits="userSpaceOnUse">
+              <line x1="3" y1="0" x2="3" y2="12" stroke="#000" stroke-opacity="0.22" stroke-width="2" />
+            </pattern>
+
+            <!-- Filter blur untuk AO, blush, kilap -->
+            <filter id="f-b2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2" /></filter>
+            <filter id="f-b4" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4" /></filter>
+            <filter id="f-b8" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8" /></filter>
+            <filter id="f-b14" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="14" /></filter>
+            <filter id="f-b6" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" /></filter>
+            <filter id="f-b10" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="10" /></filter>
+            <filter id="f-b20" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="20" /></filter>
+            <filter id="f-b28" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="28" /></filter>
+            <filter id="f-soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#3B1A12" flood-opacity="0.25" />
+            </filter>
+
+            <clipPath id="c-face">
+              <path d="M300,112 C366,112 404,162 404,234 C404,302 364,350 300,352 C236,350 196,302 196,234 C196,162 234,112 300,112 Z" />
+            </clipPath>
+            <clipPath id="c-eye-l"><ellipse cx="258" cy="254" rx="27" ry="31" /></clipPath>
+            <clipPath id="c-eye-r"><ellipse cx="342" cy="254" rx="27" ry="31" /></clipPath>
+            <clipPath id="c-mouth-open">
+              <path d="M272,310 C285,313 315,313 328,310 C326,334 313,345 300,345 C287,345 274,334 272,310 Z" />
+            </clipPath>
+            <clipPath id="c-torso">
+              <path d="M214,396 C244,382 272,380 300,382 C328,380 356,382 386,396 C404,406 412,430 410,470 L402,700 L198,700 L190,470 C188,430 196,406 214,396 Z" />
+            </clipPath>
+          </defs>
+
+          <!-- ===================== BAYANGAN KONTAK ===================== -->
+          <g id="contact-shadow">
+            <ellipse cx="300" cy="1114" rx="165" ry="20" fill="#2B2F36" opacity="0.2" filter="url(#f-b14)" />
+            <ellipse cx="262" cy="1113" rx="66" ry="8" fill="#22262C" opacity="0.38" filter="url(#f-b4)" />
+            <ellipse cx="338" cy="1113" rx="66" ry="8" fill="#22262C" opacity="0.38" filter="url(#f-b4)" />
+          </g>
+
+          <g id="backlight">
+            <ellipse cx="318" cy="420" rx="250" ry="380" fill="#FFFFFF" opacity="0.55" filter="url(#f-b28)" />
+          </g>
+          <g id="character">
+            <!-- ===================== CELANA KARGO ===================== -->
+            <g id="pants-cargo">
+              <path id="leg-r" d="M204,688 L300,688 L300,770 C298,800 296,860 292,1004 L232,1004 C226,920 214,820 204,742 Z" fill="url(#g-pants)" />
+              <path id="leg-l" d="M300,688 L396,688 L396,742 C386,820 374,920 368,1004 L308,1004 C304,860 302,800 300,770 Z" fill="url(#g-pants-r)" />
+              <!-- AO selangkangan & sisi dalam kaki -->
+              <path d="M300,700 C300,740 300,770 299,790" stroke="#4E3420" stroke-width="5" opacity="0.55" fill="none" filter="url(#f-b2)" />
+              <path d="M292,790 C290,860 290,930 290,1000" stroke="#5E422B" stroke-width="8" opacity="0.35" fill="none" filter="url(#f-b4)" />
+              <path d="M308,790 C310,860 310,930 310,1000" stroke="#5E422B" stroke-width="8" opacity="0.3" fill="none" filter="url(#f-b4)" />
+              <!-- bayangan hem hoodie di pinggang -->
+              <rect x="200" y="688" width="200" height="22" fill="#4A3220" opacity="0.4" filter="url(#f-b4)" />
+              <!-- kilap kain paha -->
+              <path d="M222,720 C226,780 234,840 240,900" stroke="#D9B18A" stroke-width="10" opacity="0.35" fill="none" stroke-linecap="round" filter="url(#f-b4)" />
+              <!-- kantong kargo kanan (kiri layar) -->
+              <g id="cargo-pocket-r">
+                <path d="M207,802 L247,802 L251,880 C251,887 247,891 241,891 L219,891 C213,891 210,887 210,880 Z" fill="#9C7352" stroke="#7D593A" stroke-width="2" />
+                <path d="M213,820 L215,884" stroke="#C8A27C" stroke-width="1.6" stroke-dasharray="4 4" opacity="0.7" fill="none" />
+                <path d="M203,796 L250,796 C252,796 253,798 253,800 L253,818 C253,820 251,822 249,822 L207,822 C205,822 204,820 204,818 Z" fill="url(#g-flap)" stroke="#7D593A" stroke-width="2" />
+                <path d="M208,816 L249,816" stroke="#D6B48E" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.8" />
+                <circle cx="229" cy="811" r="3.6" fill="#5F4329" />
+                <rect x="204" y="822" width="48" height="6" fill="#5E422B" opacity="0.35" filter="url(#f-b2)" />
+              </g>
+              <use href="#cargo-pocket-r" transform="translate(600,0) scale(-1,1)" />
+              <!-- kerut lutut -->
+              <path d="M236,912 C252,920 272,919 288,909" stroke="#7D593A" stroke-width="2.6" opacity="0.5" fill="none" stroke-linecap="round" />
+              <path d="M240,926 C254,931 270,930 284,923" stroke="#C49A72" stroke-width="2" opacity="0.4" fill="none" stroke-linecap="round" />
+              <path d="M364,912 C348,920 328,919 312,909" stroke="#6A4A2F" stroke-width="2.6" opacity="0.5" fill="none" stroke-linecap="round" />
+              <!-- kerutan menumpuk di atas manset -->
+              <path d="M233,960 C250,968 272,967 290,956" stroke="#6A4A2F" stroke-width="2.4" opacity="0.5" fill="none" stroke-linecap="round" />
+              <path d="M232,978 C248,988 276,988 292,975" stroke="#6A4A2F" stroke-width="2.4" opacity="0.5" fill="none" stroke-linecap="round" />
+              <path d="M367,960 C350,968 328,967 310,956" stroke="#5E422B" stroke-width="2.4" opacity="0.5" fill="none" stroke-linecap="round" />
+              <path d="M368,978 C352,988 324,988 308,975" stroke="#5E422B" stroke-width="2.4" opacity="0.5" fill="none" stroke-linecap="round" />
+              <!-- manset elastis -->
+              <path d="M231,992 L293,992 C295,992 296,994 296,996 L294,1024 C294,1026 292,1028 290,1028 L234,1028 C232,1028 230,1026 230,1024 L228,996 C228,994 229,992 231,992 Z" fill="url(#g-pants-cuff)" />
+              <path d="M231,992 L293,992 L294,1024 L230,1024 Z" fill="url(#p-rib)" opacity="0.8" />
+              <path d="M369,992 L307,992 C305,992 304,994 304,996 L306,1024 C306,1026 308,1028 310,1028 L366,1028 C368,1028 370,1026 370,1024 L372,996 C372,994 371,992 369,992 Z" fill="url(#g-pants-cuff)" />
+              <path d="M369,992 L307,992 L306,1024 L370,1024 Z" fill="url(#p-rib)" opacity="0.8" />
+            </g>
+
+            <!-- ===================== SNEAKERS (high-top merah-putih-hitam) ===================== -->
+            <g id="sneakers">
+              <g id="shoe-r" transform="translate(262,0) scale(0.86,1) translate(-268,0)">
+                <!-- bodi putih -->
+                <path d="M228,1018 L296,1018 L298,1060 C318,1068 328,1084 324,1098 L198,1098 C194,1083 205,1067 226,1060 Z" fill="url(#g-shoe-white)" />
+                <!-- kerah merah + padding hitam -->
+                <path d="M227,1022 L297,1022 L298,1046 C280,1041 244,1041 226,1046 Z" fill="url(#g-shoe-red)" />
+                <path d="M229,1014 L295,1014 C297,1014 298,1016 298,1018 L298,1024 L226,1024 L226,1018 C226,1016 227,1014 229,1014 Z" fill="#1A1A1A" />
+                <!-- lidah & tali -->
+                <path d="M249,1020 L275,1020 L281,1068 L243,1068 Z" fill="#F5F6F8" />
+                <path d="M241,1024 L250,1024 L245,1070 L234,1070 Z" fill="url(#g-shoe-red)" />
+                <path d="M283,1024 L274,1024 L279,1070 L290,1070 Z" fill="url(#g-shoe-red)" />
+                <g stroke-linecap="round" fill="none">
+                  <path d="M247,1031 L278,1038 M278,1031 L247,1038" stroke="#B9BEC5" stroke-width="4.5" />
+                  <path d="M247,1031 L278,1038 M278,1031 L247,1038" stroke="#FFFFFF" stroke-width="3" />
+                  <path d="M246,1044 L280,1051 M280,1044 L246,1051" stroke="#B9BEC5" stroke-width="4.5" />
+                  <path d="M246,1044 L280,1051 M280,1044 L246,1051" stroke="#FFFFFF" stroke-width="3" />
+                  <path d="M245,1057 L281,1064 M281,1057 L245,1064" stroke="#B9BEC5" stroke-width="4.5" />
+                  <path d="M245,1057 L281,1064 M281,1057 L245,1064" stroke="#FFFFFF" stroke-width="3" />
+                </g>
+                <!-- ujung toe cap merah -->
+                <path d="M204,1086 C218,1077 244,1074 262,1074 C280,1074 306,1077 320,1086 L322,1095 L202,1095 Z" fill="url(#g-shoe-red)" />
+                <path d="M214,1083 C232,1078 292,1078 310,1083" stroke="#F06A6F" stroke-width="2" opacity="0.6" fill="none" />
+                <!-- aksen garis hitam melengkung (generik, bukan logo merek) -->
+                <path d="M203,1088 C214,1076 226,1066 232,1050 C229,1064 220,1078 209,1091 Z" fill="#1A1A1A" />
+                <!-- midsole + outsole -->
+                <path d="M199,1093 L325,1093 C329,1093 331,1099 330,1105 C329,1111 323,1114 316,1114 L208,1114 C201,1114 195,1111 194,1105 C193,1099 195,1093 199,1093 Z" fill="url(#g-sole)" />
+                <path d="M200,1111.5 L324,1111.5" stroke="#B92329" stroke-width="3" stroke-linecap="round" />
+                <!-- kilap kulit -->
+                <ellipse cx="236" cy="1078" rx="12" ry="4" fill="#FFFFFF" opacity="0.55" filter="url(#f-b2)" />
+              </g>
+              <use href="#shoe-r" transform="translate(600,0) scale(-1,1)" />
+            </g>
+
+            <!-- ===================== BADAN ATAS (bernafas) ===================== -->
+            <g id="upper">
+              <!-- tudung bagian belakang -->
+              <path id="hood-back" d="M210,412 C204,366 246,344 300,344 C354,344 396,366 390,412 C362,398 330,393 300,393 C270,393 238,398 210,412 Z" fill="url(#g-hood-back)" />
+              <!-- leher -->
+              <path d="M272,326 L328,326 L333,396 L267,396 Z" fill="url(#g-skin-neck)" />
+              <ellipse cx="300" cy="342" rx="40" ry="16" fill="#8E4F33" opacity="0.5" filter="url(#f-b4)" />
+
+              <!-- ===== LENGAN KANAN TAU (kiri layar) ===== -->
+              <g id="arm-right">
+                <path id="sleeve-r-shape" d="M214,398 C188,402 170,428 164,470 L154,628 L216,628 L222,500 C226,456 224,420 214,398 Z" fill="url(#g-sleeve)" />
+                <path d="M176,520 C186,530 200,532 214,528" stroke="#7E1418" stroke-width="10" opacity="0.3" fill="none" stroke-linecap="round" filter="url(#f-b6)" />
+                <path d="M176.0,529.0 C186.0,539.0 200.0,541.0 214.0,537.0" stroke="#F0585D" stroke-width="6" opacity="0.22" fill="none" stroke-linecap="round" filter="url(#f-b4)" />
+                <path d="M172,548 C184,556 198,557 212,552" stroke="#7E1418" stroke-width="8" opacity="0.24" fill="none" stroke-linecap="round" filter="url(#f-b6)" />
+                <path d="M176,440 C170,480 166,540 162,600" stroke="#F0585D" stroke-width="7" opacity="0.35" fill="none" stroke-linecap="round" filter="url(#f-b4)" />
+                <!-- manset -->
+                <path d="M152,622 L218,622 L216,660 C216,664 212,667 208,667 L160,667 C156,667 152,663 152,659 Z" fill="url(#g-cuff)" />
+                <path d="M152,624 L218,624 L216,664 L152,664 Z" fill="url(#p-rib)" opacity="0.9" />
+                <path d="M154,624 L216,624" stroke="#D2353A" stroke-width="2" opacity="0.5" />
+                <!-- tangan -->
+                <path id="hand-r" d="M160,662 C156,690 160,716 176,727 C192,735 211,727 215,708 C219,690 215,672 213,662 Z" fill="url(#g-skin-hand)" />
+                <path d="M207,672 C220,677 224,692 217,704 C211,699 206,691 204,682 Z" fill="#E7A27C" />
+                <path d="M168,707 C177,713 191,715 205,711" stroke="#C47450" stroke-width="2" opacity="0.5" fill="none" stroke-linecap="round" />
+                <path d="M166,695 C174,700 186,702 198,700" stroke="#C47450" stroke-width="1.6" opacity="0.35" fill="none" stroke-linecap="round" />
+                <rect x="156" y="662" width="60" height="10" fill="#7A3A22" opacity="0.4" filter="url(#f-b2)" />
+                <ellipse cx="175" cy="690" rx="7" ry="12" fill="#FFE2CF" opacity="0.5" filter="url(#f-b2)" />
+              </g>
+
+              <!-- ===== TORSO HOODIE ===== -->
+              <g id="torso-hoodie">
+                <path id="torso-shape" d="M214,396 C244,382 272,380 300,382 C328,380 356,382 386,396 C404,406 412,430 410,470 L402,672 L198,672 L190,470 C188,430 196,406 214,396 Z" fill="url(#g-hoodie)" />
+                <g id="torso-shading" clip-path="url(#c-torso)">
+                  <!-- AO ketiak & sisi -->
+                  <path d="M212,404 C202,470 200,560 202,668" stroke="#4A080B" stroke-width="34" opacity="0.26" fill="none" filter="url(#f-b14)" />
+                  <path d="M214,410 C207,470 205,560 205,660" stroke="#4A080B" stroke-width="12" opacity="0.2" fill="none" filter="url(#f-b6)" />
+                  <path d="M388,404 C398,470 400,560 398,668" stroke="#4A080B" stroke-width="40" opacity="0.34" fill="none" filter="url(#f-b14)" />
+                  <path d="M386,410 C393,470 395,560 395,660" stroke="#4A080B" stroke-width="12" opacity="0.24" fill="none" filter="url(#f-b6)" />
+                  <!-- AO di bawah kerah tudung -->
+                  <ellipse cx="300" cy="436" rx="100" ry="26" fill="#4A080B" opacity="0.3" filter="url(#f-b14)" />
+                  <!-- lipatan diagonal dari ketiak: bayangan lebar + kilap di atasnya -->
+                  <path d="M228,462 C246,488 258,520 262,556" stroke="#5E0D10" stroke-width="18" opacity="0.2" fill="none" stroke-linecap="round" filter="url(#f-b10)" />
+                  <path d="M232,466 C248,490 258,520 261,550" stroke="#5E0D10" stroke-width="6" opacity="0.16" fill="none" stroke-linecap="round" filter="url(#f-b4)" />
+                  <path d="M240,470 C255,494 265,522 268,548" stroke="#F0585D" stroke-width="10" opacity="0.2" fill="none" stroke-linecap="round" filter="url(#f-b6)" />
+                  <path d="M372,462 C354,488 342,520 338,556" stroke="#5E0D10" stroke-width="20" opacity="0.26" fill="none" stroke-linecap="round" filter="url(#f-b10)" />
+                  <path d="M368,466 C352,490 342,520 339,550" stroke="#5E0D10" stroke-width="6" opacity="0.18" fill="none" stroke-linecap="round" filter="url(#f-b4)" />
+                  <path d="M360,470 C346,494 336,520 332,546" stroke="#E04449" stroke-width="8" opacity="0.14" fill="none" stroke-linecap="round" filter="url(#f-b6)" />
+                  <!-- kain menggembung di atas hem -->
+                  <path d="M204,640 C250,652 350,652 396,640" stroke="#4A080B" stroke-width="22" opacity="0.26" fill="none" filter="url(#f-b10)" />
+                  <path d="M214,622 C260,632 340,632 386,622" stroke="#E0484D" stroke-width="10" opacity="0.16" fill="none" filter="url(#f-b6)" />
+                  <!-- lekuk perut lembut -->
+                  <path d="M256,524 C282,536 318,536 344,524" stroke="#5E0D10" stroke-width="12" opacity="0.12" fill="none" filter="url(#f-b8)" />
+                  <!-- kilap dada kiri-atas -->
+                  <ellipse cx="250" cy="458" rx="44" ry="58" fill="#F2696E" opacity="0.22" filter="url(#f-b20)" />
+                  <ellipse cx="246" cy="446" rx="18" ry="22" fill="#FF8E92" opacity="0.14" filter="url(#f-b8)" />
+                </g>
+
+                <!-- kantong kanguru -->
+                <path d="M238,572 C240,566 244,564 250,564 L354,564 C360,564 364,566 366,572 L388,658 L214,658 Z" fill="#4A080B" opacity="0.3" filter="url(#f-b6)" />
+                <path d="M236,566 C238,560 242,558 248,558 L352,558 C358,558 362,560 364,566 L384,650 L216,650 Z" fill="url(#g-pocket)" />
+                <path d="M244,566 L356,566 L374,644 L226,644 Z" fill="none" stroke="#E15A5E" stroke-width="1.6" stroke-dasharray="4 4" opacity="0.55" />
+                <path d="M248,560 L352,560" stroke="#E65055" stroke-width="2" opacity="0.6" />
+                <path d="M237,566 C227,590 221,620 216,650" stroke="#5E0D10" stroke-width="3.5" opacity="0.7" fill="none" stroke-linecap="round" />
+                <path d="M363,566 C373,590 379,620 384,650" stroke="#5E0D10" stroke-width="3.5" opacity="0.7" fill="none" stroke-linecap="round" />
+                <path d="M240,570 C232,592 228,616 224,640" stroke="#D8383D" stroke-width="2" opacity="0.5" fill="none" />
+                <rect x="232" y="556" width="136" height="12" fill="#5E0D10" opacity="0.24" filter="url(#f-b4)" />
+
+                <!-- hem rib -->
+                <path d="M198,660 L402,660 L404,690 C404,696 400,700 394,700 L206,700 C200,700 196,696 196,690 Z" fill="url(#g-cuff)" />
+                <path d="M198,662 L402,662 L404,698 L196,698 Z" fill="url(#p-rib)" opacity="0.9" />
+                <path d="M200,662 L400,662" stroke="#D2353A" stroke-width="2" opacity="0.5" />
+                <rect x="198" y="652" width="204" height="8" fill="#5E0D10" opacity="0.3" filter="url(#f-b2)" />
+
+                <!-- kerah tudung depan (dua lobus) -->
+                <path d="M216,402 C236,385 266,380 293,386 C285,399 290,414 300,430 C268,428 238,420 216,402 Z" fill="url(#g-collar)" />
+                <path d="M384,402 C364,385 334,380 307,386 C315,399 310,414 300,430 C332,428 362,420 384,402 Z" fill="url(#g-collar)" />
+                <path d="M222,398 C242,386 266,383 288,387" stroke="#EE6A6E" stroke-width="2.5" opacity="0.7" fill="none" stroke-linecap="round" />
+                <path d="M378,398 C358,386 334,383 312,387" stroke="#D84A4F" stroke-width="2.5" opacity="0.5" fill="none" stroke-linecap="round" />
+                <path d="M220,406 C244,424 272,430 300,433 C328,430 356,424 380,406" stroke="#4A080B" stroke-width="14" opacity="0.3" fill="none" filter="url(#f-b6)" />
+
+                <!-- tali hoodie -->
+                <circle cx="287" cy="424" r="4.5" fill="#4A0B0E" />
+                <circle cx="313" cy="424" r="4.5" fill="#4A0B0E" />
+                <circle cx="287" cy="424" r="4.5" fill="none" stroke="#D9D9D9" stroke-width="1.4" />
+                <circle cx="313" cy="424" r="4.5" fill="none" stroke="#D9D9D9" stroke-width="1.4" />
+                <path d="M291,428 C289,458 287,496 285,526" stroke="#4A080B" stroke-width="10" opacity="0.26" fill="none" filter="url(#f-b4)" />
+                <path d="M317,428 C319,460 321,498 323,530" stroke="#4A080B" stroke-width="10" opacity="0.26" fill="none" filter="url(#f-b4)" />
+                <path id="string-r" d="M287,424 C285,454 283,492 281,522" stroke="#EDEDED" stroke-width="6" fill="none" stroke-linecap="round" />
+                <path id="string-l" d="M313,424 C315,456 317,494 319,526" stroke="#EDEDED" stroke-width="6" fill="none" stroke-linecap="round" />
+                <path d="M286,430 C284,458 282,492 280,516" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.9" />
+                <path d="M281,522 L280,538" stroke="#AEB3BA" stroke-width="7" stroke-linecap="round" />
+                <path d="M319,526 L320,542" stroke="#AEB3BA" stroke-width="7" stroke-linecap="round" />
+              </g>
+
+              <!-- ===== LENGAN KIRI TAU (kanan layar) + jam tangan ===== -->
+              <g id="arm-left">
+                <path id="sleeve-l-shape" d="M386,398 C412,402 430,428 436,470 L446,628 L384,628 L378,500 C374,456 376,420 386,398 Z" fill="url(#g-sleeve-r)" />
+                <path d="M424,520 C414,530 400,532 386,528" stroke="#6E1014" stroke-width="10" opacity="0.3" fill="none" stroke-linecap="round" filter="url(#f-b6)" />
+                <path d="M424.0,529.0 C414.0,539.0 400.0,541.0 386.0,537.0" stroke="#D8383D" stroke-width="6" opacity="0.22" fill="none" stroke-linecap="round" filter="url(#f-b4)" />
+                <path d="M428,548 C416,556 402,557 388,552" stroke="#6E1014" stroke-width="8" opacity="0.24" fill="none" stroke-linecap="round" filter="url(#f-b6)" />
+                <path d="M410,430 C418,470 424,540 428,600" stroke="#E04449" stroke-width="6" opacity="0.3" fill="none" stroke-linecap="round" filter="url(#f-b4)" />
+                <path d="M440,470 L448,620" stroke="#FF8A8E" stroke-width="3" opacity="0.3" fill="none" filter="url(#f-b2)" />
+                <path d="M448,622 L382,622 L384,660 C384,664 388,667 392,667 L440,667 C444,667 448,663 448,659 Z" fill="url(#g-cuff)" />
+                <path d="M448,624 L382,624 L384,664 L448,664 Z" fill="url(#p-rib)" opacity="0.9" />
+                <path d="M384,624 L446,624" stroke="#D2353A" stroke-width="2" opacity="0.45" />
+                <path id="hand-l" d="M440,662 C444,690 440,716 424,727 C408,735 389,727 385,708 C381,690 385,672 387,662 Z" fill="url(#g-skin-hand)" />
+                <path d="M393,672 C380,677 376,692 383,704 C389,699 394,691 396,682 Z" fill="#E7A27C" />
+                <path d="M432,707 C423,713 409,715 395,711" stroke="#C47450" stroke-width="2" opacity="0.5" fill="none" stroke-linecap="round" />
+                <path d="M434,695 C426,700 414,702 402,700" stroke="#C47450" stroke-width="1.6" opacity="0.35" fill="none" stroke-linecap="round" />
+                <!-- jam tangan hitam -->
+                <g id="watch">
+                  <rect x="385" y="664" width="60" height="15" rx="6" fill="#16181B" />
+                  <rect x="385" y="664" width="60" height="4" rx="2" fill="#3A3F46" opacity="0.6" />
+                  <rect x="398" y="657" width="32" height="28" rx="8" fill="url(#g-watch)" stroke="#40454D" stroke-width="2" />
+                  <rect x="402" y="661" width="24" height="20" rx="5" fill="#0A0C0F" />
+                  <path d="M404,664 L414,664 L405,676 Z" fill="#FFFFFF" opacity="0.22" />
+                  <rect x="430" y="666" width="3" height="7" rx="1.5" fill="#5A6069" />
+                  <rect x="385" y="679" width="60" height="5" fill="#000" opacity="0.25" filter="url(#f-b2)" />
+                </g>
+              </g>
+
+              <!-- ===================== KEPALA ===================== -->
+              <g id="head">
+                <!-- rambut belakang (di balik wajah) -->
+                <g id="hair-back">
+                  <path d="M186,262 C166,210 170,140 212,102 C250,70 338,62 382,92 C430,124 438,202 414,262 C408,276 400,284 392,290 C396,252 392,222 300,216 C208,222 204,252 208,290 C198,284 190,274 186,262 Z" fill="url(#g-hair-back)" />
+                  <circle cx="190" cy="232" r="20" fill="url(#g-curl)" />
+                  <circle cx="410" cy="232" r="20" fill="url(#g-curl)" />
+                  <circle cx="196" cy="268" r="14" fill="#1E110A" />
+                  <circle cx="404" cy="268" r="14" fill="#1E110A" />
+                </g>
+
+                <!-- telinga -->
+                <g id="ears">
+                  <ellipse cx="198" cy="254" rx="17" ry="25" fill="url(#g-ear)" />
+                  <path d="M196,240 C204,246 206,262 200,270" stroke="#C47450" stroke-width="3" opacity="0.6" fill="none" stroke-linecap="round" />
+                  <ellipse id="ear-l" cx="402" cy="254" rx="17" ry="25" fill="url(#g-ear)" />
+                  <path d="M404,240 C396,246 394,262 400,270" stroke="#C47450" stroke-width="3" opacity="0.6" fill="none" stroke-linecap="round" />
+                </g>
+
+                <!-- wajah -->
+                <path id="face" d="M300,112 C366,112 404,162 404,234 C404,302 364,350 300,352 C236,350 196,302 196,234 C196,162 234,112 300,112 Z" fill="url(#g-skin-face)" />
+                <g id="face-shading" clip-path="url(#c-face)">
+                  <!-- falloff halus vertikal & horizontal -->
+                  <rect x="190" y="108" width="220" height="250" fill="url(#g-face-vert)" />
+                  <rect x="190" y="108" width="220" height="250" fill="url(#g-face-side)" />
+                  <!-- AO lembut di bawah poni (dua lapis: lebar + inti) -->
+                  <ellipse cx="300" cy="196" rx="128" ry="36" fill="#A85D3E" opacity="0.22" filter="url(#f-b20)" />
+                  <ellipse cx="300" cy="190" rx="104" ry="20" fill="#9A5234" opacity="0.2" filter="url(#f-b10)" />
+                  <!-- pelipis dekat telinga -->
+                  <ellipse cx="200" cy="250" rx="18" ry="70" fill="#B8663F" opacity="0.18" filter="url(#f-b14)" />
+                  <ellipse cx="402" cy="250" rx="22" ry="76" fill="#A9592F" opacity="0.24" filter="url(#f-b14)" />
+                  <!-- bayangan sisi kanan & rahang, sangat lebar -->
+                  <ellipse cx="404" cy="262" rx="56" ry="128" fill="#C06E48" opacity="0.2" filter="url(#f-b28)" />
+                  <ellipse cx="300" cy="360" rx="104" ry="30" fill="#B8663F" opacity="0.22" filter="url(#f-b20)" />
+                  <!-- rongga mata halus -->
+                  <ellipse cx="258" cy="236" rx="34" ry="16" fill="#D08A66" opacity="0.14" filter="url(#f-b8)" />
+                  <ellipse cx="342" cy="236" rx="34" ry="16" fill="#C67E5A" opacity="0.16" filter="url(#f-b8)" />
+                  <!-- pantulan hangat dari hoodie di bawah dagu -->
+                  <ellipse cx="300" cy="350" rx="78" ry="16" fill="#F0786E" opacity="0.2" filter="url(#f-b10)" />
+                  <!-- kilap: dahi, tulang pipi, ujung dagu -->
+                  <ellipse cx="282" cy="220" rx="46" ry="16" fill="#FFF1E6" opacity="0.26" filter="url(#f-b14)" />
+                  <ellipse cx="246" cy="278" rx="30" ry="20" fill="#FFEADC" opacity="0.34" filter="url(#f-b10)" />
+                  <ellipse cx="350" cy="280" rx="20" ry="14" fill="#FFEADC" opacity="0.14" filter="url(#f-b10)" />
+                  <ellipse cx="296" cy="334" rx="16" ry="7" fill="#FFEADC" opacity="0.2" filter="url(#f-b6)" />
+                </g>
+                <!-- rim light wajah kanan -->
+                
+
+                <!-- pipi merona -->
+                <g id="cheeks">
+                  <ellipse id="cheek-r" cx="242" cy="294" rx="28" ry="16" fill="#F0846F" opacity="0.4" filter="url(#f-b6)" />
+                  <ellipse id="cheek-l" cx="358" cy="294" rx="28" ry="16" fill="#E97C68" opacity="0.4" filter="url(#f-b6)" />
+                </g>
+
+                <!-- mata -->
+                <g id="eyes">
+                  <g class="eye" id="eye-r">
+                    <g class="eye-blink">
+                      <ellipse cx="258" cy="254" rx="27" ry="31" fill="url(#g-eye-white)" />
+                      <g clip-path="url(#c-eye-l)">
+                        <g class="iris">
+                          <circle cx="260" cy="258" r="20" fill="url(#g-iris)" />
+                          <circle cx="260" cy="258" r="19.5" fill="none" stroke="#120A06" stroke-width="1.5" opacity="0.6" />
+                          <circle class="pupil" cx="260" cy="259" r="9" fill="#0B0605" />
+                          <circle cx="253" cy="250" r="6.2" fill="#FFFFFF" />
+                          <circle cx="267" cy="267" r="2.6" fill="#FFFFFF" opacity="0.85" />
+                        </g>
+                        <!-- bayangan kelopak atas -->
+                        <ellipse cx="258" cy="226" rx="30" ry="12" fill="#6E4A3E" opacity="0.32" filter="url(#f-b2)" />
+                      </g>
+                      <!-- garis bulu mata atas -->
+                      <path d="M229,247 C232,224 280,216 288,240" stroke="#1E120D" stroke-width="5.5" fill="none" stroke-linecap="round" />
+                      <path d="M231,243 C227,239 224,236 220,234" stroke="#1E120D" stroke-width="4" fill="none" stroke-linecap="round" />
+                      <path d="M238,280 C248,288 270,288 280,279" stroke="#C47450" stroke-width="1.8" opacity="0.5" fill="none" stroke-linecap="round" />
+                    </g>
+                  </g>
+                  <g class="eye" id="eye-l">
+                    <g class="eye-blink">
+                      <ellipse cx="342" cy="254" rx="27" ry="31" fill="url(#g-eye-white)" />
+                      <g clip-path="url(#c-eye-r)">
+                        <g class="iris">
+                          <circle cx="340" cy="258" r="20" fill="url(#g-iris)" />
+                          <circle cx="340" cy="258" r="19.5" fill="none" stroke="#120A06" stroke-width="1.5" opacity="0.6" />
+                          <circle class="pupil" cx="340" cy="259" r="9" fill="#0B0605" />
+                          <circle cx="333" cy="250" r="6.2" fill="#FFFFFF" />
+                          <circle cx="347" cy="267" r="2.6" fill="#FFFFFF" opacity="0.85" />
+                        </g>
+                        <ellipse cx="342" cy="226" rx="30" ry="12" fill="#6E4A3E" opacity="0.32" filter="url(#f-b2)" />
+                      </g>
+                      <path d="M371,247 C368,224 320,216 312,240" stroke="#1E120D" stroke-width="5.5" fill="none" stroke-linecap="round" />
+                      <path d="M369,243 C373,239 376,236 380,234" stroke="#1E120D" stroke-width="4" fill="none" stroke-linecap="round" />
+                      <path d="M362,280 C352,288 330,288 320,279" stroke="#C47450" stroke-width="1.8" opacity="0.5" fill="none" stroke-linecap="round" />
+                    </g>
+                  </g>
+                </g>
+
+                <!-- alis tebal -->
+                <g id="eyebrows">
+                  <path id="brow-r" d="M227,219 C235,204 262,197 285,205 C288,209 286,213 281,213 C262,208 243,212 232,223 C228,225 225,222 227,219 Z" fill="#26140D" />
+                  <path id="brow-l" d="M373,219 C365,204 338,197 315,205 C312,209 314,213 319,213 C338,208 357,212 368,223 C372,225 375,222 373,219 Z" fill="#26140D" />
+                </g>
+
+                <!-- hidung kancing -->
+                <g id="nose">
+                  <ellipse cx="303" cy="291" rx="13" ry="5" fill="#B9694A" opacity="0.4" filter="url(#f-b2)" />
+                  <ellipse cx="300" cy="283" rx="11.5" ry="9.5" fill="url(#g-nose)" />
+                  <ellipse cx="307" cy="287" rx="5" ry="4" fill="#D98A64" opacity="0.4" filter="url(#f-b2)" />
+                  <circle cx="296" cy="279" r="3" fill="#FFFFFF" opacity="0.6" />
+                </g>
+
+                <!-- mulut: varian ekspresi -->
+                <g id="mouth">
+                  <g id="mouth-smile">
+                    <path d="M276,311 C286,326 314,326 324,311" stroke="#6E2E22" stroke-width="4" fill="none" stroke-linecap="round" />
+                    <path d="M271,308 C270,312 272,316 276,316" stroke="#A85A44" stroke-width="2.4" fill="none" stroke-linecap="round" />
+                    <path d="M329,308 C330,312 328,316 324,316" stroke="#A85A44" stroke-width="2.4" fill="none" stroke-linecap="round" />
+                    <path d="M291,328 C297,331 303,331 309,328" stroke="#FFD9C2" stroke-width="2.4" opacity="0.8" fill="none" stroke-linecap="round" />
+                  </g>
+                  <g id="mouth-happy" opacity="0">
+                    <path d="M272,310 C285,313 315,313 328,310 C326,334 313,345 300,345 C287,345 274,334 272,310 Z" fill="#5A1E1A" />
+                    <g clip-path="url(#c-mouth-open)">
+                      <path d="M272,306 L328,306 L326,318 C310,321 290,321 274,318 Z" fill="#FFFFFF" />
+                      <ellipse cx="300" cy="341" rx="17" ry="9" fill="#E0626A" />
+                      <ellipse cx="296" cy="339" rx="6" ry="2.5" fill="#F29097" opacity="0.8" />
+                    </g>
+                    <path d="M272,310 C285,313 315,313 328,310 C326,334 313,345 300,345 C287,345 274,334 272,310 Z" fill="none" stroke="#7A3326" stroke-width="2" />
+                    <path d="M269,307 C268,311 270,314 273,315" stroke="#A85A44" stroke-width="2.4" fill="none" stroke-linecap="round" />
+                    <path d="M331,307 C332,311 330,314 327,315" stroke="#A85A44" stroke-width="2.4" fill="none" stroke-linecap="round" />
+                  </g>
+                  <g id="mouth-curious" opacity="0">
+                    <path d="M283,319 C293,323 307,321 318,311" stroke="#6E2E22" stroke-width="4" fill="none" stroke-linecap="round" />
+                    <path d="M321,307 C323,311 322,314 318,315" stroke="#A85A44" stroke-width="2.4" fill="none" stroke-linecap="round" />
+                    <path d="M293,327 C298,329 304,328 308,326" stroke="#FFD9C2" stroke-width="2.2" opacity="0.8" fill="none" stroke-linecap="round" />
+                  </g>
+                  <g id="mouth-surprised" opacity="0">
+                    <ellipse cx="300" cy="324" rx="11.5" ry="14.5" fill="#5A1E1A" />
+                    <ellipse cx="300" cy="333" rx="7" ry="4" fill="#C8505A" />
+                    <ellipse cx="300" cy="324" rx="11.5" ry="14.5" fill="none" stroke="#8E3F33" stroke-width="2" />
+                    <path d="M293,341 C297,343 303,343 307,341" stroke="#FFD9C2" stroke-width="2" opacity="0.7" fill="none" stroke-linecap="round" />
+                  </g>
+                  <g id="mouth-think" opacity="0">
+                    <path d="M285,321 C295,319 306,317 317,314" stroke="#6E2E22" stroke-width="4" fill="none" stroke-linecap="round" />
+                    <path d="M290,328 C297,331 305,329 311,325" stroke="#FFD9C2" stroke-width="2.2" opacity="0.7" fill="none" stroke-linecap="round" />
+                    <path d="M319,311 C321,314 320,317 317,318" stroke="#A85A44" stroke-width="2.2" fill="none" stroke-linecap="round" />
+                  </g>
+                </g>
+
+                <!-- rambut depan: ikal tebal berantakan -->
+                <g id="hair" filter="url(#f-soft-shadow)">
+                  <g id="hair-tufts">
+                    <circle cx="214" cy="146" r="30" fill="url(#g-curl)" />
+                    <circle cx="236" cy="112" r="31" fill="url(#g-curl)" />
+                    <circle cx="272" cy="92" r="33" fill="url(#g-curl)" />
+                    <circle cx="314" cy="88" r="33" fill="url(#g-curl)" />
+                    <circle cx="352" cy="100" r="31" fill="url(#g-curl)" />
+                    <circle cx="384" cy="126" r="29" fill="url(#g-curl)" />
+                    <circle cx="400" cy="164" r="24" fill="url(#g-curl)" />
+                    <circle cx="203" cy="182" r="22" fill="url(#g-curl)" />
+                  </g>
+                  <!-- massa utama dengan tepi bergelombang di dahi -->
+                  <path id="hair-mass" d="M194,218 C186,160 208,106 260,88 C300,74 352,80 384,106 C412,130 416,178 406,218 C400,202 392,188 382,180 C374,194 360,202 345,198 C347,185 341,173 331,169 C323,186 305,195 287,191 C291,179 285,169 275,167 C267,183 249,193 233,189 C237,179 233,171 225,169 C214,183 205,200 194,218 Z" fill="url(#g-hair)" />
+                  <!-- jambul ikal jatuh di dahi -->
+                  <path d="M252,150 C236,170 238,197 257,205 C250,190 254,176 267,168 Z" fill="url(#g-curl)" />
+                  <path d="M300,146 C286,171 292,197 313,201 C305,186 309,171 321,164 Z" fill="url(#g-curl)" />
+                  <path d="M344,154 C358,172 357,194 341,203 C345,187 339,173 328,167 Z" fill="url(#g-curl)" />
+                  <!-- ikal sisi menutup atas telinga -->
+                  <path d="M196,186 C186,212 188,244 200,262 C203,240 208,220 218,204 Z" fill="url(#g-hair)" />
+                  <path d="M404,186 C414,212 412,244 400,262 C397,240 392,220 382,204 Z" fill="url(#g-hair-back)" />
+                  <!-- kilap spekular & helai -->
+                  <g fill="none" stroke-linecap="round">
+                    <path d="M224,132 C246,110 278,102 302,106" stroke="#7A4E37" stroke-width="6" opacity="0.55" filter="url(#f-b2)" />
+                    <path d="M240,124 C258,112 278,108 296,110" stroke="#A8775A" stroke-width="2.5" opacity="0.55" />
+                    <path d="M318,102 C342,102 362,112 376,128" stroke="#6B4330" stroke-width="5" opacity="0.5" filter="url(#f-b2)" />
+                    <path d="M256,160 C250,172 251,186 258,196" stroke="#7A4E37" stroke-width="2.5" opacity="0.6" />
+                    <path d="M304,156 C298,170 300,184 308,194" stroke="#7A4E37" stroke-width="2.5" opacity="0.6" />
+                    <path d="M340,162 C347,174 347,186 342,196" stroke="#5A3826" stroke-width="2.5" opacity="0.55" />
+                    <path d="M210,150 C206,164 206,178 210,190" stroke="#6B4330" stroke-width="2.5" opacity="0.5" />
+                    <path d="M222,96 C232,88 246,84 258,84" stroke="#6B4330" stroke-width="3" opacity="0.5" />
+                    <path d="M290,70 C304,66 320,66 334,72" stroke="#7A4E37" stroke-width="3" opacity="0.5" />
+                    <path d="M362,84 C376,90 388,102 394,114" stroke="#5A3826" stroke-width="3" opacity="0.45" />
+                    <path d="M268,140 C286,132 310,132 330,140" stroke="#170C07" stroke-width="3" opacity="0.5" />
+                    <path d="M230,158 C240,150 252,146 262,146" stroke="#170C07" stroke-width="2.5" opacity="0.45" />
+                    <path d="M402,140 C414,166 416,196 410,226" stroke="#8A5A40" stroke-width="2.5" opacity="0.45" />
+                  </g>
+                </g>
+              </g>
+            </g>
+          </g>
+        </svg>
+
+        <div id="chip"><span class="dot"></span><span>Tau</span><span class="lbl" data-layout-allow-overlap>
+          <span id="lbl-smile">Senyum</span>
+          <span id="lbl-happy">Senang</span>
+          <span id="lbl-curious">Penasaran</span>
+          <span id="lbl-surprised">Terkejut</span>
+          <span id="lbl-think">Mikir</span>
+        </span></div>
+        <div id="wm">IG: @mau.tau.semua</div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const DUR = 15;
+
+      // ---------- Rim light ----------
+      // Rim = bentuk dikurangi salinan bentuk yang digeser (dx,dy) menjauhi sumber cahaya rim.
+      // Hasilnya bulan sabit tipis hanya di tepi yang menghadap cahaya, lalu diblur & di-clip ke bentuk.
+      // Tiap entri: [selector bentuk, sisipkan setelah, warna, dx, dy, opacity, blur]
+      const NS = "http://www.w3.org/2000/svg";
+      const RIMS = [
+        // rim hangat dari kanan-belakang (kuat)
+        ["#face", "#face-shading", "#FFF3E8", -9, 1, 0.8, 3],
+        ["#hair-mass", "#hair-mass", "#C99472", -7, 1, 0.55, 2.5],
+        ["#hair-tufts circle:nth-of-type(5)", "#hair-tufts circle:nth-of-type(5)", "#B88060", -4, 6, 0.55, 2.5],
+        ["#hair-tufts circle:nth-of-type(6)", "#hair-tufts circle:nth-of-type(6)", "#C08A66", -7, 4, 0.7, 2.5],
+        ["#hair-tufts circle:nth-of-type(7)", "#hair-tufts circle:nth-of-type(7)", "#C08A66", -8, 2, 0.75, 2.5],
+        ["#ear-l", "#ear-l", "#FFE9DA", -6, 0, 0.75, 2],
+        ["#torso-shape", "#torso-shading", "#FF9DA1", -10, 0, 0.6, 4],
+        ["#sleeve-l-shape", "#sleeve-l-shape", "#FFA3A6", -10, 0, 0.75, 3.5],
+        ["#hand-l", "#hand-l", "#FFF0E4", -7, 0, 0.75, 2.5],
+        ["#leg-l", "#leg-l", "#F2D7B5", -9, 0, 0.6, 3.5],
+        // rim dingin dari kiri (lebih halus, memberi volume dua sisi)
+        ["#face", "#face-shading", "#E6EEFF", 7, 0, 0.35, 3],
+        ["#sleeve-r-shape", "#sleeve-r-shape", "#FFD0D8", 8, 0, 0.4, 3.5],
+        ["#hand-r", "#hand-r", "#FFF2EA", 6, 0, 0.4, 2.5],
+        ["#leg-r", "#leg-r", "#EEE8F4", 7, 0, 0.3, 3.5],
+      ];
+      (function buildRims() {
+        const svg = document.getElementById("tau-svg");
+        const defs = svg.querySelector("defs");
+        const el = (tag, attrs) => {
+          const n = document.createElementNS(NS, tag);
+          for (const k in attrs) n.setAttribute(k, attrs[k]);
+          return n;
+        };
+        const bare = (node) => {
+          const c = node.cloneNode(false);
+          c.removeAttribute("id"); c.removeAttribute("filter"); c.removeAttribute("opacity");
+          return c;
+        };
+        RIMS.forEach(([sel, afterSel, color, dx, dy, op, blur], i) => {
+          const shape = svg.querySelector(sel);
+          const after = svg.querySelector(afterSel);
+          if (!shape || !after) return;
+          const clip = el("clipPath", { id: "c-rim-" + i });
+          clip.appendChild(bare(shape));
+          const mask = el("mask", { id: "m-rim-" + i, maskUnits: "userSpaceOnUse", x: -100, y: -100, width: 800, height: 1400 });
+          mask.appendChild(el("rect", { x: -100, y: -100, width: 800, height: 1400, fill: "#fff" }));
+          const shifted = bare(shape);
+          shifted.setAttribute("fill", "#000");
+          shifted.setAttribute("transform", "translate(" + dx + "," + dy + ")");
+          mask.appendChild(shifted);
+          const f = el("filter", { id: "f-rim-" + i, x: "-30%", y: "-30%", width: "160%", height: "160%" });
+          f.appendChild(el("feGaussianBlur", { stdDeviation: blur }));
+          defs.append(clip, mask, f);
+          const lit = bare(shape);
+          lit.setAttribute("fill", color);
+          lit.setAttribute("mask", "url(#m-rim-" + i + ")");
+          const blurG = el("g", { filter: "url(#f-rim-" + i + ")", opacity: op });
+          blurG.appendChild(lit);
+          const g = el("g", { class: "rim", "clip-path": "url(#c-rim-" + i + ")" });
+          g.appendChild(blurG);
+          after.parentNode.insertBefore(g, after.nextSibling);
+        });
+      })();
+
+      // ---------- Ekspresi (bisa dipakai di timeline lain) ----------
+      const EXPR = {
+        smile:     { mouth: "smile",     browR: { y: 0, rotation: 0 },   browL: { y: 0, rotation: 0 },   iris: { x: 0, y: 0, scale: 1 },     eye: 1,    cheek: { y: 0, scale: 1 } },
+        happy:     { mouth: "happy",     browR: { y: -6, rotation: 0 },  browL: { y: -6, rotation: 0 },  iris: { x: 0, y: 1, scale: 1 },     eye: 0.8,  cheek: { y: -5, scale: 1.15 } },
+        curious:   { mouth: "curious",   browR: { y: 3, rotation: 5 },   browL: { y: -12, rotation: 6 }, iris: { x: 6, y: -6, scale: 1 },    eye: 1,    cheek: { y: 0, scale: 1 } },
+        surprised: { mouth: "surprised", browR: { y: -15, rotation: 4 }, browL: { y: -15, rotation: -4 }, iris: { x: 0, y: 0, scale: 0.8 }, eye: 1.08, cheek: { y: 0, scale: 0.95 } },
+        think:     { mouth: "think",     browR: { y: 4, rotation: 9 },   browL: { y: -8, rotation: 4 },  iris: { x: 7, y: -9, scale: 1 },    eye: 0.9,  cheek: { y: 0, scale: 1 } },
+      };
+      const MOUTHS = ["smile", "happy", "curious", "surprised", "think"];
+      gsap.set(["#brow-r", "#brow-l", ".iris", ".eye", "#cheek-r", "#cheek-l"], { transformOrigin: "50% 50%" });
+
+      function setExpression(t, name, d = 0.28) {
+        const e = EXPR[name];
+        tl.to("#brow-r", { ...e.browR, duration: d, ease: "back.out(2)" }, t);
+        tl.to("#brow-l", { ...e.browL, duration: d, ease: "back.out(2)" }, t);
+        tl.to(".iris", { ...e.iris, duration: d, ease: "power2.out" }, t);
+        tl.to(".eye", { scaleY: e.eye, duration: d, ease: "power2.out" }, t);
+        tl.to(["#cheek-r", "#cheek-l"], { ...e.cheek, duration: d, ease: "power2.out" }, t);
+        MOUTHS.forEach((m) => {
+          tl.to("#mouth-" + m, { opacity: m === e.mouth ? 1 : 0, duration: 0.12, ease: "none" }, t + 0.04);
+          tl.to("#lbl-" + m, { opacity: m === name ? 1 : 0, duration: 0.15, ease: "none" }, t);
+        });
+      }
+
+      // Urutan demo: tiap ekspresi 3 detik
+      setExpression(0, "smile", 0.01);
+      setExpression(3, "happy");
+      setExpression(6, "curious");
+      setExpression(9, "surprised");
+      setExpression(12, "think");
+
+      // Reaksi kecil saat terkejut: kepala tersentak ke atas
+      tl.to("#head", { y: -6, duration: 0.18, ease: "power2.out" }, 9);
+      tl.to("#head", { y: 0, duration: 0.5, ease: "power2.inOut" }, 9.3);
+
+      // ---------- Idle: napas ----------
+      tl.to("#upper", { y: -3.5, duration: 1.5, ease: "sine.inOut", yoyo: true, repeat: 9 }, 0);
+      tl.to("#torso-hoodie", { scaleY: 1.012, scaleX: 1.006, transformOrigin: "50% 100%", duration: 1.5, ease: "sine.inOut", yoyo: true, repeat: 9 }, 0);
+      tl.to("#arm-right", { rotation: 1.2, svgOrigin: "200 410", duration: 1.5, ease: "sine.inOut", yoyo: true, repeat: 9 }, 0);
+      tl.to("#arm-left", { rotation: -1.2, svgOrigin: "400 410", duration: 1.5, ease: "sine.inOut", yoyo: true, repeat: 9 }, 0);
+      tl.to("#head", { rotation: 1.8, svgOrigin: "300 350", duration: 2.5, ease: "sine.inOut", yoyo: true, repeat: 5 }, 0);
+      tl.to("#hair-tufts", { y: -1.2, duration: 0.75, ease: "sine.inOut", yoyo: true, repeat: 19 }, 0);
+
+      // ---------- Idle: kedip ----------
+      [1.3, 4.2, 6.9, 7.2, 10.6, 13.6].forEach((t) => {
+        tl.to(".eye-blink", { scaleY: 0.08, transformOrigin: "50% 50%", duration: 0.07, ease: "power2.in" }, t);
+        tl.to(".eye-blink", { scaleY: 1, transformOrigin: "50% 50%", duration: 0.12, ease: "power2.out" }, t + 0.09);
+      });
+
+      tl.set({}, {}, DUR);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
