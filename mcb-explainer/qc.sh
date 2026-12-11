@@ -7,7 +7,7 @@ for s in "$@"; do
   f=$(python3 -c "print(int(round($s*30)))")
   npx remotion still src/index.ts McbExplainer out/qc/f/$name-$i.png --frame=$f --scale=0.35 --log=error &
   pids+=($!); i=$((i+1))
-  if [ ${#pids[@]} -ge 4 ]; then wait ${pids[0]}; pids=("${pids[@]:1}"); fi
+  wait
 done
 wait
 args=(); fl=""; n=$i

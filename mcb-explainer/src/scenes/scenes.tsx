@@ -21,10 +21,10 @@ const Studio: React.FC = () => (
     <mesh position={[0, 6, -6]}><planeGeometry args={[60, 14]} /><meshStandardMaterial color={C.bg} roughness={1} /></mesh>
   </>
 );
-const Room: React.FC<{ t: number; ac: number; iron: number; rice: number; disp: number; meterOn: number; meterGlow?: number; lcd?: string }> = ({ t, ac, iron, rice, disp, meterOn, meterGlow = 0, lcd }) => (
+const Room: React.FC<{ t: number; ac: number; iron: number; rice: number; disp: number; meterOn: number; meterGlow?: number; lcd?: string; acPos?: V3 }> = ({ t, ac, iron, rice, disp, meterOn, meterGlow = 0, lcd, acPos = ROOM.ac }) => (
   <>
     <RoomSet />
-    <ACUnit on={ac} position={ROOM.ac} />
+    <ACUnit on={ac} position={acPos} />
     <Table position={ROOM.table} />
     <Iron on={iron} position={ROOM.iron} rotation={[0, 0.5, 0]} />
     <RiceCookerS on={rice} position={ROOM.rice} />
@@ -75,8 +75,8 @@ const Tag: React.FC<{ t: number; at: number; out?: number; cam: Cam; p: V3; dy?:
     </div>
   );
 };
-const Row: React.FC<{ y: number; children: React.ReactNode; o?: number }> = ({ y, children, o = 1 }) => (
-  <div style={{ position: "absolute", left: 40, right: 40, top: y, display: "flex", justifyContent: "center", gap: 16, flexWrap: "wrap", opacity: o }}>{children}</div>
+const Row: React.FC<{ y: number; children: React.ReactNode; o?: number; left?: number }> = ({ y, children, o = 1, left = 40 }) => (
+  <div style={{ position: "absolute", left, right: 40, top: y, display: "flex", justifyContent: "center", gap: 16, flexWrap: "wrap", opacity: o }}>{children}</div>
 );
 const PopPill: React.FC<{ t: number; at: number; out?: number; bg: string; color?: string; size?: number; children: React.ReactNode }> = ({ t, at, out = 1e9, bg, color, size = 36, children }) => {
   const k = vis(t, at, out, 0.3);
@@ -149,7 +149,7 @@ export const Intro: React.FC<S> = ({ t }) => {
   const cam = camPath(t, [
     [a, [0, 1.5, 4.4], [0, 1.22, 0]],
     [tYuk - 0.2, [0, 1.5, 4.6], [0, 1.22, 0]],
-    [tYuk + 0.9, [0.55, 1.55, 6.6], [0.5, 1.2, 0]],
+    [tYuk + 0.9, [0.6, 1.55, 6.8], [0.6, 1.2, 0]],
   ]);
   const rise = K(t, tYuk - 0.1, tYuk + 0.7, 0, 1, eOut);
   const s: McbState = { ...MCB0, flow: K(t, tBon + 0.5, tBon + 1.2) };
@@ -161,7 +161,7 @@ export const Intro: React.FC<S> = ({ t }) => {
         <Lights dir={[2, 6, 6]} />
         <Studio />
         <Tau t={t} pose={pose} face={face} position={[-0.25, 0, 0.3]} turn={lerp(t, [tYuk, tYuk + 0.6], [0, 0.35])} />
-        {rise > 0.001 && <GiantMCB t={t} s={s} cover={1 - K(t, tBon, tBon + 0.8)} position={[1.0, 1.2 - (1 - rise) * 3, -0.2]} scale={0.85} rotation={[0, -0.3, 0]} />}
+        {rise > 0.001 && <GiantMCB t={t} s={s} cover={1 - K(t, tBon, tBon + 0.8)} position={[0.9, 1.2 - (1 - rise) * 3, -0.2]} scale={0.85} rotation={[0, -0.3, 0]} />}
       </Stage>
       <HeaderFade />
       <Title t={t} at={a + 0.15} out={tYuk} chip="MAU.TAU.SEMUA" title="Halo, aku Tau! 👋" y={200} />
@@ -200,7 +200,7 @@ export const CableScene: React.FC<S> = ({ t }) => {
         <PopPill t={t} at={tDia} bg={C.teal}>kabel ✓</PopPill>
       </Row>
       <Bar t={t} at={tBatas} value={val} max={10} limit={6} label="arus di kabel" unit="A" limitLabel="batas kabel" fmt={(v) => v.toFixed(1).replace(".", ",")} y={420} />
-      <Row y={1180} o={vis(t, tPan, b)}>
+      <Row y={1040} left={330} o={vis(t, tPan, b)}>
         <PopPill t={t} at={tPan} bg={C.red}>🔥 panas</PopPill>
         <PopPill t={t} at={tMel} bg={C.ink}>isolasi meleleh</PopPill>
         <PopPill t={t} at={tKeb2} bg={C.red}>kebakaran!</PopPill>
@@ -212,13 +212,13 @@ export const CableScene: React.FC<S> = ({ t }) => {
 /* ---------------------------------------------------------------- MCB stage (scenes 4 & 5) */
 const MPOS: V3 = [0, 1.3, 0];
 const W = (p: V3): V3 => [MPOS[0] + p[0], MPOS[1] + p[1], MPOS[2] + p[2]];
-const WIDE: [V3, V3] = [[0.55, 1.75, 6.3], [0.42, 1.25, 0]];
+const WIDE: [V3, V3] = [[0.5, 1.85, 7.0], [0.4, 1.38, 0]];
 const McbStage: React.FC<{ t: number; cam: Cam; s: McbState; pose: Pose; face: Face; extra?: React.ReactNode }> = ({ t, cam, s, pose, face, extra }) => (
   <Stage cam={cam} bg={C.bg}>
     <Lights dir={[2, 6, 6]} />
     <Studio />
-    <GiantMCB t={t} s={s} position={MPOS} />
-    <Tau t={t} pose={pose} face={face} position={[1.38, 0, 0.75]} rotation={[0, -0.45, 0]} scale={0.92} />
+    <GiantMCB t={t} s={s} position={MPOS} wires={1.25} />
+    <Tau t={t} pose={pose} face={face} position={[1.25, 0, 0.75]} rotation={[0, -0.45, 0]} scale={0.92} />
     {extra}
   </Stage>
 );
@@ -227,7 +227,7 @@ const McbStage: React.FC<{ t: number; cam: Cam; s: McbState; pose: Pose; face: F
 export const Bimetal: React.FC<S> = ({ t }) => {
   const [a, b] = SCENES.bimetal;
   const tNah = cue("nah"), tP1 = cue("pertama", 39), tKep = cue("keping", 40), tDua = cue("dua", 41.5), tSaat = cue("saat", 44), tMem = cue("memuai"), tLeng = cue("melengkung"), tKal = cue("kalau", 48), tArus = cue("arus", 49.5), tBer = cue("beberapa"), tDor = cue("mendorong"), tJ = cue("jeglek", 56);
-  const ZOOM: [V3, V3] = [[0.95, 1.05, 2.75], [0.38, 0.95, 0]];
+  const ZOOM: [V3, V3] = [[0.3, 1.1, 3.2], [0.36, 0.95, 0]];
   const cam = camPath(t, [
     [a, ...WIDE],
     [tKep - 0.4, ...WIDE],
@@ -283,8 +283,8 @@ export const Bimetal: React.FC<S> = ({ t }) => {
 export const Magnet: React.FC<S> = ({ t }) => {
   const [a, b] = SCENES.magnet;
   const tKor = cue("korsleting"), tFase = cue("fase"), tBers = cue("bersentuhan"), tMel = cue("melonjak"), tTer = cue("terlalu", 64.5), tKum = cue("kumparan"), tMag = cue("magnet", 69), tSen = cue("menyentak"), tDal = cue("dalam", 72), tPerc = cue("percikan"), tPec = cue("dipecah"), tRu = cue("ruang");
-  const COIL: [V3, V3] = [[-0.05, 1.95, 2.9], [-0.3, 1.65, 0]];
-  const ARC: [V3, V3] = [[-0.05, 1.35, 2.5], [-0.35, 1.05, 0]];
+  const COIL: [V3, V3] = [[-0.1, 1.9, 3.7], [-0.22, 1.5, 0]];
+  const ARC: [V3, V3] = [[-0.1, 1.35, 3.3], [-0.3, 1.0, 0]];
   const cam = camPath(t, [
     [a, ...WIDE],
     [tKum - 0.5, ...WIDE],
@@ -320,11 +320,11 @@ export const Magnet: React.FC<S> = ({ t }) => {
       </Row>
       <Row y={470} o={vis(t, tMel, tKum - 0.2)}>
         <PopPill t={t} at={tMel} bg={C.red} size={34}>arus melonjak berlipat-lipat</PopPill>
-        <PopPill t={t} at={tTer} bg="#fff" color={C.ink} size={34}>🐢 nunggu bimetal? terlalu lama</PopPill>
+        <PopPill t={t} at={tTer} bg="#fff" color={C.ink} size={34}>🐢 bimetal terlalu lambat</PopPill>
       </Row>
       <Title t={t} at={tKum} out={tPerc - 0.2} chip="PENJAGA 2" title="Kumparan jadi magnet" accent="magnet" y={200} />
-      <Callout t={t} at={tKum + 0.2} out={tSen + 1.2} cam={cam} anchor={W([-0.53, 0.55, 0.1])} to={[110, 1150]} color={C.yellow} side="r">kumparan</Callout>
-      <Callout t={t} at={tSen} out={tPerc - 0.3} cam={cam} anchor={W([-0.38, 0.22, 0.1])} to={[1000, 1180]} color={C.ink} side="l">pendorong</Callout>
+      <Callout t={t} at={tKum + 0.2} out={tSen + 1.2} cam={cam} anchor={W([-0.53, 0.55, 0.1])} to={[90, 640]} color={C.yellow} side="r">kumparan</Callout>
+      <Callout t={t} at={tSen} out={tPerc - 0.3} cam={cam} anchor={W([-0.38, 0.22, 0.1])} to={[1010, 700]} color={C.ink} side="l">pendorong</Callout>
       <Row y={470} o={vis(t, tDal, tPerc - 0.2)}><PopPill t={t} at={tDal} bg={C.ink} size={44}>⏱ &lt; 0,1 detik</PopPill></Row>
       <Jeglek t={t} at={tSen} out={tSen + 1.3} y={1180} size={130} />
       <Title t={t} at={tPerc} chip="PERCIKAN API" title="Dipecah & dipadamkan" accent="dipadamkan" y={200} />
@@ -335,7 +335,7 @@ export const Magnet: React.FC<S> = ({ t }) => {
 /** fase (red) and netral (blue) wires whose bare ends touch → spark */
 const ShortWires: React.FC<{ t: number; k: number; touch: number }> = ({ t, k, touch }) => {
   const gap = (1 - touch) * 0.35;
-  const y = 0.28, z = 1.15, x0 = -0.55;
+  const y = 1.0, z = 1.4, x0 = -0.1;
   return (
     <group scale={k} position={[x0, y, z]}>
       {[-1, 1].map((s) => (
@@ -351,15 +351,16 @@ const ShortWires: React.FC<{ t: number; k: number; touch: number }> = ({ t, k, t
 };
 
 /* ================================================================ 6 · POWER — household limit */
+const AC2: V3 = [-0.5, 2.05, -1.42];
 export const Power: React.FC<S> = ({ t }) => {
   const [a, b] = SCENES.power;
   const tMCB = cue("mcb", 81), tPem = cue("pembatas"), tRum = cue("rumah", 84), tSet = cue("setrika", 88), tRice = cue("rice", 90), tDisp = cue("dispenser"), tAC = cue("ac", 94), tTot = cue("totalnya"), tApa = cue("apalagi"), tMel = cue("melonjak", 102);
   const tTrip = tMel + 0.75;
   const cam = camPath(t, [
-    [a, [1.05, 1.3, 2.6], [1.2, 1.3, -1.45]],
-    [tRum - 0.3, [1.05, 1.3, 2.6], [1.2, 1.3, -1.45]],
-    [tSet - 0.2, [0.05, 1.45, 5.6], [0.05, 1.15, -0.9]],
-    [b, [0.05, 1.45, 5.4], [0.05, 1.15, -0.9]],
+    [a, [1.7, 1.35, 2.6], [1.25, 1.25, -1.45]],
+    [tRum - 0.3, [1.7, 1.35, 2.5], [1.25, 1.25, -1.45]],
+    [tSet - 0.2, [0.1, 1.45, 6.4], [0.1, 1.25, -0.9]],
+    [b, [0.1, 1.45, 6.2], [0.1, 1.25, -0.9]],
   ]);
   const watts = lerp(t, [tSet, tSet + 0.4], [0, 350]) + lerp(t, [tRice, tRice + 0.4], [0, 400]) + lerp(t, [tDisp, tDisp + 0.4], [0, 350]) + lerp(t, [tAC, tAC + 0.4], [0, 400]);
   const surge = lerp(t, [tMel, tMel + 0.25, tMel + 0.6], [0, 700, 0]);
@@ -370,8 +371,8 @@ export const Power: React.FC<S> = ({ t }) => {
     <AbsoluteFill>
       <Stage cam={cam} bg={C.bg}>
         <Lights dir={[2, 6, 6]} />
-        <Room t={t} ac={K(t, tAC, tAC + 0.3) * off} iron={K(t, tSet, tSet + 0.3) * off} rice={K(t, tRice, tRice + 0.3) * off} disp={K(t, tDisp, tDisp + 0.3) * off} meterOn={off} meterGlow={vis(t, tMCB, tRum)} />
-        <Tau t={t} pose={pose} face={face} position={[0.95, 0, 0.35]} rotation={[0, -0.35, 0]} />
+        <Room t={t} ac={K(t, tAC, tAC + 0.3) * off} iron={K(t, tSet, tSet + 0.3) * off} rice={K(t, tRice, tRice + 0.3) * off} disp={K(t, tDisp, tDisp + 0.3) * off} meterOn={off} meterGlow={vis(t, tMCB, tRum)} acPos={AC2} />
+        {t > tSet - 0.4 && <Tau t={t} pose={pose} face={face} position={[0.95, 0, 0.35]} rotation={[0, -0.35, 0]} />}
       </Stage>
       <Dark k={K(t, tTrip, tTrip + 0.08) * 0.75} />
       <HeaderFade />
@@ -381,7 +382,7 @@ export const Power: React.FC<S> = ({ t }) => {
       <Tag t={t} at={tSet} out={tTrip} cam={cam} p={ROOM.iron} dy={-80} bg={C.ink}>350 W</Tag>
       <Tag t={t} at={tRice} out={tTrip} cam={cam} p={[ROOM.rice[0], ROOM.rice[1] + 0.45, ROOM.rice[2]]} dy={-60} bg={C.ink}>400 W</Tag>
       <Tag t={t} at={tDisp} out={tTrip} cam={cam} p={[ROOM.disp[0], 1.5, ROOM.disp[2]]} dy={-40} bg={C.ink}>350 W</Tag>
-      <Tag t={t} at={tAC} out={tTrip} cam={cam} p={ROOM.ac} dy={-75} bg={C.ink}>AC ½ PK ±400 W</Tag>
+      <Tag t={t} at={tAC} out={tTrip} cam={cam} p={AC2} dy={70} bg={C.ink}>AC ½ PK ±400 W</Tag>
       <Row y={1185} o={vis(t, tTot, tTrip)}>
         <PopPill t={t} at={tTot} bg={C.red}>1.500 W &gt; 1.300 ✕</PopPill>
         <PopPill t={t} at={tMel} bg={C.yellow} color={C.ink}>⚡ lonjakan kompresor</PopPill>
@@ -396,8 +397,8 @@ export const Tips: React.FC<S> = ({ t }) => {
   const [a, b] = SCENES.tips;
   const t1 = cue("satu", 105), tNaik = cue("naikkan"), t2 = cue("dua", 109), tTur = cue("turun", 112), tKor = cue("korsleting", 114), tJan = cue("jangan", 115), tPang = cue("panggil"), t3 = cue("tiga", 117), tGan = cue("mengganjal"), tLeb = cue("lebih", 121), tBut = cue("butuh"), tAju = cue("ajukan");
   const cam = camPath(t, [
-    [a, [0.85, 1.4, 3.9], [0.85, 1.15, -1.0]],
-    [b, [0.85, 1.4, 3.6], [0.85, 1.15, -1.0]],
+    [a, [1.0, 1.55, 3.8], [1.15, 1.45, -1.45]],
+    [b, [1.0, 1.55, 3.5], [1.15, 1.45, -1.45]],
   ]);
   // lever: off → up at "naikkan" → (case 2) up at t2+1 then drops at "turun"
   const lever = Math.max(K(t, tNaik, tNaik + 0.3), 0) * (1 - K(t, t2 - 0.2, t2)) + K(t, t2 + 1.0, t2 + 1.3) * (1 - K(t, tTur, tTur + 0.08)) + K(t, t3, t3 + 0.4);
@@ -411,8 +412,8 @@ export const Tips: React.FC<S> = ({ t }) => {
         <Lights dir={[2, 6, 6]} />
         <Room t={t} ac={0} iron={0} rice={0} disp={0} meterOn={lever} meterGlow={vis(t, tNaik - 0.6, tNaik + 1) + vis(t, tTur - 0.4, tKor + 0.4)} />
         <MeterTape tape={tape} />
-        <Tau t={t} pose={pose} face={face} position={[0.25, 0, 0.0]} rotation={[0, 0.35, 0]} />
-        {t >= tBut && <Bulb glow={K(t, tBut, tBut + 0.4)} position={[0.4, 2.45, 0.05]} scale={pop(t, tBut, 0.4)} />}
+        <Tau t={t} pose={pose} face={face} position={[0.5, 0, -0.25]} rotation={[0, 0.5, 0]} scale={0.85} />
+        {t >= tBut && <Bulb glow={K(t, tBut, tBut + 0.4)} position={[0.5, 2.0, -0.15]} scale={pop(t, tBut, 0.4) * 0.8} />}
       </Stage>
       <Dark k={0.7 * (1 - lightsOn)} />
       <HeaderFade />
@@ -422,13 +423,13 @@ export const Tips: React.FC<S> = ({ t }) => {
         [t2, "2", <>Langsung turun lagi? Korsleting → panggil teknisi</>, C.red],
         [t3, "3", <>Jangan ganjal / ganti MCB lebih besar</>, C.ink],
       ]} />
-      <Jeglek t={t} at={tTur} out={tKor + 0.6} y={1150} size={120} />
-      <Row y={1185} o={vis(t, tPang, t3 - 0.1)}><PopPill t={t} at={tPang} bg={C.ink}>📞 panggil teknisi listrik</PopPill></Row>
-      <Row y={1185} o={vis(t, tGan + 0.2, tBut - 0.1)}>
+      <Jeglek t={t} at={tTur} out={tKor + 0.6} y={1270} size={120} />
+      <Row y={1270} o={vis(t, tPang, t3 - 0.1)}><PopPill t={t} at={tPang} bg={C.ink}>📞 panggil teknisi listrik</PopPill></Row>
+      <Row y={1270} o={vis(t, tGan + 0.2, tBut - 0.1)}>
         <PopPill t={t} at={tGan + 0.2} bg={C.red}>diganjal ✕</PopPill>
         <PopPill t={t} at={tLeb} bg={C.red}>MCB lebih besar ✕</PopPill>
       </Row>
-      <Row y={1185} o={vis(t, tAju, b)}><PopPill t={t} at={tAju} bg={C.teal}>✓ tambah daya resmi</PopPill></Row>
+      <Row y={1270} o={vis(t, tAju, b)}><PopPill t={t} at={tAju} bg={C.teal}>✓ tambah daya resmi</PopPill></Row>
     </AbsoluteFill>
   );
 };
@@ -448,7 +449,7 @@ const MeterTape: React.FC<{ tape: number }> = ({ tape }) => (
 export const Outro: React.FC<S> = ({ t }) => {
   const [a] = SCENES.outro;
   const tItu = cue("itu", 128.5), tRum = cue("rumahmu", 131), tSim = cue("simpan"), tFol = cue("follow");
-  const cam = { pos: [0.45, 1.55, 6.6] as V3, look: [0.45, 1.05, 0] as V3 };
+  const cam = { pos: [0.5, 1.55, 6.8] as V3, look: [0.5, 1.05, 0] as V3 };
   const pose = blend(t, posePick([[a, "presentL"], [tRum, "count"], [tFol, "wave"]]), 0.4);
   const face = blend(t, facePick([[a, "happy"], [tRum, "curious"], [tSim, "happy"], [tFol, "excited"]]), 0.3);
   return (
@@ -456,17 +457,17 @@ export const Outro: React.FC<S> = ({ t }) => {
       <Stage cam={cam} bg={C.bg}>
         <Lights dir={[2, 6, 6]} />
         <Studio />
-        <GiantMCB t={t} s={{ ...MCB0, flow: 1 }} cover={1} position={[1.25, 1.25, -0.3]} scale={0.75} rotation={[0, -0.35, 0]} />
-        <Glow position={[1.25, 1.25, 0.4]} color={C.teal} o={vis(t, tItu, 1e9) * 0.35} s={2.6} />
+        <GiantMCB t={t} s={{ ...MCB0, flow: 1 }} position={[1.0, 1.3, -0.3]} scale={0.75} rotation={[0, -0.35, 0]} />
+        <Glow position={[1.0, 1.3, 0.3]} color={C.teal} o={vis(t, tItu, 1e9) * 0.2} s={2.4} />
         <Tau t={t} pose={pose} face={face} position={[-0.2, 0, 0.5]} turn={0.15} />
       </Stage>
       <HeaderFade />
       <Title t={t} at={a + 0.15} chip="INGAT!" title="Jeglek bukan musuhmu" accent="Jeglek" y={200} />
       <Row y={445} o={vis(t, tItu, tRum - 0.1)}><PopPill t={t} at={tItu} bg={C.teal} size={40}>✓ tanda MCB sedang bekerja</PopPill></Row>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 1110, display: "flex", flexDirection: "column", alignItems: "center", gap: 14 }}>
+      <div style={{ position: "absolute", left: 400, right: 30, top: 1120, display: "flex", flexDirection: "column", alignItems: "center", gap: 14 }}>
         <PopPill t={t} at={tRum} bg="#fff" color={C.ink}>💬 rumahmu berapa VA?</PopPill>
         <PopPill t={t} at={tSim} bg={C.yellow} color={C.ink}>💾 simpan buat jaga-jaga</PopPill>
-        <PopPill t={t} at={tFol} bg={C.red}>+ Follow @mau.tau.semua</PopPill>
+        <PopPill t={t} at={tFol} bg={C.red} size={32}>+ Follow @mau.tau.semua</PopPill>
       </div>
     </AbsoluteFill>
   );

@@ -19,7 +19,7 @@ const P0: Pose = { lOut: 0.14, lFwd: 0.08, lTw: 0, lBend: 0.25, lEz: 0, lPt: 0, 
 const mk = (o: Partial<Pose>): Pose => ({ ...P0, ...o });
 export const POSES = {
   idle: P0,
-  wave: mk({ lOut: 2.2, lFwd: 0.15, lBend: 1.25, lTw: -0.2, wave: 1, hZ: -0.06 }),
+  wave: mk({ lOut: 1.25, lFwd: 0.2, lBend: 0.15, lEz: 1.35, lTw: -0.3, wave: 1, hZ: -0.06 }),
   point: mk({ lOut: 2.75, lFwd: 0.25, lBend: 0.25, lPt: 1, hZ: -0.05, hX: -0.08 }),
   presentL: mk({ lOut: 1.05, lFwd: 0.6, lBend: 0.45, lTw: -0.9, lPt: 0, tY: 0.12, hY: 0.25 }), // left arm → screen right
   presentR: mk({ rOut: 1.05, rFwd: 0.6, rBend: 0.45, rTw: -0.9, tY: -0.12, hY: -0.25 }), // right arm → screen left

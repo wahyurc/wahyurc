@@ -198,7 +198,6 @@ export const GiantMCB: React.FC<P & { t: number; s: McbState; caseO?: number; co
             <planeGeometry args={[0.5, 0.29]} />
             <meshBasicMaterial transparent opacity={cover} map={labelTex("rating", 420, 240, () => {})} />
           </mesh>
-          <mesh position={[0, 0.38, 0.037]}><planeGeometry args={[0.42, 0.6]} /><meshBasicMaterial color="#2f3743" transparent opacity={cover} /></mesh>
         </group>
       )}
       {/* ---- current ---- */}
@@ -213,12 +212,12 @@ const BimetalChain: React.FC<{ bend: number; heat: number; glow: number }> = ({ 
   const hot = new THREE.Color("#ff4a1c");
   const build = (i: number): React.ReactNode => (
     <group position={[0, i === 0 ? 0 : seg, 0]} rotation={[0, 0, bend * 0.075]}>
-      <mesh position={[-0.022, seg / 2, 0]} castShadow><boxGeometry args={[0.044, seg + 0.004, 0.12]} /><Mat c="#9aa3ad" m={0.5} r={0.35} e={hot.getStyle()} ei={heat * 0.7 + glow * 0.3} /></mesh>
-      <mesh position={[0.022, seg / 2, 0]} castShadow><boxGeometry args={[0.044, seg + 0.004, 0.12]} /><Mat c="#d08a4f" m={0.4} r={0.35} e={hot.getStyle()} ei={heat * 0.7 + glow * 0.3} /></mesh>
+      <mesh position={[-0.022, seg / 2, 0]} castShadow><boxGeometry args={[0.044, seg + 0.004, 0.12]} /><Mat c="#9aa3ad" m={0.5} r={0.35} e={hot.getStyle()} ei={heat * 0.7 + glow * 0.12} /></mesh>
+      <mesh position={[0.022, seg / 2, 0]} castShadow><boxGeometry args={[0.044, seg + 0.004, 0.12]} /><Mat c="#d08a4f" m={0.4} r={0.35} e={hot.getStyle()} ei={heat * 0.7 + glow * 0.12} /></mesh>
       {i < BI_N - 1 && build(i + 1)}
     </group>
   );
-  return <>{build(0)}<mesh position={[0, BI_LEN / 2, 0.075]} scale={[0.2, BI_LEN + 0.1, 1]}><planeGeometry args={[1, 1]} /><meshBasicMaterial color={C.yellow} transparent opacity={glow * 0.4} depthWrite={false} /></mesh></>;
+  return <>{build(0)}<mesh position={[0, BI_LEN / 2, 0.075]} scale={[0.2, BI_LEN + 0.1, 1]}><planeGeometry args={[1, 1]} /><meshBasicMaterial color={C.yellow} transparent opacity={glow * 0.14} depthWrite={false} /></mesh></>;
 };
 const Arc: React.FC<{ t: number; k: number; move: number }> = ({ t, k, move }) => {
   // single arc at the contact gap; as `move` grows it slides down the runners and splits into short arcs between plates
@@ -239,7 +238,7 @@ const Arc: React.FC<{ t: number; k: number; move: number }> = ({ t, k, move }) =
       ))}
       {lines.map((l, i) => {
         const m = l[Math.floor(l.length / 2)];
-        return <Glow key={"g" + i} position={[m.x, m.y, 0.14]} color={C.yellow} o={o * 0.9} s={move < 0.6 ? 0.55 : 0.22} />;
+        return <Glow key={"g" + i} position={[m.x, m.y, 0.14]} color={C.yellow} o={o * 0.9} s={move < 0.6 ? 0.4 : 0.2} />;
       })}
     </group>
   );
