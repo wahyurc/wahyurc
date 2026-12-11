@@ -24,11 +24,11 @@
         --font: Arial, Helvetica, sans-serif;
 
         /* ---- Posisi karakter (sesuaikan dengan render PNG-mu) ---- */
-        --char-w: 760px;      /* lebar kotak karakter */
+        --char-w: 806px;      /* lebar kotak karakter (rasio PNG 2121x3000) */
         --char-h: 1140px;     /* tinggi kotak karakter (gambar di-contain, rata bawah) */
         --char-bottom: 1550px;/* garis lantai: y tempat sepatu menapak */
-        --feet-pad: 0px;      /* naikkan jika PNG punya ruang transparan di bawah sepatu */
-        --head-y: 690px;      /* perkiraan tinggi kepala, untuk "?" & ikon mikir */
+        --feet-pad: 0px;      /* koreksi global; offset per pose ada di atribut style --feet tiap <img> */
+        --head-y: 640px;      /* perkiraan tinggi kepala, untuk "?" & ikon mikir */
       }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: #dce1e8; }
@@ -59,13 +59,13 @@
         transform-origin: 50% 100%;
       }
       #shadow {
-        position: absolute; left: 50%; bottom: -34px; width: 440px; height: 70px; margin-left: -220px;
+        position: absolute; left: 50%; bottom: -30px; width: 380px; height: 64px; margin-left: -190px;
         background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.13) 45%, rgba(0,0,0,0) 72%);
         transform-origin: 50% 50%;
       }
       #char-breath { position: absolute; inset: 0; transform-origin: 50% 100%; }
       .pose {
-        position: absolute; left: 0; bottom: calc(var(--feet-pad) * -1);
+        position: absolute; left: 0; bottom: calc((var(--feet-pad) + var(--feet, 0px)) * -1);
         width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%;
         transform-origin: 50% 100%; opacity: 0;
       }
@@ -133,7 +133,7 @@
 
       /* ---------- Adegan 5: kartu glassmorphism ---------- */
       #card {
-        position: absolute; left: 80px; top: 440px; width: 500px; padding: 36px 36px 38px;
+        position: absolute; left: 80px; top: 400px; width: 470px; padding: 36px 36px 38px;
         border-radius: 36px;
         background: linear-gradient(145deg, rgba(255,255,255,0.72), rgba(255,255,255,0.38));
         border: 2px solid rgba(255, 255, 255, 0.85);
@@ -172,11 +172,11 @@
             <div id="shadow"></div>
             <div id="char-breath">
               <!-- Urutan = urutan adegan. Ganti src untuk mengganti pose. -->
-              <img class="pose" id="pose-senyum" src="assets/char-senyum.png" alt="" />
-              <img class="pose" id="pose-penasaran" src="assets/char-penasaran.png" alt="" />
-              <img class="pose" id="pose-mikir" src="assets/char-mikir.png" alt="" />
-              <img class="pose" id="pose-terkejut" src="assets/char-terkejut.png" alt="" />
-              <img class="pose" id="pose-menunjuk" src="assets/char-menunjuk.png" alt="" />
+              <img class="pose" id="pose-senyum" src="assets/char-senyum.png" alt="" style="--feet: 69px" />
+              <img class="pose" id="pose-penasaran" src="assets/char-penasaran.png" alt="" style="--feet: 72px" />
+              <img class="pose" id="pose-mikir" src="assets/char-mikir.png" alt="" style="--feet: 64px" />
+              <img class="pose" id="pose-terkejut" src="assets/char-terkejut.png" alt="" style="--feet: 93px" />
+              <img class="pose" id="pose-menunjuk" src="assets/char-menunjuk.png" alt="" style="--feet: 84px" />
             </div>
           </div>
 
@@ -366,7 +366,7 @@
       });
 
       // ---------- Adegan 5: geser karakter + kartu ----------
-      tl.to("#char-pos", { x: 210, y: 40, scale: 0.94, duration: 0.6, ease: "power3.out" }, SCENE.conclusion);
+      tl.to("#char-pos", { x: 290, y: 60, scale: 0.92, duration: 0.6, ease: "power3.out" }, SCENE.conclusion);
       tl.fromTo("#card", { opacity: 0, x: -70, scale: 0.92 }, { opacity: 1, x: 0, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, SCENE.conclusion + 0.1);
       tl.fromTo(["#card .tag", "#card h2", "#card p"], { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out", stagger: 0.08 }, SCENE.conclusion + 0.25);
       tl.fromTo("#card .accent", { scaleY: 0 }, { scaleY: 1, duration: 0.4, ease: "power2.out", transformOrigin: "50% 0%" }, SCENE.conclusion + 0.6);
