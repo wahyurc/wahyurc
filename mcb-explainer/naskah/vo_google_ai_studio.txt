@@ -1,0 +1,34 @@
+=== Google AI Studio: Generate speech (single speaker) ===
+Voice suggestion: Puck (upbeat, youthful male). Alternative: Achird (friendly).
+
+--- Style instructions ---
+Speak Indonesian as Tau, a cheerful, curious 18-year-old guy explaining things to a friend on TikTok. Warm, clear and relaxed, medium pace (not rushed), crisp consonants, casual Jakarta-style delivery. Read ONLY the provided text, do not add or repeat any sentence.
+Section by section:
+- Opening: fast and casual while listing the appliances, then a sudden, punchy "jeglek!", followed by a short dramatic beat on "Gelap semua". Intriguing tone on "saklar kecil ini", proud and warm on "menyelamatkan rumahmu".
+- "Halo, aku Tau...": friendly, smiling, energetic.
+- "Pertama, MCB itu...": calm teaching tone, a small twist of surprise on "Dia pelindung kabel."
+- Bimetal part: curious and step-by-step, slowly building tension, then a crisp, satisfying "jeglek!".
+- Short-circuit part: more urgent and fast, emphasis on "langsung menyentak" and "kurang dari sepersepuluh detik".
+- Household power part: relatable, counting the watts like adding up a bill, a knowing tone on "Totalnya sudah lewat."
+- Tips: practical and upbeat, clear numbering ("Satu... Dua... Tiga..."), serious and firm on "jangan pernah mengganjal".
+- Closing: slower, warm "aha" tone.
+- CTA: playful and friendly, rising intonation on the question, smile on "makin tau semua".
+
+--- Text ---
+Nyalain a-se, nyalain setrika, terus rice cooker... <short pause> jeglek! <short pause> Gelap semua. Yang matiin listrikmu bukan pe-el-en. Tapi saklar kecil ini: em-ce-be. <short pause> Dan barusan, dia menyelamatkan rumahmu.
+
+<breath> Halo, aku Tau, yang selalu mau tau semua. Yuk, kita bongkar em-ce-be.
+
+Pertama, em-ce-be itu sebenarnya bukan pelindung alat elektronikmu. <short pause> Dia pelindung kabel. Setiap kabel punya batas arus. Kalau arus yang lewat kebanyakan, kabel jadi panas, pelindungnya bisa meleleh, dan memicu kebakaran.
+
+<breath> Di dalam em-ce-be ada dua penjaga. Penjaga pertama: keping bimetal, dua logam berbeda yang ditempel jadi satu. Saat panas, satu logam memuai lebih banyak, jadi kepingnya melengkung. Kalau terlalu banyak alat menyala, arus berlebih memanaskan keping ini pelan-pelan. Beberapa detik atau menit kemudian, kepingnya mendorong pengunci, dan... <short pause> jeglek!
+
+<breath> Penjaga kedua khusus untuk korsleting, saat kabel fase dan netral bersentuhan langsung. Arusnya melonjak berlipat-lipat dalam sekejap, terlalu cepat kalau harus menunggu keping memanas. Arus sebesar itu mengubah sebuah kumparan jadi magnet kuat, yang langsung menyentak pengunci dalam waktu kurang dari sepersepuluh detik. Percikan api yang muncul saat kontak terpisah lalu dipecah dan dipadamkan di ruang khusus di dalam em-ce-be.
+
+<breath> Di rumah, em-ce-be di meteran pe-el-en juga jadi pembatas daya. Rumah seribu tiga ratus ve-a kira-kira cuma kuat sekitar seribu tiga ratus watt. Setrika tiga ratus lima puluh watt, rice cooker empat ratus watt, dispenser tiga ratus lima puluh watt, dan a-se setengah pe-ka sekitar empat ratus watt. <short pause> Totalnya sudah lewat. Apalagi saat kompresor a-se mulai menyala, arusnya melonjak sesaat.
+
+<breath> Jadi kalau listrik jeglek: Satu, matikan dulu sebagian alat, baru naikkan em-ce-be. Dua, kalau semua alat sudah dimatikan tapi em-ce-be langsung turun lagi, itu tanda korsleting. Jangan dipaksa, panggil teknisi listrik. Tiga, jangan pernah mengganjal em-ce-be atau menggantinya dengan yang lebih besar. Butuh daya lebih? Ajukan tambah daya resmi ke pe-el-en.
+
+<breath> Jadi bunyi jeglek itu bukan musuhmu. <short pause> Itu tandanya em-ce-be sedang bekerja.
+
+Rumahmu pakai daya berapa ve-a, dan paling sering jeglek gara-gara apa? Tulis di komentar. Simpan video ini buat jaga-jaga, dan follow, biar kita makin tau semua.

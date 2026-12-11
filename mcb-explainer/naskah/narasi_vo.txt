@@ -1,0 +1,29 @@
+Listrik rumah jeglek: siapa yang matiin?
+Host: Tau (mau.tau.semua)
+
+[Hook]
+Nyalain AC, nyalain setrika, terus rice cooker… jeglek! Gelap semua. Yang matiin listrikmu bukan PLN. Tapi saklar kecil ini: MCB. Dan barusan, dia menyelamatkan rumahmu.
+
+[Intro]
+Halo, aku Tau, yang selalu mau tau semua. Yuk, kita bongkar MCB.
+
+[Pelindung kabel]
+Pertama, MCB itu sebenarnya bukan pelindung alat elektronikmu. Dia pelindung kabel. Setiap kabel punya batas arus. Kalau arus yang lewat kebanyakan, kabel jadi panas, pelindungnya bisa meleleh, dan memicu kebakaran.
+
+[Penjaga 1: bimetal]
+Di dalam MCB ada dua penjaga. Penjaga pertama: keping bimetal, dua logam berbeda yang ditempel jadi satu. Saat panas, satu logam memuai lebih banyak, jadi kepingnya melengkung. Kalau terlalu banyak alat menyala, arus berlebih memanaskan keping ini pelan-pelan. Beberapa detik atau menit kemudian, kepingnya mendorong pengunci, dan… jeglek!
+
+[Penjaga 2: magnet]
+Penjaga kedua khusus untuk korsleting, saat kabel fase dan netral bersentuhan langsung. Arusnya melonjak berlipat-lipat dalam sekejap, terlalu cepat kalau harus menunggu keping memanas. Arus sebesar itu mengubah sebuah kumparan jadi magnet kuat, yang langsung menyentak pengunci dalam waktu kurang dari sepersepuluh detik. Percikan api yang muncul saat kontak terpisah lalu dipecah dan dipadamkan di ruang khusus di dalam MCB.
+
+[Daya rumah]
+Di rumah, MCB di meteran PLN juga jadi pembatas daya. Rumah 1.300 VA kira-kira cuma kuat sekitar 1.300 watt. Setrika 350 watt, rice cooker 400 watt, dispenser 350 watt, dan AC setengah PK sekitar 400 watt. Totalnya sudah lewat. Apalagi saat kompresor AC mulai menyala, arusnya melonjak sesaat.
+
+[Tips]
+Jadi kalau listrik jeglek: Satu, matikan dulu sebagian alat, baru naikkan MCB. Dua, kalau semua alat sudah dimatikan tapi MCB langsung turun lagi, itu tanda korsleting. Jangan dipaksa, panggil teknisi listrik. Tiga, jangan pernah mengganjal MCB atau menggantinya dengan yang lebih besar. Butuh daya lebih? Ajukan tambah daya resmi ke PLN.
+
+[Penutup]
+Jadi bunyi jeglek itu bukan musuhmu. Itu tandanya MCB sedang bekerja.
+
+[CTA]
+Rumahmu pakai daya berapa VA, dan paling sering jeglek gara-gara apa? Tulis di komentar. Simpan video ini buat jaga-jaga, dan follow, biar kita makin tau semua.
