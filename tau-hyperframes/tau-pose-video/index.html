@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="id" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <!--
+      TAU — 5 POSE PNG, 15 DETIK (1080x1920, 30 fps)
+      ------------------------------------------------
+      Aset karakter: ./assets/char-*.png (PNG transparan, kaki menyentuh tepi bawah gambar).
+      Yang paling sering diubah:
+        1. TEKS        -> cari komentar "TEKS:" di HTML (badge, headline, kartu, watermark).
+        2. WAKTU       -> objek SCENE di <script> (detik mulai tiap adegan).
+        3. POSISI      -> variabel CSS di :root (--char-*, --head-*).
+    -->
+    <style>
+      :root {
+        /* ---- Palet ---- */
+        --crimson: #b8252a;
+        --crimson-d: #8a171b;
+        --navy: #162238;
+        --gold: #f5b82e;
+        --ink: #162238;
+        --font: Arial, Helvetica, sans-serif;
+
+        /* ---- Posisi karakter (sesuaikan dengan render PNG-mu) ---- */
+        --char-w: 760px;      /* lebar kotak karakter */
+        --char-h: 1140px;     /* tinggi kotak karakter (gambar di-contain, rata bawah) */
+        --char-bottom: 1550px;/* garis lantai: y tempat sepatu menapak */
+        --feet-pad: 0px;      /* naikkan jika PNG punya ruang transparan di bawah sepatu */
+        --head-y: 690px;      /* perkiraan tinggi kepala, untuk "?" & ikon mikir */
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #dce1e8; }
+      #root { position: relative; width: 100%; height: 100%; font-family: var(--font); overflow: hidden; }
+      #stage { position: absolute; inset: 0; overflow: hidden; }
+
+      /* ---------- Latar studio ---------- */
+      #bg {
+        position: absolute; inset: 0;
+        background: radial-gradient(ellipse 75% 55% at 50% 48%, #f4f6f9 0%, #eceff4 45%, #dce1e8 100%);
+      }
+      #floor {
+        position: absolute; left: 0; right: 0; top: 1400px; height: 490px;
+        background: radial-gradient(ellipse 60% 40% at 50% 30%, rgba(255,255,255,0.7), rgba(255,255,255,0) 70%);
+      }
+      #bokeh { position: absolute; inset: 0; }
+      .bk { position: absolute; border-radius: 50%; filter: blur(6px); }
+      .bk.ring { background: none; border: 6px solid rgba(184, 37, 42, 0.12); filter: blur(2px); }
+      .bk.sq { border-radius: 22%; }
+
+      /* ---------- Kamera (zoom/shake) ---------- */
+      #cam { position: absolute; inset: 0; transform-origin: 540px 1000px; }
+
+      /* ---------- Karakter ---------- */
+      #char-pos {
+        position: absolute; left: 50%; top: calc(var(--char-bottom) - var(--char-h));
+        width: var(--char-w); height: var(--char-h); margin-left: calc(var(--char-w) / -2);
+        transform-origin: 50% 100%;
+      }
+      #shadow {
+        position: absolute; left: 50%; bottom: -34px; width: 440px; height: 70px; margin-left: -220px;
+        background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.13) 45%, rgba(0,0,0,0) 72%);
+        transform-origin: 50% 50%;
+      }
+      #char-breath { position: absolute; inset: 0; transform-origin: 50% 100%; }
+      .pose {
+        position: absolute; left: 0; bottom: calc(var(--feet-pad) * -1);
+        width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%;
+        transform-origin: 50% 100%; opacity: 0;
+      }
+
+      /* ---------- Badge atas ---------- */
+      #badge {
+        position: absolute; top: 300px; left: 0; right: 0; margin: 0 auto; width: fit-content;
+        height: 84px; padding: 0 40px 0 30px; border-radius: 42px;
+        background: var(--navy); color: #fff;
+        display: flex; align-items: center; gap: 18px; white-space: nowrap;
+        box-shadow: 0 14px 30px rgba(22, 34, 56, 0.28), inset 0 1px 0 rgba(255,255,255,0.12);
+        font-size: 38px; font-weight: 700;
+      }
+      #badge .dot-wrap { position: relative; width: 20px; height: 20px; }
+      #badge .dot, #badge .glow { position: absolute; inset: 0; border-radius: 50%; background: var(--gold); }
+      #badge .glow { filter: blur(6px); opacity: 0.8; }
+      #badge .lbl { position: relative; display: inline-block; width: 300px; height: 44px; }
+      #badge .lbl span { position: absolute; left: 0; top: 0; line-height: 44px; opacity: 0; }
+      #badge .lbl b { color: var(--gold); }
+
+      /* ---------- Adegan 1: headline kinetik ---------- */
+      #headline {
+        position: absolute; top: 420px; left: 0; right: 0; text-align: center;
+        font-size: 90px; font-weight: 900; letter-spacing: 0.02em; color: var(--navy);
+        perspective: 800px;
+      }
+      #headline .ch { display: inline-block; transform-origin: 50% 80%; }
+      #headline .ch.red { color: var(--crimson); }
+      #headline .ch.sp { width: 0.32em; }
+
+      /* ---------- Adegan 2: tanda tanya 3D ---------- */
+      .qmark {
+        position: absolute; font-weight: 900; line-height: 1;
+        color: var(--gold);
+        text-shadow:
+          1px 1px 0 #e0a420, 2px 2px 0 #d09516, 3px 3px 0 #c0870f, 4px 4px 0 #b07a0a,
+          5px 5px 0 #9e6c06, 6px 6px 0 #8c5e04, 10px 16px 18px rgba(22, 34, 56, 0.3);
+        -webkit-text-stroke: 2px rgba(255, 255, 255, 0.35);
+      }
+      #q1 { left: 730px; top: calc(var(--head-y) - 210px); font-size: 220px; }
+      #q2 { left: 860px; top: calc(var(--head-y) - 260px); font-size: 120px; }
+
+      /* ---------- Adegan 3: ikon mikir ---------- */
+      #think {
+        position: absolute; left: 650px; top: calc(var(--head-y) - 250px);
+        width: 360px; height: 190px;
+      }
+      #think .bulb { position: absolute; left: 50%; top: 0; width: 84px; height: 84px; margin-left: -42px; }
+      #think .dots { position: absolute; left: 0; right: 0; top: 100px; display: flex; justify-content: space-between; padding: 0 110px; }
+      #think .dots i { width: 20px; height: 20px; border-radius: 50%; background: var(--navy); display: block; }
+      #think .bar {
+        position: absolute; left: 50px; right: 50px; bottom: 0; height: 22px; border-radius: 11px;
+        background: rgba(22, 34, 56, 0.14); overflow: hidden;
+        box-shadow: inset 0 2px 4px rgba(22, 34, 56, 0.2);
+      }
+      #think .fill {
+        width: 100%; height: 100%; border-radius: 11px; transform-origin: 0 50%;
+        background: linear-gradient(90deg, var(--crimson), var(--gold));
+      }
+      #card { opacity: 0; }
+
+      /* ---------- Adegan 4: burst & sparkle ---------- */
+      #burst { position: absolute; left: 40px; top: 400px; width: 1000px; height: 1000px; opacity: 0; }
+      .spark { position: absolute; width: 70px; height: 70px; opacity: 0; }
+
+      /* ---------- Adegan 5: kartu glassmorphism ---------- */
+      #card {
+        position: absolute; left: 80px; top: 440px; width: 500px; padding: 36px 36px 38px;
+        border-radius: 36px;
+        background: linear-gradient(145deg, rgba(255,255,255,0.72), rgba(255,255,255,0.38));
+        border: 2px solid rgba(255, 255, 255, 0.85);
+        box-shadow: 0 24px 60px rgba(22, 34, 56, 0.2), inset 0 1px 0 rgba(255,255,255,0.9);
+        backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+        color: var(--navy);
+      }
+      #card .tag {
+        display: inline-block; padding: 8px 18px; border-radius: 20px; background: var(--crimson);
+        color: #fff; font-size: 28px; font-weight: 700; letter-spacing: 0.04em;
+      }
+      #card h2 { margin-top: 18px; font-size: 48px; line-height: 1.08; font-weight: 900; }
+      #card h2 em { font-style: normal; color: var(--crimson); }
+      #card p { margin-top: 14px; font-size: 30px; line-height: 1.3; color: #3b4658; font-weight: 600; }
+      #card .accent { position: absolute; left: 0; top: 34px; bottom: 34px; width: 8px; border-radius: 0 6px 6px 0; background: var(--gold); }
+
+      /* ---------- Watermark ---------- */
+      #wm {
+        position: absolute; left: 0; right: 0; top: 1640px; text-align: center;
+        font-size: 30px; font-weight: 700; color: #5c6676; letter-spacing: 0.05em;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="15" data-track-index="0">
+        <div id="bg"></div>
+        <div id="floor"></div>
+        <div id="bokeh" data-layout-ignore></div>
+
+        <div id="cam">
+          <!-- burst di belakang karakter (adegan 4) -->
+          <svg id="burst" viewBox="0 0 1000 1000" data-layout-ignore></svg>
+
+          <div id="char-pos">
+            <div id="shadow"></div>
+            <div id="char-breath">
+              <!-- Urutan = urutan adegan. Ganti src untuk mengganti pose. -->
+              <img class="pose" id="pose-senyum" src="assets/char-senyum.png" alt="" />
+              <img class="pose" id="pose-penasaran" src="assets/char-penasaran.png" alt="" />
+              <img class="pose" id="pose-mikir" src="assets/char-mikir.png" alt="" />
+              <img class="pose" id="pose-terkejut" src="assets/char-terkejut.png" alt="" />
+              <img class="pose" id="pose-menunjuk" src="assets/char-menunjuk.png" alt="" />
+            </div>
+          </div>
+
+          <!-- adegan 2: tanda tanya 3D -->
+          <div id="q1" class="qmark" data-layout-ignore>?</div>
+          <div id="q2" class="qmark" data-layout-ignore>?</div>
+
+          <!-- adegan 3: lampu + titik mikir + progress -->
+          <div id="think">
+            <svg class="bulb" viewBox="0 0 84 84">
+              <defs>
+                <radialGradient id="bulb-g" cx="0.4" cy="0.35" r="0.7">
+                  <stop offset="0" stop-color="#fff6d6" /><stop offset="0.5" stop-color="#f5b82e" /><stop offset="1" stop-color="#d48d0c" />
+                </radialGradient>
+              </defs>
+              <circle id="bulb-glow" cx="42" cy="34" r="40" fill="#f5b82e" opacity="0" />
+              <path d="M42,6 C26,6 15,18 15,32 C15,42 21,48 26,54 C29,58 30,61 30,64 L54,64 C54,61 55,58 58,54 C63,48 69,42 69,32 C69,18 58,6 42,6 Z" fill="url(#bulb-g)" />
+              <path d="M28,18 C32,13 38,11 42,11" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.8" />
+              <rect x="30" y="66" width="24" height="6" rx="3" fill="#162238" />
+              <rect x="32" y="74" width="20" height="6" rx="3" fill="#162238" />
+            </svg>
+            <div class="dots"><i></i><i></i><i></i><i></i></div>
+            <div class="bar"><div class="fill"></div></div>
+          </div>
+
+          <!-- adegan 4: sparkle -->
+          <svg class="spark" id="sp1" viewBox="0 0 70 70" style="left: 170px; top: 560px"><path d="M35,0 C38,24 46,32 70,35 C46,38 38,46 35,70 C32,46 24,38 0,35 C24,32 32,24 35,0 Z" fill="#f5b82e" /></svg>
+          <svg class="spark" id="sp2" viewBox="0 0 70 70" style="left: 840px; top: 520px"><path d="M35,0 C38,24 46,32 70,35 C46,38 38,46 35,70 C32,46 24,38 0,35 C24,32 32,24 35,0 Z" fill="#b8252a" /></svg>
+          <svg class="spark" id="sp3" viewBox="0 0 70 70" style="left: 900px; top: 900px"><path d="M35,0 C38,24 46,32 70,35 C46,38 38,46 35,70 C32,46 24,38 0,35 C24,32 32,24 35,0 Z" fill="#f5b82e" /></svg>
+          <svg class="spark" id="sp4" viewBox="0 0 70 70" style="left: 110px; top: 960px"><path d="M35,0 C38,24 46,32 70,35 C46,38 38,46 35,70 C32,46 24,38 0,35 C24,32 32,24 35,0 Z" fill="#162238" /></svg>
+        </div>
+
+        <!-- ================= UI (tidak ikut zoom kamera) ================= -->
+        <div id="badge">
+          <span class="dot-wrap"><span class="glow"></span><span class="dot"></span></span>
+          <!-- TEKS: label badge per adegan (kata kedua berwarna emas) -->
+          <span class="lbl" data-layout-allow-overlap>
+            <span id="b-1">Tau <b>Senyum</b></span>
+            <span id="b-2">Tau <b>Penasaran</b></span>
+            <span id="b-3">Tau <b>Mikir</b></span>
+            <span id="b-4">Tau <b>Terkejut</b></span>
+            <span id="b-5">Tau <b>Paham!</b></span>
+          </span>
+        </div>
+
+        <!-- TEKS: headline adegan 1. Kata di data-red tampil merah. -->
+        <div id="headline" data-text="TAHUKAH KAMU?" data-red="KAMU?"></div>
+
+        <!-- TEKS: kartu kesimpulan adegan 5 -->
+        <div id="card">
+          <div class="accent"></div>
+          <span class="tag">FAKTA</span>
+          <h2>Ternyata <em>jawabannya</em> simpel!</h2>
+          <p>Tulis kesimpulan singkatmu di sini, cukup dua baris saja.</p>
+        </div>
+
+        <!-- TEKS: watermark (tampil sepanjang video) -->
+        <div id="wm">IG: @mau.tau.semua</div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // ================= WAKTU ADEGAN (detik) =================
+      const SCENE = { hook: 0, question: 3, analysis: 6, twist: 9, conclusion: 12, end: 15 };
+      const POSES = ["#pose-senyum", "#pose-penasaran", "#pose-mikir", "#pose-terkejut", "#pose-menunjuk"];
+      const STARTS = [SCENE.hook, SCENE.question, SCENE.analysis, SCENE.twist, SCENE.conclusion];
+
+      // ---------- Bokeh: posisi deterministik (tanpa Math.random) ----------
+      const bokeh = document.getElementById("bokeh");
+      const BK = [
+        // x, y, ukuran, warna/kelas
+        [90, 260, 120, "rgba(245,184,46,0.18)"], [930, 220, 90, "rgba(184,37,42,0.14)"],
+        [980, 760, 150, "rgba(255,255,255,0.9)"], [60, 860, 170, "rgba(255,255,255,0.85)"],
+        [850, 1240, 110, "rgba(245,184,46,0.16)"], [160, 1300, 90, "rgba(184,37,42,0.12)"],
+        [520, 180, 60, "rgba(22,34,56,0.08)"], [760, 520, 46, "rgba(245,184,46,0.25)", "sq"],
+        [260, 600, 54, "ring"], [880, 1460, 70, "ring"], [120, 1560, 130, "rgba(255,255,255,0.8)"],
+        [990, 1080, 50, "rgba(22,34,56,0.08)", "sq"], [340, 1500, 40, "rgba(245,184,46,0.22)"],
+        [700, 1620, 90, "rgba(184,37,42,0.10)"],
+      ];
+      BK.forEach(([x, y, s, c, k], i) => {
+        const d = document.createElement("div");
+        d.className = "bk" + (c === "ring" ? " ring" : "") + (k === "sq" ? " sq" : "");
+        Object.assign(d.style, { left: x - s / 2 + "px", top: y - s / 2 + "px", width: s + "px", height: s + "px" });
+        if (c !== "ring") d.style.background = c;
+        bokeh.appendChild(d);
+        const dur = 2.5 + (i % 4) * 0.6;
+        tl.to(d, { y: -26 - (i % 3) * 10, x: (i % 2 ? 1 : -1) * 12, rotation: k === "sq" ? 30 : 0,
+          duration: dur, ease: "sine.inOut", yoyo: true, repeat: Math.ceil(SCENE.end / dur) }, 0);
+      });
+
+      // ---------- Napas idle sepanjang video ----------
+      const BREATH = 1.5;
+      const nB = Math.round(SCENE.end / BREATH) - 1;
+      tl.to("#char-breath", { y: -10, scaleY: 1.015, scaleX: 1.006, duration: BREATH, ease: "sine.inOut", yoyo: true, repeat: nB }, 0);
+      // bayangan mengecil & memudar saat karakter naik
+      tl.to("#shadow", { scaleX: 0.88, scaleY: 0.85, opacity: 0.75, duration: BREATH, ease: "sine.inOut", yoyo: true, repeat: nB }, 0);
+
+      // ---------- Transisi pose: crossfade + pegas ----------
+      gsap.set(".pose", { opacity: 0, scale: 0.96, transformOrigin: "50% 100%" });
+      POSES.forEach((sel, i) => {
+        const t = STARTS[i];
+        if (i > 0) tl.to(POSES[i - 1], { opacity: 0, scale: 0.98, duration: 0.2, ease: "power1.in" }, t);
+        tl.fromTo(sel, { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1.02, duration: 0.18, ease: "power2.out" }, t + 0.02);
+        tl.to(sel, { scale: 1, duration: 0.42, ease: "back.out(3)" }, t + 0.2);
+      });
+
+      // ---------- Badge ----------
+      [1, 2, 3, 4, 5].forEach((n, i) => {
+        const t = STARTS[i];
+        if (i > 0) tl.to("#b-" + i, { opacity: 0, y: -14, duration: 0.15 }, t);
+        tl.fromTo("#b-" + n, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }, t + 0.08);
+        if (i > 0) { tl.set("#badge", { scale: 0.94 }, t); tl.to("#badge", { scale: 1, duration: 0.4, ease: "back.out(3)" }, t); }
+      });
+      tl.to("#badge .glow", { scale: 2, opacity: 0.25, duration: 0.75, ease: "sine.inOut", yoyo: true, repeat: 19 }, 0);
+      tl.fromTo("#badge", { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "back.out(2)" }, 0);
+
+      // ---------- Kamera ----------
+      tl.to("#cam", { scale: 1.05, duration: 0.8, ease: "power2.out" }, SCENE.question);
+      tl.to("#cam", { scale: 1.02, duration: 0.6, ease: "power2.inOut" }, SCENE.analysis);
+      tl.to("#cam", { scale: 1.12, duration: 0.14, ease: "power3.out" }, SCENE.twist);
+      // goyangan layar dengan amplitudo menurun (deterministik)
+      [[14, -9], [-12, 8], [10, -6], [-7, 5], [5, -3], [-3, 2], [0, 0]].forEach(([x, y], k) => {
+        tl.to("#cam", { x, y, duration: 0.055, ease: "none" }, SCENE.twist + 0.04 + k * 0.055);
+      });
+      tl.to("#cam", { scale: 1.08, duration: 2.4, ease: "sine.inOut" }, SCENE.twist + 0.5);
+      tl.to("#cam", { scale: 1, duration: 0.6, ease: "power2.inOut" }, SCENE.conclusion);
+
+      // ---------- Adegan 1: headline kinetik ----------
+      const hl = document.getElementById("headline");
+      const red = (hl.dataset.red || "").split(" ");
+      hl.dataset.text.split(" ").forEach((word, wi, arr) => {
+        [...word].forEach((c) => {
+          const s = document.createElement("span");
+          s.className = "ch" + (red.includes(word) ? " red" : "");
+          s.textContent = c;
+          hl.appendChild(s);
+        });
+        if (wi < arr.length - 1) { const sp = document.createElement("span"); sp.className = "ch sp"; hl.appendChild(sp); }
+      });
+      tl.fromTo("#headline .ch", { y: 90, opacity: 0, rotationX: -80 },
+        { y: 0, opacity: 1, rotationX: 0, duration: 0.5, ease: "back.out(2.2)", stagger: 0.045 }, 0.25);
+      tl.to("#headline .ch", { y: -10, duration: 0.25, ease: "sine.out", stagger: { each: 0.04, yoyo: true, repeat: 1 } }, 1.6);
+      tl.to("#headline", { opacity: 0, y: -30, duration: 0.25, ease: "power2.in" }, SCENE.question - 0.3);
+
+      // ---------- Adegan 2: tanda tanya ----------
+      tl.fromTo("#q1", { scale: 0, rotation: -30, opacity: 0 }, { scale: 1, rotation: 10, opacity: 1, duration: 0.55, ease: "back.out(2.5)" }, SCENE.question + 0.25);
+      tl.fromTo("#q2", { scale: 0, rotation: 30, opacity: 0 }, { scale: 1, rotation: -12, opacity: 1, duration: 0.5, ease: "back.out(2.5)" }, SCENE.question + 0.45);
+      tl.to("#q1", { y: -18, rotation: -4, duration: 0.9, ease: "sine.inOut", yoyo: true, repeat: 2 }, SCENE.question + 0.8);
+      tl.to("#q2", { y: -12, rotation: 6, duration: 0.7, ease: "sine.inOut", yoyo: true, repeat: 2 }, SCENE.question + 0.95);
+      tl.to(["#q1", "#q2"], { opacity: 0, scale: 0.6, duration: 0.22, ease: "power2.in" }, SCENE.analysis - 0.25);
+
+      // ---------- Adegan 3: mikir ----------
+      tl.fromTo("#think", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, SCENE.analysis + 0.25);
+      tl.to("#think .dots i", { y: -16, duration: 0.3, ease: "sine.out", yoyo: true, repeat: 7, stagger: 0.1 }, SCENE.analysis + 0.4);
+      tl.to("#think .fill", { scaleX: 1, duration: 2.1, ease: "power1.inOut" }, SCENE.analysis + 0.45);
+      tl.to("#bulb-glow", { opacity: 0.55, duration: 0.2, ease: "power2.out" }, SCENE.analysis + 2.55);
+      tl.fromTo("#think .bulb", { scale: 1 }, { scale: 1.25, duration: 0.15, ease: "power2.out", yoyo: true, repeat: 1 }, SCENE.analysis + 2.55);
+      tl.to("#think", { opacity: 0, y: -20, duration: 0.2, ease: "power2.in" }, SCENE.twist - 0.22);
+
+      // ---------- Adegan 4: burst & sparkle ----------
+      const burst = document.getElementById("burst");
+      for (let i = 0; i < 18; i++) {
+        const a = (i / 18) * Math.PI * 2;
+        const r1 = 300 + (i % 3) * 18, r2 = r1 + 90 + (i % 2) * 50;
+        const ln = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        ln.setAttribute("x1", 500 + Math.cos(a) * r1); ln.setAttribute("y1", 500 + Math.sin(a) * r1);
+        ln.setAttribute("x2", 500 + Math.cos(a) * r2); ln.setAttribute("y2", 500 + Math.sin(a) * r2);
+        ln.setAttribute("stroke", i % 3 === 0 ? "#b8252a" : i % 3 === 1 ? "#f5b82e" : "#162238");
+        ln.setAttribute("stroke-width", i % 2 ? 10 : 14);
+        ln.setAttribute("stroke-linecap", "round");
+        burst.appendChild(ln);
+      }
+      gsap.set("#burst", { transformOrigin: "50% 50%" });
+      gsap.set("#think .fill", { scaleX: 0 });
+      tl.fromTo("#burst", { opacity: 1, scale: 0.55 }, { opacity: 1, scale: 1.15, duration: 0.55, ease: "power3.out", immediateRender: false }, SCENE.twist + 0.02);
+      tl.to("#burst", { opacity: 0, duration: 0.3 }, SCENE.twist + 0.4);
+      tl.fromTo("#burst", { opacity: 0.6, scale: 0.75, rotation: 10 }, { opacity: 0, scale: 1.1, duration: 0.8, ease: "power2.out", immediateRender: false }, SCENE.twist + 1.4);
+      gsap.set(".spark", { transformOrigin: "50% 50%" });
+      ["#sp1", "#sp2", "#sp3", "#sp4"].forEach((s, i) => {
+        const t = SCENE.twist + 0.1 + i * 0.12;
+        tl.fromTo(s, { opacity: 0, scale: 0, rotation: -45 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.35, ease: "back.out(3)" }, t);
+        tl.to(s, { scale: 0.7, rotation: 20, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 3 }, t + 0.4);
+        tl.to(s, { opacity: 0, scale: 0, duration: 0.2 }, SCENE.conclusion - 0.25);
+      });
+
+      // ---------- Adegan 5: geser karakter + kartu ----------
+      tl.to("#char-pos", { x: 210, y: 40, scale: 0.94, duration: 0.6, ease: "power3.out" }, SCENE.conclusion);
+      tl.fromTo("#card", { opacity: 0, x: -70, scale: 0.92 }, { opacity: 1, x: 0, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, SCENE.conclusion + 0.1);
+      tl.fromTo(["#card .tag", "#card h2", "#card p"], { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out", stagger: 0.08 }, SCENE.conclusion + 0.25);
+      tl.fromTo("#card .accent", { scaleY: 0 }, { scaleY: 1, duration: 0.4, ease: "power2.out", transformOrigin: "50% 0%" }, SCENE.conclusion + 0.6);
+
+      // watermark masuk halus di awal
+      tl.fromTo("#wm", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0.2);
+
+      tl.set({}, {}, SCENE.end);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
