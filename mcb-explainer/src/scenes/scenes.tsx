@@ -129,7 +129,7 @@ export const Hook: React.FC<S> = ({ t }) => {
         <Lights dir={[2, 6, 6]} />
         <Room t={t} ac={K(t, tAC, tAC + 0.3) * off} iron={K(t, tIron, tIron + 0.3) * off} rice={K(t, tRice, tRice + 0.3) * off} disp={off} meterOn={off} meterGlow={spot} />
       </Stage>
-      <TauSprite t={t} cam={cam} pos={[0.2, 0, 0.45]} scale={1} keys={[[0, "senyum"], [tJ - 0.05, "terkejut"], [tPLN, "penasaran"], [tSak + 0.2, "menunjuk", true]]} />
+      <TauSprite t={t} cam={cam} pos={[0.55, 0, 0.45]} scale={0.85} keys={[[0, "senyum"], [tJ - 0.05, "terkejut"], [tPLN, "penasaran"], [tSak + 0.2, "menunjuk", true]]} />
       <Dark k={dark} hole={spot > 0 ? [hole[0], hole[1], 120 + 260 * (1 - spot) + 120] : undefined} />
       <Tag t={t} at={tAC} out={tJ} cam={cam} p={[ROOM.ac[0], ROOM.ac[1] - 0.2, ROOM.ac[2]]} dy={70} bg={C.yellow} color={C.ink}>⚡ AC</Tag>
       <Tag t={t} at={tIron} out={tJ} cam={cam} p={ROOM.iron} dy={-70} bg={C.yellow} color={C.ink}>⚡ setrika</Tag>
@@ -163,7 +163,7 @@ export const Intro: React.FC<S> = ({ t }) => {
         <Studio />
         {rise > 0.001 && <GiantMCB t={t} s={s} cover={1 - K(t, tBon, tBon + 0.8)} position={[0.9, 1.2 - (1 - rise) * 3, -0.2]} scale={0.85} rotation={[0, -0.3, 0]} />}
       </Stage>
-      <TauSprite t={t} cam={cam} pos={[-0.25, 0, 0.3]} scale={1} keys={[[a, "senyum"], [tYuk - 0.1, "menunjuk", true]]} />
+      <TauSprite t={t} cam={cam} pos={[-0.5, 0, 0.3]} scale={1} keys={[[a, "senyum"], [tYuk - 0.1, "menunjuk", true]]} />
       <HeaderFade />
       <Title t={t} at={a + 0.15} out={tYuk} chip="MAU.TAU.SEMUA" title="Halo, aku Tau! 👋" y={200} />
       <Title t={t} at={tYuk} chip="YUK!" title="Kita bongkar MCB" accent="MCB" y={200} />
@@ -193,7 +193,7 @@ export const CableScene: React.FC<S> = ({ t }) => {
         <Studio />
         <Cable t={t} len={4.4} flow={1} amps={amps} heat={heat} melt={melt} fire={fire} position={[0.2, 1.3, -0.4]} />
       </Stage>
-      <TauSprite t={t} cam={cam} pos={[-0.72, 0, 0.75]} scale={0.88} keys={[[a, "menunjuk", true], [tDia, "penasaran"], [tKeb, "mikir"], [tMel, "terkejut"]]} />
+      <TauSprite t={t} cam={cam} pos={[-0.72, 0, 1.6]} scale={0.62} keys={[[a, "menunjuk", true], [tDia, "penasaran"], [tKeb, "mikir"], [tMel, "terkejut"]]} />
       <HeaderFade />
       <Title t={t} at={a + 0.1} chip="PERTAMA" title="MCB melindungi apa?" accent="apa?" y={200} />
       <Row y={430} o={vis(t, tAlat, tBatas - 0.1)}>
@@ -375,7 +375,7 @@ export const Power: React.FC<S> = ({ t }) => {
         <Lights dir={[2, 6, 6]} />
         <Room t={t} ac={K(t, tAC, tAC + 0.3) * off} iron={K(t, tSet, tSet + 0.3) * off} rice={K(t, tRice, tRice + 0.3) * off} disp={K(t, tDisp, tDisp + 0.3) * off} meterOn={off} meterGlow={vis(t, tMCB, tRum)} acPos={AC2} />
       </Stage>
-      <TauSprite t={t} cam={cam} pos={[0.55, 0, 0.6]} scale={1} keys={[[a, "penasaran"], [tRum, "mikir"], [tTot, "penasaran"], [tApa, "mikir"], [tTrip, "terkejut"]]} o={K(t, tSet - 0.4, tSet)} />
+      <TauSprite t={t} cam={cam} pos={[0.8, 0, 1.85]} scale={0.5} keys={[[a, "penasaran"], [tRum, "mikir"], [tTot, "penasaran"], [tApa, "mikir"], [tTrip, "terkejut"]]} o={K(t, tSet - 0.4, tSet)} />
       <Dark k={K(t, tTrip, tTrip + 0.08) * 0.75} />
       <HeaderFade />
       <Title t={t} at={a + 0.1} chip="DI RUMAH" title="MCB juga pembatas daya" accent="pembatas" y={200} />
