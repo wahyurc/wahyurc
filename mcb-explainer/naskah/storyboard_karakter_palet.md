@@ -1,6 +1,7 @@
 # MCB jeglek: storyboard, karakter Tau, dan palet
 
 Referensi karakter: `../ref/character_sheet_tau.png`
+Watermark: `IG: @mau.tau.semua`
 
 ## Karakter Tau (dibuat sebagai model 3D clay prosedural, mengikuti sheet)
 - Rambut cokelat tua bergelombang dan tebal, mata cokelat besar, pipi sedikit merona.
