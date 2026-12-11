@@ -1,0 +1,226 @@
+1
+00:00:01,000 --> 00:00:06,720
+Nyalain AC, nyalain setrika,
+terus rice cooker… jeglek!
+
+2
+00:00:07,080 --> 00:00:11,220
+Gelap semua. Yang matiin
+listrikmu bukan PLN.
+
+3
+00:00:11,260 --> 00:00:15,600
+Tapi saklar kecil
+ini: MCB. Dan barusan,
+
+4
+00:00:15,700 --> 00:00:16,940
+dia menyelamatkan rumahmu.
+
+5
+00:00:17,320 --> 00:00:21,180
+Halo, aku Tau, yang
+selalu mau tau semua. Yuk,
+
+6
+00:00:21,220 --> 00:00:23,920
+kita bongkar MCB. Pertama,
+
+7
+00:00:23,960 --> 00:00:26,560
+MCB itu sebenarnya bukan
+pelindung alat elektronikmu.
+
+8
+00:00:26,680 --> 00:00:29,820
+Dia pelindung kabel. Setiap
+kabel punya batas arus.
+
+9
+00:00:29,860 --> 00:00:32,980
+Kalau arus yang lewat
+kebanyakan, kabel jadi panas,
+
+10
+00:00:33,020 --> 00:00:35,800
+pelindungnya bisa meleleh,
+dan memicu kebakaran.
+
+11
+00:00:36,160 --> 00:00:40,060
+Nah, di dalam MCB ada dua
+penjaga. Penjaga pertama:
+
+12
+00:00:40,280 --> 00:00:43,760
+keping bimetal, dua logam
+berbeda yang ditempel jadi satu.
+
+13
+00:00:44,080 --> 00:00:46,380
+Saat panas, satu logam
+memuai lebih banyak,
+
+14
+00:00:46,480 --> 00:00:47,740
+jadi kepingnya melengkung.
+
+15
+00:00:48,020 --> 00:00:49,680
+Kalau terlalu
+banyak alat menyala,
+
+16
+00:00:49,840 --> 00:00:52,440
+arus berlebih memanaskan
+keping ini pelan-pelan.
+
+17
+00:00:52,600 --> 00:00:54,340
+Beberapa detik atau
+menit kemudian,
+
+18
+00:00:54,380 --> 00:00:57,240
+kepingnya mendorong
+pengunci, dan… jeglek!
+
+19
+00:00:57,280 --> 00:00:59,900
+Penjaga kedua khusus
+untuk korsleting,
+
+20
+00:00:59,940 --> 00:01:02,760
+saat kabel fase dan netral
+bersentuhan langsung.
+
+21
+00:01:02,960 --> 00:01:05,060
+Arusnya melonjak
+berlipat-lipat dalam sekejap,
+
+22
+00:01:05,100 --> 00:01:07,400
+terlalu cepat kalau harus
+menunggu keping memanas.
+
+23
+00:01:07,620 --> 00:01:10,720
+Arus sebesar itu mengubah sebuah
+kumparan jadi magnet kuat,
+
+24
+00:01:10,760 --> 00:01:13,420
+yang langsung menyentak
+pengunci dalam waktu kurang dari
+
+25
+00:01:13,460 --> 00:01:14,800
+sepersepuluh detik.
+
+26
+00:01:15,040 --> 00:01:18,100
+Percikan api yang muncul saat
+kontak terpisah lalu dipecah
+
+27
+00:01:18,140 --> 00:01:20,300
+dan dipadamkan di ruang
+khusus di dalam MCB.
+
+28
+00:01:20,740 --> 00:01:24,287
+Di rumah, MCB di meteran
+PLN juga jadi pembatas daya.
+
+29
+00:01:24,327 --> 00:01:28,520
+Rumah 1.300 VA kira-kira
+cuma kuat sekitar 1.300 watt.
+
+30
+00:01:28,600 --> 00:01:32,580
+Setrika 350 watt,
+rice cooker 400 watt,
+
+31
+00:01:32,760 --> 00:01:37,120
+dispenser 350 watt, dan AC
+setengah PK sekitar 400 watt.
+
+32
+00:01:37,240 --> 00:01:38,620
+Totalnya sudah lewat.
+
+33
+00:01:39,300 --> 00:01:41,900
+Apalagi saat kompresor
+AC mulai menyala,
+
+34
+00:01:42,020 --> 00:01:43,540
+arusnya melonjak sesaat.
+
+35
+00:01:44,000 --> 00:01:46,640
+Jadi kalau listrik jeglek: Satu,
+
+36
+00:01:46,860 --> 00:01:50,680
+matiin dulu sebagian alat,
+baru naikkan MCB. Dua,
+
+37
+00:01:50,720 --> 00:01:53,420
+kalau semua alat sudah dimatikan
+tapi MCB langsung turun
+
+38
+00:01:53,460 --> 00:01:56,380
+lagi, itu tanda
+korsleting. Jangan dipaksa,
+
+39
+00:01:56,420 --> 00:01:58,820
+panggil teknisi listrik. Tiga,
+
+40
+00:01:58,940 --> 00:02:01,460
+jangan pernah mengganjal MCB
+atau menggantinya dengan yang
+
+41
+00:02:01,500 --> 00:02:03,280
+lebih besar. Butuh daya lebih?
+
+42
+00:02:03,540 --> 00:02:05,700
+Ajukan tambah daya resmi ke PLN.
+
+43
+00:02:06,040 --> 00:02:08,780
+Jadi bunyi jeglek
+itu bukan musuhmu.
+
+44
+00:02:08,840 --> 00:02:10,840
+Itu tandanya MCB sedang bekerja.
+
+45
+00:02:11,200 --> 00:02:12,660
+Rumahmu pakai daya berapa VA,
+
+46
+00:02:12,700 --> 00:02:16,160
+dan paling sering jeglek
+gara-gara apa? Tulis di komentar.
+
+47
+00:02:16,200 --> 00:02:18,180
+Simpan video ini buat
+jaga-jaga, dan follow,
+
+48
+00:02:18,220 --> 00:02:20,220
+biar kita makin tau semua.

@@ -1,0 +1,242 @@
+[
+{
+"s": 1.0,
+"e": 6.72,
+"t": "Nyalain AC, nyalain setrika,\nterus rice cooker… jeglek!"
+},
+{
+"s": 7.08,
+"e": 11.22,
+"t": "Gelap semua. Yang matiin\nlistrikmu bukan PLN."
+},
+{
+"s": 11.26,
+"e": 15.600000000000001,
+"t": "Tapi saklar kecil\nini: MCB. Dan barusan,"
+},
+{
+"s": 15.7,
+"e": 16.94,
+"t": "dia menyelamatkan rumahmu."
+},
+{
+"s": 17.32,
+"e": 21.18,
+"t": "Halo, aku Tau, yang\nselalu mau tau semua. Yuk,"
+},
+{
+"s": 21.22,
+"e": 23.92,
+"t": "kita bongkar MCB. Pertama,"
+},
+{
+"s": 23.96,
+"e": 26.560000000000002,
+"t": "MCB itu sebenarnya bukan\npelindung alat elektronikmu."
+},
+{
+"s": 26.68,
+"e": 29.82,
+"t": "Dia pelindung kabel. Setiap\nkabel punya batas arus."
+},
+{
+"s": 29.86,
+"e": 32.980000000000004,
+"t": "Kalau arus yang lewat\nkebanyakan, kabel jadi panas,"
+},
+{
+"s": 33.02,
+"e": 35.8,
+"t": "pelindungnya bisa meleleh,\ndan memicu kebakaran."
+},
+{
+"s": 36.16,
+"e": 40.059999999999995,
+"t": "Nah, di dalam MCB ada dua\npenjaga. Penjaga pertama:"
+},
+{
+"s": 40.28,
+"e": 43.76,
+"t": "keping bimetal, dua logam\nberbeda yang ditempel jadi satu."
+},
+{
+"s": 44.08,
+"e": 46.379999999999995,
+"t": "Saat panas, satu logam\nmemuai lebih banyak,"
+},
+{
+"s": 46.48,
+"e": 47.739999999999995,
+"t": "jadi kepingnya melengkung."
+},
+{
+"s": 48.02,
+"e": 49.68,
+"t": "Kalau terlalu\nbanyak alat menyala,"
+},
+{
+"s": 49.84,
+"e": 52.44,
+"t": "arus berlebih memanaskan\nkeping ini pelan-pelan."
+},
+{
+"s": 52.6,
+"e": 54.34,
+"t": "Beberapa detik atau\nmenit kemudian,"
+},
+{
+"s": 54.38,
+"e": 57.24,
+"t": "kepingnya mendorong\npengunci, dan… jeglek!"
+},
+{
+"s": 57.28,
+"e": 59.9,
+"t": "Penjaga kedua khusus\nuntuk korsleting,"
+},
+{
+"s": 59.94,
+"e": 62.76,
+"t": "saat kabel fase dan netral\nbersentuhan langsung."
+},
+{
+"s": 62.96,
+"e": 65.05999999999999,
+"t": "Arusnya melonjak\nberlipat-lipat dalam sekejap,"
+},
+{
+"s": 65.1,
+"e": 67.39999999999999,
+"t": "terlalu cepat kalau harus\nmenunggu keping memanas."
+},
+{
+"s": 67.62,
+"e": 70.72,
+"t": "Arus sebesar itu mengubah sebuah\nkumparan jadi magnet kuat,"
+},
+{
+"s": 70.76,
+"e": 73.41999999999999,
+"t": "yang langsung menyentak\npengunci dalam waktu kurang dari"
+},
+{
+"s": 73.46,
+"e": 74.8,
+"t": "sepersepuluh detik."
+},
+{
+"s": 75.04,
+"e": 78.1,
+"t": "Percikan api yang muncul saat\nkontak terpisah lalu dipecah"
+},
+{
+"s": 78.14,
+"e": 80.3,
+"t": "dan dipadamkan di ruang\nkhusus di dalam MCB."
+},
+{
+"s": 80.74,
+"e": 84.28699999999999,
+"t": "Di rumah, MCB di meteran\nPLN juga jadi pembatas daya."
+},
+{
+"s": 84.327,
+"e": 88.52,
+"t": "Rumah 1.300 VA kira-kira\ncuma kuat sekitar 1.300 watt."
+},
+{
+"s": 88.6,
+"e": 92.58,
+"t": "Setrika 350 watt,\nrice cooker 400 watt,"
+},
+{
+"s": 92.76,
+"e": 97.11999999999999,
+"t": "dispenser 350 watt, dan AC\nsetengah PK sekitar 400 watt."
+},
+{
+"s": 97.24,
+"e": 98.61999999999999,
+"t": "Totalnya sudah lewat."
+},
+{
+"s": 99.3,
+"e": 101.89999999999999,
+"t": "Apalagi saat kompresor\nAC mulai menyala,"
+},
+{
+"s": 102.02,
+"e": 103.53999999999999,
+"t": "arusnya melonjak sesaat."
+},
+{
+"s": 104.0,
+"e": 106.64,
+"t": "Jadi kalau listrik jeglek: Satu,"
+},
+{
+"s": 106.86,
+"e": 110.67999999999999,
+"t": "matiin dulu sebagian alat,\nbaru naikkan MCB. Dua,"
+},
+{
+"s": 110.72,
+"e": 113.41999999999999,
+"t": "kalau semua alat sudah dimatikan\ntapi MCB langsung turun"
+},
+{
+"s": 113.46,
+"e": 116.38,
+"t": "lagi, itu tanda\nkorsleting. Jangan dipaksa,"
+},
+{
+"s": 116.42,
+"e": 118.82,
+"t": "panggil teknisi listrik. Tiga,"
+},
+{
+"s": 118.94,
+"e": 121.46,
+"t": "jangan pernah mengganjal MCB\natau menggantinya dengan yang"
+},
+{
+"s": 121.5,
+"e": 123.28,
+"t": "lebih besar. Butuh daya lebih?"
+},
+{
+"s": 123.54,
+"e": 125.7,
+"t": "Ajukan tambah daya resmi ke PLN."
+},
+{
+"s": 126.04,
+"e": 128.78,
+"t": "Jadi bunyi jeglek\nitu bukan musuhmu."
+},
+{
+"s": 128.84,
+"e": 130.84,
+"t": "Itu tandanya MCB sedang bekerja."
+},
+{
+"s": 131.2,
+"e": 132.66,
+"t": "Rumahmu pakai daya berapa VA,"
+},
+{
+"s": 132.7,
+"e": 136.16,
+"t": "dan paling sering jeglek\ngara-gara apa? Tulis di komentar."
+},
+{
+"s": 136.2,
+"e": 138.18,
+"t": "Simpan video ini buat\njaga-jaga, dan follow,"
+},
+{
+"s": 138.22,
+"e": 140.22,
+"t": "biar kita makin tau semua."
+}
+]
