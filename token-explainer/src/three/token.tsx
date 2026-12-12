@@ -136,11 +136,11 @@ export const Padlock: React.FC<P & { open?: number; color?: string; bad?: number
   <group {...p}>
     <group position={[0.045 * open, 0.11 + 0.07 * open, 0]} rotation={[0, open * 0.9, 0]}>
       <group position={[-0.045 * open, 0, 0]}>
-        <mesh castShadow><torusGeometry args={[0.075, 0.02, 12, 30, Math.PI]} /><Mat c="#c9ced6" r={0.25} m={0.8} /></mesh>
-        {[-1, 1].map((s) => <mesh key={s} position={[s * 0.075, -0.035, 0]} castShadow><cylinderGeometry args={[0.02, 0.02, 0.07, 12]} /><Mat c="#c9ced6" r={0.25} m={0.8} /></mesh>)}
+        <mesh><torusGeometry args={[0.075, 0.02, 12, 30, Math.PI]} /><Mat c="#c9ced6" r={0.25} m={0.8} /></mesh>
+        {[-1, 1].map((s) => <mesh key={s} position={[s * 0.075, -0.035, 0]}><cylinderGeometry args={[0.02, 0.02, 0.07, 12]} /><Mat c="#c9ced6" r={0.25} m={0.8} /></mesh>)}
       </group>
     </group>
-    <RBox size={[0.24, 0.2, 0.09]} r={0.035} color={bad > 0.5 ? C.red : color} rough={0.35} />
+    <RBox size={[0.24, 0.2, 0.09]} r={0.035} color={bad > 0.5 ? C.red : color} rough={0.35} shadow={false} />
     <mesh position={[0, 0.01, 0.047]}><circleGeometry args={[0.022, 20]} /><meshBasicMaterial color="#1f2937" /></mesh>
     <mesh position={[0, -0.03, 0.047]}><planeGeometry args={[0.016, 0.05]} /><meshBasicMaterial color="#1f2937" /></mesh>
   </group>

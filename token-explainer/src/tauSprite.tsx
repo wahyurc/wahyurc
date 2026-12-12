@@ -6,6 +6,11 @@ import { Cam, project } from "./ui";
 import { FPS } from "./lib";
 import POSES from "./poses.json";
 import ENV from "./vo_env.json";
+import MOUTH from "./mouth.json";
+
+/** pose yang punya variasi mulut bicara: <pose>_a / _e / _o .png */
+const TALK = new Set(["netral", "senyum", "penasaran", "berpikir", "menemukan-ide", "oh-begitu", "menganalisis", "ragu"]);
+const mouthAt = (t: number) => (MOUTH as number[])[Math.max(0, Math.min((MOUTH as number[]).length - 1, Math.round(t * FPS)))];
 
 type V3 = [number, number, number];
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
@@ -51,8 +56,8 @@ const bounce = (s: number) => {
  * face: sisi layar tempat objek yang sedang dijelaskan berada. Pose otomatis dicerminkan
  * supaya Tau menghadap ke objek itu (kecuali kunci pose memberi nilai cermin sendiri).
  */
-export const TauSprite: React.FC<{ t: number; keys: Key[]; cam: Cam; pos: V3; scale?: number; o?: number; dim?: number; face?: "l" | "r" }> = ({
-  t, keys, cam, pos, scale = 1, o = 1, dim = 0, face,
+export const TauSprite: React.FC<{ t: number; keys: Key[]; cam: Cam; pos: V3; scale?: number; o?: number; dim?: number; face?: "l" | "r"; talk?: boolean }> = ({
+  t, keys, cam, pos, scale = 1, o = 1, dim = 0, face, talk: talkOn = true,
 }) => {
   const isFlip = (k: Key) => (k[2] !== undefined ? k[2] : face !== undefined && FACE[k[1]] !== "c" && FACE[k[1]] !== face);
   if (o <= 0.001) return null;
@@ -86,6 +91,7 @@ export const TauSprite: React.FC<{ t: number; keys: Key[]; cam: Cam; pos: V3; sc
   const sx = 1 + 0.005 * br;
   const lift = -H * 0.008 * br;
 
+  const mo = mouthAt(t);
   const layer = (key: Key, op: number, sc: number) => {
     const p = key[1], flip = isFlip(key);
     const m = META[p];
@@ -102,7 +108,7 @@ export const TauSprite: React.FC<{ t: number; keys: Key[]; cam: Cam; pos: V3; sc
           filter: dim > 0 ? `brightness(${1 - dim * 0.75})` : undefined,
         }}
       >
-        <Img src={staticFile(`tau/${p}.png`)} style={{ width: "100%", height: "100%" }} />
+        <Img src={staticFile(TALK.has(p) && talkOn && mo > 0 ? `tau/${p}_${"xaeo"[mo]}.png` : `tau/${p}.png`)} style={{ width: "100%", height: "100%" }} />
       </div>
     );
   };

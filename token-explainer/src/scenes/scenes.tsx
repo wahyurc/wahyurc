@@ -129,7 +129,7 @@ export const Hook: React.FC<S> = ({ t }) => {
         {phoneK > 0.01 && <Phone position={[0.3, 1.45, 0.6]} rotation={[0, -0.25, 0]} scale={0.8 * (0.6 + 0.4 * phoneK)} lines={TOKEN.match(/.{4}/g)!} />}
         {add > 0.01 && add < 0.99 && <Glow position={[MPOS[0], MPOS[1] + 0.43, MPOS[2] + 0.3]} color={C.teal} o={0.5 * Math.sin(add * Math.PI)} s={1.2} />}
       </Set3>
-      <TauSprite t={t} cam={cam} pos={[1.0, 0, 0.45]} keys={[[0, "netral"], [cue("tit") - 0.1, "antusias"], [tPad, "ragu"], [tKok - 0.1, "bingung"]]} o={K(t, tPad - 0.2, tPad + 0.5)} />
+      <TauSprite face="l" t={t} cam={cam} pos={[1.0, 0, 0.45]} keys={[[0, "netral"], [tPad - 0.1, "penasaran"], [cue("nggak", 9.7) - 0.1, "berpikir"], [tKok - 0.1, "bingung"]]} o={K(t, tPad - 0.2, tPad + 0.5)} />
       <HeaderFade />
       <Title t={t} at={0.2} chip="KOK BISA?" title="20 angka bisa ngisi kWh?" accent="20|kWh?" y={200} />
       <TokenDigits x={540} y={1290} k={vis(t, 0.5, tDik + 0.6, 0.3)} size={46} />
@@ -152,7 +152,7 @@ export const Intro: React.FC<S> = ({ t }) => {
         <PrepaidMeter position={[0.5, 1.72, -0.45]} t={t} lcd={["kWh", "45.90"]} />
         {out > 0.01 && <Board position={mixV([0.5, 1.72, -0.35], [0.5, 1.55, 0.6], out)} scale={0.6 + 0.5 * out} t={t} glow={out * 0.4} />}
       </Set3>
-      <TauSprite t={t} cam={cam} pos={[-0.55, 0, 0.45]} keys={[[a, "senang"], [tYuk - 0.1, "antusias"], [tBon + 0.3, "menemukan-ide"]]} />
+      <TauSprite face="r" t={t} cam={cam} pos={[-0.55, 0, 0.45]} keys={[[a - 0.3, "senyum"], [tYuk - 0.1, "antusias"], [tBon - 0.3, "menemukan-ide"]]} />
       <HeaderFade />
       <Title t={t} at={a + 0.15} out={tYuk} chip="MAU.TAU.SEMUA" title="Halo, aku Tau! 👋" y={200} />
       <Title t={t} at={tYuk} chip="YUK!" title="Bongkar token listrik" accent="token" y={200} />
@@ -173,7 +173,7 @@ export const Pesan: React.FC<S> = ({ t }) => {
       <Set3 cam={cam}>
         {env > 0.01 && <Envelope position={ENV_P} scale={1.05 * env} flap={flap} lockO={pop(t, tDik - 0.1, 0.4)} t={t} />}
       </Set3>
-      <TauSprite t={t} cam={cam} pos={[0.95, 0, 0.45]} keys={[[a, "menganalisis"], [tPes, "penasaran"], [tIsi, "berpikir"], [tSeb, "oh-begitu"]]} />
+      <TauSprite face="l" t={t} cam={cam} pos={[0.95, 0, 0.45]} keys={[[a - 0.3, "menganalisis"], [tPes - 0.35, "menemukan-ide"], [tIsi - 0.1, "oh-begitu"], [tSeb - 0.4, "menemukan-ide"]]} />
       <HeaderFade />
       <Title t={t} at={a + 0.1} chip="RAHASIANYA" title="Pesan yang dikunci" accent="dikunci" y={200} />
       <TokenDigits x={540} y={720} k={vis(t, a + 0.2, tPes + 0.2, 0.3)} size={50} hi={K(t, a + 0.4, tPes - 0.3) * 20} />
@@ -191,32 +191,32 @@ export const Pesan: React.FC<S> = ({ t }) => {
 export const Kunci: React.FC<S> = ({ t }) => {
   const [a] = SCENES.kunci;
   const tSatu = cue("satu", 35), tKun = cue("kunci", 37.5), tChip = cue("chip", 39), tPab = cue("pabrik"), tMak = cue("makanya"), tNom = cue("nomor", 44), tDari = cue("dari", 45), tSis = cue("sistem", 46);
-  const cam = camPath(t, [[a, [0.05, 1.5, 5.6], [0.05, 1.32, 0]], [tKun - 0.3, [0.05, 1.5, 5.6], [0.05, 1.32, 0]], [tKun + 0.8, [0.05, 1.55, 5.8], [0.05, 1.38, 0]]]);
+  const cam = camPath(t, [[a, [-0.05, 1.5, 5.6], [-0.05, 1.32, 0]], [tKun - 0.3, [-0.05, 1.5, 5.6], [-0.05, 1.32, 0]], [tKun + 0.8, [-0.05, 1.55, 5.8], [-0.05, 1.38, 0]]]);
   const phase2 = K(t, tMak - 0.3, tMak + 0.4);
   const keyIn = pop(t, cue("kunci", 32.4) - 0.1, 0.5);
   const boardK = pop(t, tKun - 0.1, 0.5);
-  const ENV_P: V3 = [-0.45, 1.85, 0.3];
-  const BRD_P: V3 = [-0.25, 0.95, 0.3];
-  const PH_P: V3 = [-0.55, 1.3, 0.4];
+  const ENV_P: V3 = [0.45, 1.85, 0.3];
+  const BRD_P: V3 = [0.25, 0.95, 0.3];
+  const PH_P: V3 = [0.55, 1.3, 0.4];
   const envO = 1 - phase2;
   return (
     <AbsoluteFill>
       <Set3 cam={cam}>
         {envO > 0.01 && <Envelope position={ENV_P} scale={0.8 * envO} lockO={1} t={t} />}
-        {envO > 0.01 && keyIn > 0.01 && <Key3D position={[ENV_P[0] + 0.55, ENV_P[1] - 0.05, ENV_P[2] + 0.1]} rotation={[0, 0, Math.PI]} scale={1.1 * keyIn * envO} color={C.teal} />}
+        {envO > 0.01 && keyIn > 0.01 && <Key3D position={[ENV_P[0] - 0.55, ENV_P[1] - 0.05, ENV_P[2] + 0.1]} rotation={[0, 0, 0]} scale={1.1 * keyIn * envO} color={C.teal} />}
         {envO > 0.01 && boardK > 0.01 && <Board position={BRD_P} scale={0.85 * boardK * envO} t={t} keyO={on(t, tChip, 0.5)} glow={on(t, tChip, 0.5) * 0.6} />}
         {phase2 > 0.01 && <Phone position={PH_P} scale={0.85 * phase2} lines={["Nomor meter:", METER_NO]} title="Beli token" />}
-        {phase2 > 0.01 && <Key3D position={[0.15, 1.3, 0.4]} scale={1.2 * pop(t, tDari, 0.5)} color={C.teal} rotation={[0, 0, 0]} />}
-        <Dots a={[PH_P[0] + 0.3, PH_P[1], PH_P[2]]} b={[0.12, 1.3, 0.4]} t={t} k={vis(t, tDari, 1e9)} color={C.teal} />
+        {phase2 > 0.01 && <Key3D position={[-0.15, 1.3, 0.4]} scale={1.2 * pop(t, tDari, 0.5)} color={C.teal} rotation={[0, 0, Math.PI]} />}
+        <Dots a={[PH_P[0] - 0.3, PH_P[1], PH_P[2]]} b={[-0.12, 1.3, 0.4]} t={t} k={vis(t, tDari, 1e9)} color={C.teal} />
       </Set3>
-      <TauSprite t={t} cam={cam} pos={[0.95, 0, 0.45]} keys={[[a, "berpikir"], [tSatu - 0.2, "menemukan-ide"], [tKun, "penasaran"], [tMak, "netral"], [tDari, "oh-begitu"]]} />
+      <TauSprite face="r" t={t} cam={cam} pos={[-0.95, 0, 0.45]} keys={[[a - 0.3, "oh-begitu"], [tSatu - 0.1, "menemukan-ide"], [tKun - 0.1, "menganalisis"], [tMak - 0.1, "menemukan-ide"], [tDari - 0.1, "oh-begitu"]]} />
       <HeaderFade />
       <Title t={t} at={a + 0.1} out={tMak - 0.2} chip="KUNCINYA" title="Cuma untuk 1 meteran" accent="1" y={200} />
       <Title t={t} at={tMak} chip="NOMOR METER" title="Penunjuk kuncinya" accent="kuncinya" y={200} />
-      <Tag x={project(cam, [ENV_P[0] + 0.62, ENV_P[1] + 0.24, ENV_P[2]])[0]} y={project(cam, [ENV_P[0] + 0.62, ENV_P[1] + 0.24, ENV_P[2]])[1]} k={vis(t, tSatu, tMak - 0.3)} bg={C.teal}>🔑 khusus meteranmu</Tag>
-      <Callout t={t} at={tChip} out={tPab - 0.15} cam={cam} anchor={[BRD_P[0], BRD_P[1] - 0.05, BRD_P[2] + 0.06]} to={[150, 1330]} side="r" color={C.teal}>kunci yang sama di chip</Callout>
-      <Tag x={365} y={1330} k={vis(t, tPab, tMak - 0.3)} bg={C.ink}>🏭 sejak dari pabrik</Tag>
-      <Tag x={project(cam, [0.15, 1.05, 0.4])[0]} y={project(cam, [0.15, 1.05, 0.4])[1]} k={vis(t, tSis, 1e9)} bg={C.teal}>kunci meteran ini</Tag>
+      <Tag x={project(cam, [ENV_P[0] - 0.62, ENV_P[1] + 0.24, ENV_P[2]])[0]} y={project(cam, [ENV_P[0] - 0.62, ENV_P[1] + 0.24, ENV_P[2]])[1]} k={vis(t, tSatu, tMak - 0.3)} bg={C.teal}>🔑 khusus meteranmu</Tag>
+      <Callout t={t} at={tChip} out={tPab - 0.15} cam={cam} anchor={[BRD_P[0], BRD_P[1] - 0.05, BRD_P[2] + 0.06]} to={[930, 1330]} side="l" color={C.teal}>kunci yang sama di chip</Callout>
+      <Tag x={715} y={1330} k={vis(t, tPab, tMak - 0.3)} bg={C.ink}>🏭 sejak dari pabrik</Tag>
+      <Tag x={project(cam, [0.02, 1.0, 0.4])[0]} y={project(cam, [0.02, 1.0, 0.4])[1]} k={vis(t, tSis, 1e9)} bg={C.teal}>kunci meteran ini</Tag>
       <Tag x={project(cam, [PH_P[0], PH_P[1] - 0.55, PH_P[2]])[0]} y={project(cam, [PH_P[0], PH_P[1] - 0.55, PH_P[2]])[1]} k={vis(t, tNom, 1e9)} bg={C.yellow} color={C.ink}>No. {METER_NO}</Tag>
     </AbsoluteFill>
   );
@@ -240,7 +240,7 @@ export const Buka: React.FC<S> = ({ t }) => {
         {brd > 0.01 && <Envelope position={[BRD_P[0], BRD_P[1] + 0.62, BRD_P[2] + 0.1]} scale={0.55 * brd} lockOpen={K(t, tMem, tMem + 0.5, 0, 1, eBack)} flap={K(t, tMem + 0.4, tMem + 0.9)} t={t} />}
         {add > 0.01 && add < 0.99 && <Glow position={[MPOS[0], MPOS[1] + 0.43, MPOS[2] + 0.3]} color={C.teal} o={0.6 * Math.sin(add * Math.PI)} s={1.2} />}
       </Set3>
-      <TauSprite t={t} cam={cam} pos={[0.95, 0, 0.45]} keys={[[a, "penasaran"], [tMem, "menganalisis"], [tCoc - 0.1, "kagum"], [tKwh, "senang"]]} />
+      <TauSprite face="l" t={t} cam={cam} pos={[0.95, 0, 0.45]} keys={[[a - 0.3, "oh-begitu"], [tChip - 0.4, "menganalisis"], [tCoc - 0.1, "senang"], [cue("berarti", 55) - 0.1, "senyum"]]} />
       <HeaderFade />
       <Title t={t} at={a + 0.1} chip="DI DALAM METERAN" title="Chip buka kunci" accent="kunci" y={200} />
       <TokenDigits x={400} y={1290} k={vis(t, tKet, tChip + 0.2, 0.3)} size={40} hi={ty.typed.length} />
@@ -269,7 +269,7 @@ export const Tetangga: React.FC<S> = ({ t }) => {
         <Envelope position={envP} scale={0.62} lockO={1} bad={t >= tKod ? 1 : 0} scramble={t >= tPes ? 1 : 0} t={t} />
         {t >= tKun - 0.1 && <Key3D position={[envP[0] + 0.45, envP[1] + 0.02 + Math.sin(t * 8) * 0.01, envP[2] + 0.1]} rotation={[0, 0, Math.PI]} scale={0.9 * pop(t, tKun - 0.1, 0.4)} color={C.red} cut="b" />}
       </Set3>
-      <TauSprite t={t} cam={cam} pos={[1.05, 0, 0.5]} scale={0.92} keys={[[a, "ragu"], [tKun, "berpikir"], [tTol - 0.05, "tertawa"]]} />
+      <TauSprite face="l" t={t} cam={cam} pos={[1.05, 0, 0.5]} scale={0.92} keys={[[a - 0.3, "penasaran"], [tKun - 0.1, "ragu"], [tTol - 0.1, "kecewa"]]} />
       <HeaderFade />
       <Title t={t} at={a + 0.1} chip="KALAU DI METERAN LAIN?" title="Kunci beda = ditolak" accent="ditolak" y={200} />
       <TokenDigits x={540} y={1300} k={vis(t, tPes, tKod)} size={42} scramble={1} t={t} />
@@ -284,25 +284,26 @@ const LOG = [["03-11-2026", "07:41"], ["21-11-2026", "19:02"], ["12-12-2026", "1
 export const Ulang: React.FC<S> = ({ t }) => {
   const [a] = SCENES.ulang;
   const tIng = cue("ingat"), tCap = cue("cap", 71.5), tMet = cue("meteran", 73), tKal = cue("kalau", 75.5), tIni = cue("ini", 77.5);
-  const cam = { pos: [0.1, 1.5, 6.0] as V3, look: [0.1, 1.33, 0] as V3 };
+  const cam = { pos: [-0.1, 1.5, 6.0] as V3, look: [-0.1, 1.33, 0] as V3 };
+  const UP: V3 = [-MPOS[0], MPOS[1], MPOS[2]];
   const ty = typing(t, tKal, tKal + 1.6);
   const lcd: [string, string] = t < tKal ? ["kWh", "45.90"] : !ty.done ? typedLcd(ty.typed) : t < tIni ? ["TOKEN", "CEK..."] : ["TOKEN", "REJECT"];
   const dup = t >= tIni - 0.3;
   return (
     <AbsoluteFill>
       <Set3 cam={cam}>
-        <PrepaidMeter position={MPOS} t={t} lcd={lcd} mode={t >= tIni ? "bad" : "ok"} press={ty.press} pressK={ty.pressK} ledRed={t >= tIni && Math.sin(t * 12) > 0 ? 1 : 0} />
+        <PrepaidMeter position={UP} t={t} lcd={lcd} mode={t >= tIni ? "bad" : "ok"} press={ty.press} pressK={ty.pressK} ledRed={t >= tIni && Math.sin(t * 12) > 0 ? 1 : 0} />
       </Set3>
-      <TauSprite t={t} cam={cam} pos={[0.98, 0, 0.45]} keys={[[a, "berpikir"], [tIng - 0.1, "menemukan-ide"], [tMet, "menganalisis"], [tKal, "penasaran"], [tIni - 0.1, "terkejut"]]} />
+      <TauSprite face="r" t={t} cam={cam} pos={[-0.98, 0, 0.45]} keys={[[a - 0.3, "penasaran"], [tIng - 0.1, "menemukan-ide"], [tMet - 0.1, "menganalisis"], [tKal - 0.1, "berpikir"], [tIni - 0.1, "ragu"]]} />
       <HeaderFade />
       <Title t={t} at={a + 0.1} chip="DIPAKAI 2 KALI?" title="Token punya cap waktu" accent="cap|waktu" y={200} />
       {/* token card with its timestamp */}
-      <div style={{ position: "absolute", left: 60, top: 365, opacity: vis(t, tCap - 0.2, 1e9), transform: `scale(${0.8 + 0.2 * on(t, tCap - 0.2)})`, transformOrigin: "0 0", padding: "14px 22px", borderRadius: 22, background: "#fff", boxShadow: "0 12px 26px rgba(31,41,55,.15)", borderLeft: `10px solid ${C.blue}`, fontFamily: "Rubik" }}>
+      <div style={{ position: "absolute", right: 60, top: 365, opacity: vis(t, tCap - 0.2, 1e9), transform: `scale(${0.8 + 0.2 * on(t, tCap - 0.2)})`, transformOrigin: "100% 0", padding: "14px 22px", borderRadius: 22, background: "#fff", boxShadow: "0 12px 26px rgba(31,41,55,.15)", borderLeft: `10px solid ${C.blue}`, fontFamily: "Rubik" }}>
         <div style={{ fontWeight: 700, fontSize: 26, color: C.slate }}>token ini dibuat</div>
         <div style={{ fontWeight: 900, fontSize: 40, color: C.ink }}>🕐 12-12-2026 · 18:04</div>
       </div>
       {/* the meter's log of used timestamps */}
-      <div style={{ position: "absolute", left: 60, top: 1100, width: 600, opacity: vis(t, tMet, 1e9), padding: "16px 20px", borderRadius: 22, background: "#fff", boxShadow: "0 12px 26px rgba(31,41,55,.15)", borderTop: `10px solid ${C.ink}`, fontFamily: "Rubik" }}>
+      <div style={{ position: "absolute", left: 420, top: 1100, width: 600, opacity: vis(t, tMet, 1e9), padding: "16px 20px", borderRadius: 22, background: "#fff", boxShadow: "0 12px 26px rgba(31,41,55,.15)", borderTop: `10px solid ${C.ink}`, fontFamily: "Rubik" }}>
         <div style={{ fontWeight: 900, fontSize: 30, color: C.ink, marginBottom: 6 }}>📒 catatan chip: sudah masuk</div>
         {LOG.map(([d, h], i) => {
           const k = on(t, tMet + 0.5 + i * 0.35, 0.3);
@@ -314,7 +315,7 @@ export const Ulang: React.FC<S> = ({ t }) => {
           );
         })}
       </div>
-      <Stamp x={330} y={830} t={t} at={tIni} ok={false} text="DITOLAK" />
+      <Stamp x={750} y={830} t={t} at={tIni} ok={false} text="DITOLAK" />
     </AbsoluteFill>
   );
 };
@@ -335,7 +336,7 @@ export const Sts: React.FC<S> = ({ t }) => {
         {swap > 0.01 && <Phone position={PH} scale={0.6 * swap} lines={TOKEN.match(/.{4}/g)!} />}
         <Dots a={[PH[0] + 0.2, PH[1] + 0.1, PH[2]]} b={[-0.36, 1.8, -0.3]} t={t} k={vis(t, tDar, 1e9)} color={C.yellow} n={11} />
       </Set3>
-      <TauSprite t={t} cam={cam} pos={[1.05, 0, 0.45]} scale={0.88} keys={[[a, "takjub"], [tInf, "oh-begitu"], [tMak, "senyum"]]} />
+      <TauSprite face="l" t={t} cam={cam} pos={[1.05, 0, 0.45]} scale={0.88} keys={[[a - 0.3, "menemukan-ide"], [cue("standar", 81.5) - 0.1, "oh-begitu"], [tJut - 0.1, "kagum"], [cue("negara", 84) - 0.05, "oh-begitu"], [tMak - 0.1, "menemukan-ide"]]} />
       <HeaderFade />
       <Title t={t} at={a + 0.1} out={tInf - 0.3} chip="NAMANYA" title="STS" accent="STS" y={200} />
       <Title t={t} at={tInf} chip="RAHASIA TANPA INTERNET" title="Cuma satu arah" accent="satu|arah" y={200} />
@@ -350,18 +351,18 @@ export const Sts: React.FC<S> = ({ t }) => {
 export const Tips: React.FC<S> = ({ t }) => {
   const [a, b] = SCENES.tips;
   const t1 = cue("satu", 92), tTok = cue("token", 94.5), t2 = cue("dua", 97.5), t3 = cue("tiga", 101), tTit = cue("tit-tit"), tSeg = cue("segera"), tPad = cue("padam");
-  const cam = { pos: [0.1, 1.5, 6.0] as V3, look: [0.1, 1.33, 0] as V3 };
+  const cam = { pos: [-0.1, 1.5, 6.0] as V3, look: [-0.1, 1.33, 0] as V3 };
   const low = t >= t3;
   const lcdV = low ? fmt(Math.max(1.2, 3.6 - (t - t3) * 0.3)) : "45.90";
   const beep = low && t >= tTit - 0.2 && Math.sin(t * 9) > 0.3;
-  const TP: V3 = [MPOS[0], MPOS[1] - 0.36, MPOS[2]];
+  const TP: V3 = [-MPOS[0], MPOS[1] - 0.36, MPOS[2]];
   return (
     <AbsoluteFill>
       <Set3 cam={cam}>
         <PrepaidMeter position={TP} t={t} lcd={["kWh", lcdV]} mode={low ? "low" : "ok"} ledRed={beep ? 1 : 0} ledGreen={low ? 0 : 1} />
         {beep && <Glow position={[TP[0], TP[1] + 0.45, TP[2] + 0.4]} color="#ff9f43" o={0.5} s={1.4} />}
       </Set3>
-      <TauSprite t={t} cam={cam} pos={[0.98, 0, 0.45]} keys={[[a, "antusias"], [t1, "menemukan-ide"], [t2, "senyum"], [t3, "penasaran"], [cue("tanda", 104.8), "khawatir"], [tSeg, "menemukan-ide"]]} />
+      <TauSprite face="r" t={t} cam={cam} pos={[-0.98, 0, 0.45]} keys={[[a - 0.3, "menemukan-ide"], [tTok - 0.1, "ragu"], [t2 - 0.1, "menemukan-ide"], [cue("kalau", 102.5) - 0.1, "penasaran"], [cue("itu", 105) - 0.1, "ragu"], [tSeg - 0.1, "menemukan-ide"], [cue("sebelum", 107.5) - 0.1, "ragu"]]} />
       <HeaderFade />
       <Title t={t} at={a + 0.1} chip="TIPS" title="Biar token aman" accent="aman" y={200} />
       <Steps t={t} y={430} out={b} items={[
@@ -369,14 +370,14 @@ export const Tips: React.FC<S> = ({ t }) => {
         [t2, "2", "Simpan 20 angkanya sampai masuk", C.blue],
         [t3, "3", "Bunyi tit-tit = kWh menipis", C.red],
       ]} />
-      <Tag x={330} y={1300} k={vis(t, t1 + 0.4, tTok - 0.15)} bg={C.yellow} color={C.ink}>No. meter: {METER_NO}</Tag>
-      <Tag x={360} y={1300} size={30} k={vis(t, tTok, t2 - 0.2)} bg={C.red}>salah nomor = token tak bisa masuk</Tag>
-      <div style={{ position: "absolute", left: 60, top: 1245, opacity: vis(t, t2 + 0.3, t3 - 0.2), transform: `scale(${0.85 + 0.15 * on(t, t2 + 0.3)})`, transformOrigin: "0 50%", padding: "14px 22px", borderRadius: 22, background: "#fff", boxShadow: "0 12px 26px rgba(31,41,55,.15)", border: `4px dashed ${C.blue}`, fontFamily: "Rubik" }}>
+      <Tag x={750} y={1300} k={vis(t, t1 + 0.4, tTok - 0.15)} bg={C.yellow} color={C.ink}>No. meter: {METER_NO}</Tag>
+      <Tag x={720} y={1300} size={30} k={vis(t, tTok, t2 - 0.2)} bg={C.red}>salah nomor = token tak bisa masuk</Tag>
+      <div style={{ position: "absolute", right: 40, top: 1245, opacity: vis(t, t2 + 0.3, t3 - 0.2), transform: `scale(${0.85 + 0.15 * on(t, t2 + 0.3)})`, transformOrigin: "100% 50%", padding: "14px 22px", borderRadius: 22, background: "#fff", boxShadow: "0 12px 26px rgba(31,41,55,.15)", border: `4px dashed ${C.blue}`, fontFamily: "Rubik" }}>
         <div style={{ fontWeight: 800, fontSize: 26, color: C.slate }}>📸 screenshot / catat</div>
         <div style={{ fontWeight: 900, fontSize: 38, color: C.ink, letterSpacing: 1 }}>{TOKEN_G}</div>
       </div>
-      <Tag x={330} y={1300} k={vis(t, tSeg, b)} bg={C.yellow} color={C.ink}>⚡ isi sebelum padam</Tag>
-      {beep && t < tSeg - 0.1 && <div style={{ position: "absolute", left: 150, top: 1255, fontFamily: "Rubik", fontWeight: 900, fontSize: 56, color: C.red, transform: "rotate(-8deg)", textShadow: "0 3px 0 #fff" }}>tit-tit!</div>}
+      <Tag x={750} y={1300} k={vis(t, tSeg, b)} bg={C.yellow} color={C.ink}>⚡ isi sebelum padam</Tag>
+      {beep && t < tSeg - 0.1 && <div style={{ position: "absolute", left: 620, top: 1255, fontFamily: "Rubik", fontWeight: 900, fontSize: 56, color: C.red, transform: "rotate(-8deg)", textShadow: "0 3px 0 #fff" }}>tit-tit!</div>}
       {t > tPad + 10 && null}
     </AbsoluteFill>
   );
@@ -397,7 +398,7 @@ export const Outro: React.FC<S> = ({ t }) => {
         <PrepaidMeter position={[-0.35, 1.72, -0.45]} scale={0.0001 + 0.85 * (1 - fadeObj)} t={t} lcd={["kWh", "45.90"]} />
         {openK > 0.01 && fadeObj > 0.01 && <Glow position={[-0.35, 1.75, 0.5]} color={C.yellow} o={0.45 * openK * fadeObj} s={1.6} />}
       </Set3>
-      <TauSprite t={t} cam={cam} pos={[0.95, 0, 0.45]} keys={[[a, "senyum"], [tPun - 0.1, "kagum"], [tKam, "antusias"], [tFol - 0.1, "senang"]]} />
+      <TauSprite face="l" t={t} cam={cam} pos={[0.95, 0, 0.45]} keys={[[a - 0.3, "menemukan-ide"], [cue("yang", 112.9) - 0.1, "oh-begitu"], [tPun - 0.1, "senyum"], [tKam - 0.1, "penasaran"], [tTul - 0.1, "senyum"], [cue("semua", 129) + 0.6, "senang"]]} />
       <HeaderFade />
       <Title t={t} at={a + 0.1} out={tKam - 0.3} chip="INTINYA" title="Surat rahasia untuk 1 meteran" accent="rahasia|1" y={200} />
       <Title t={t} at={tKam} chip="GILIRANMU" title="Beli token berapa?" accent="berapa?" y={200} />
