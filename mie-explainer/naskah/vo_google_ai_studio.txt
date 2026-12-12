@@ -1,0 +1,28 @@
+=== STYLE INSTRUCTIONS ===
+Speak Indonesian as a friendly, curious science explainer talking to a friend on TikTok. Warm, cozy and relaxed, medium pace (not rushed), crisp consonants. Read ONLY the provided text, do not add or repeat any sentence.
+Section by section:
+- Opening: cozy, almost whispering on "hujan turun, udara dingin", then a playful craving tone on "mi instan", curious rising tone on "rasanya jauh lebih enak?".
+- "Pertama, tubuhmu": calm, clear teaching tone; a small knowing smile on "memenuhi semuanya".
+- "Kedua, hidungmu": slightly slower and sensory, savoring "bawang, kaldu, dan minyak bumbu".
+- "Ketiga, otakmu": warm and gentle, nostalgic on "rumah dan rasa nyaman".
+- "Nah, sekalian...": excited fun-fact energy, satisfying on "tiga menit".
+- Tips: practical, caring, clear numbering ("Satu... Dua... Tiga...").
+- "Jadi, bukan mi-nya...": slower "aha" conclusion.
+- CTA: playful, rising intonation on "tim mi goreng?", upbeat ending.
+
+=== TEXT ===
+Hujan turun, udara dingin... <short pause> dan tiba-tiba kamu kepikiran satu hal: mi instan. Mi yang sama, bumbu yang sama. Tapi kok, pas hujan, rasanya jauh lebih enak? Ternyata ada tiga alasan ilmiahnya.
+
+<breath> Pertama, tubuhmu. Saat udara dingin, tubuh butuh energi lebih untuk menjaga suhunya tetap sekitar tiga puluh tujuh derajat. Otak pun memberi sinyal: cari makanan yang hangat, berlemak, dan tinggi kalori. Dan mi instan... memenuhi semuanya.
+
+<breath> Kedua, hidungmu. Sebagian besar yang kita sebut rasa sebenarnya datang dari aroma. Kuah yang panas melepaskan uap, dan uap itu membawa molekul aroma bawang, kaldu, dan minyak bumbu langsung ke hidungmu. Makin panas kuahnya, makin banyak aroma yang terbawa. Itulah kenapa mi yang sudah dingin terasa hambar.
+
+<breath> Ketiga, otakmu. Rasa gurih atau umami, ditambah garam dan lemak, memicu pusat penghargaan di otak untuk melepaskan dopamin, zat yang bikin kita merasa senang. Saat langit mendung dan suasana muram, otak makin mencari hadiah kecil seperti ini. Belum lagi kenangan: mi hangat saat hujan sering terhubung dengan rumah dan rasa nyaman. Inilah yang disebut comfort food.
+
+<breath> Nah, sekalian: kenapa mi instan keriting? Adonan dipotong jadi untaian panjang, lalu jatuh ke ban berjalan yang bergerak lebih lambat. Untaiannya pun terlipat jadi bergelombang. Setelah dikukus, mi digoreng sebentar. Air di dalamnya menguap dan meninggalkan pori-pori kecil. Pori inilah yang bikin mi cepat menyerap air panas, jadi matang hanya dalam tiga menit.
+
+Tapi ingat tiga hal. Satu, sebungkus mi bisa berisi sekitar setengah batas garam harianmu, jadi pakai bumbunya secukupnya. Dua, tambahkan telur dan sayur supaya ada protein dan serat. Tiga, jangan jadikan menu setiap hari.
+
+<short pause> Jadi, bukan mi-nya yang berubah saat hujan. Tubuh, hidung, dan otakmu yang sedang lebih lapar.
+
+Tulis di komentar: kamu tim mi kuah, atau tim mi goreng? Like dan follow, biar makin paham hal-hal kecil di sekitarmu.
