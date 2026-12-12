@@ -31,6 +31,14 @@ export const voEnv = (t: number) => {
 
 type Key = [number, TauPose] | [number, TauPose, boolean]; // [waktu, pose, cermin?]
 
+/** arah hadap asli tiap pose PNG, dilihat dari penonton: "l" = menoleh ke kiri layar, "r" = ke kanan layar, "c" = lurus ke depan */
+export const FACE: Record<TauPose, "l" | "r" | "c"> = {
+  netral: "c", senyum: "r", senang: "c", tertawa: "r", antusias: "c",
+  penasaran: "r", berpikir: "r", menganalisis: "l", "menemukan-ide": "r", "oh-begitu": "r",
+  terkejut: "l", kagum: "r", takjub: "r", khawatir: "r", takut: "r",
+  bingung: "r", ragu: "r", kecewa: "r", frustrasi: "c", lega: "r",
+};
+
 const bounce = (s: number) => {
   if (s < 0) return 1;
   if (s < 0.18) return 0.96 + (s / 0.18) * 0.06;
@@ -39,9 +47,14 @@ const bounce = (s: number) => {
   return 1.02 - 0.02 * back;
 };
 
-export const TauSprite: React.FC<{ t: number; keys: Key[]; cam: Cam; pos: V3; scale?: number; o?: number; dim?: number }> = ({
-  t, keys, cam, pos, scale = 1, o = 1, dim = 0,
+/**
+ * face: sisi layar tempat objek yang sedang dijelaskan berada. Pose otomatis dicerminkan
+ * supaya Tau menghadap ke objek itu (kecuali kunci pose memberi nilai cermin sendiri).
+ */
+export const TauSprite: React.FC<{ t: number; keys: Key[]; cam: Cam; pos: V3; scale?: number; o?: number; dim?: number; face?: "l" | "r" }> = ({
+  t, keys, cam, pos, scale = 1, o = 1, dim = 0, face,
 }) => {
+  const isFlip = (k: Key) => (k[2] !== undefined ? k[2] : face !== undefined && FACE[k[1]] !== "c" && FACE[k[1]] !== face);
   if (o <= 0.001) return null;
   let [fx, fy] = project(cam, pos);
   const [, hy] = project(cam, [pos[0], pos[1] + WORLD_H * scale, pos[2]]);
@@ -53,7 +66,7 @@ export const TauSprite: React.FC<{ t: number; keys: Key[]; cam: Cam; pos: V3; sc
   let maxL = 0, maxR = 0;
   for (const k of keys) {
     const m = META[k[1]];
-    const f = k[2] ? 1 - m.fx : m.fx;
+    const f = isFlip(k) ? 1 - m.fx : m.fx;
     maxL = Math.max(maxL, m.w * s * f);
     maxR = Math.max(maxR, m.w * s * (1 - f));
   }
@@ -74,7 +87,7 @@ export const TauSprite: React.FC<{ t: number; keys: Key[]; cam: Cam; pos: V3; sc
   const lift = -H * 0.008 * br;
 
   const layer = (key: Key, op: number, sc: number) => {
-    const [, p, flip] = key;
+    const p = key[1], flip = isFlip(key);
     const m = META[p];
     const w = m.w * s, h = m.h * s;
     const footX = flip ? 1 - m.fx : m.fx;

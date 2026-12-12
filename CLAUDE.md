@@ -2,3 +2,24 @@
 
 - Watermark semua video dan gambar baru: `IG: @mau.tau.semua` (menggantikan @w4hy03, berlaku mulai video MCB).
 - Host karakter: Tau, referensi `mcb-explainer/ref/character_sheet_tau.png`.
+
+## Penempatan & arah hadap Tau (berlaku mulai video setelah "token listrik")
+- Tau harus MENGHADAP objek yang sedang dijelaskan: objek di kiri Tau → Tau menghadap kiri, objek di kanan → menghadap kanan.
+  Pakai prop `face="l" | "r"` di `TauSprite` (lihat `token-explainer/src/tauSprite.tsx`, tabel `FACE`): pose dicerminkan otomatis.
+  Sebagian besar pose asli menoleh ke KANAN layar; `menganalisis` & `terkejut` ke kiri; `netral`, `senang`, `antusias`, `frustrasi` lurus ke depan.
+- Jangan monoton objek selalu di kiri: selang-seling per adegan — Tau di kanan/objek di kiri, lalu Tau di kiri/objek di kanan.
+  Arah hadap ikut berganti tiap kali sisi objek berganti.
+- Tetap: Tau tidak boleh menutupi objek, teks tidak boleh tumpang tindih.
+
+## Ekspresi Tau harus presisi dengan isi kalimat
+Pilih pose per kalimat/frasa (bukan per adegan), dan ganti tepat di kata kuncinya. Panduan:
+- Mengenalkan/menyapa, menutup: `senyum`, `senang`; ajakan/CTA semangat: `antusias`.
+- Bertanya ke penonton / membuka misteri: `penasaran`; heran sesuatu tidak masuk akal: `bingung`.
+- Menimbang, "kalau...?", pengandaian: `berpikir`; ragu/kurang yakin: `ragu`.
+- Menjelaskan detail teknis / mengamati objek: `menganalisis`.
+- "Nah, ternyata...", "jadi intinya", poin kunci: `menemukan-ide`; tips bernomor: `menemukan-ide` (bukan `senyum`).
+- Penonton baru paham / "oh, begitu": `oh-begitu`; fakta mengesankan (jutaan, canggih): `kagum` / `takjub`.
+- Kejutan/fakta tak terduga: `terkejut`.
+- Bahaya, kesalahan, akibat buruk (ditolak, salah nomor, padam, korslet): `khawatir`, `takut`, `kecewa`, atau `frustrasi` — JANGAN `tertawa`/`senang`.
+- Masalah selesai / aman: `lega`. `tertawa` hanya untuk hal yang memang lucu.
+- `netral` hanya untuk jeda/transisi, bukan saat menjelaskan.
