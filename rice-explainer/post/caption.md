@@ -1,38 +1,44 @@
-# Caption — "Rice cooker tahu nasi matang dari mana?"
+# Caption — "Rice cooker tahu nasi matang dari mana?" (versi Tau)
 
-## TikTok (pendek, hook di baris pertama)
-Rice cooker nggak punya timer, kamera, apalagi otak… tapi kok selalu tahu nasi sudah matang? 🍚 Ternyata yang bikin bunyi "klik!" itu cuma magnet kecil di bawah panci 🧲
+Cover: `cover_9x16.png`. Video: `out/rice_cooker_tau.mp4` (130 detik, 9:16).
 
-Kamu tim nasi pulen atau tim pera? Jawab di komentar 👇
+## Teks di layar 3 detik pertama (sudah ada di video)
+"Rice cooker tahu nasi matang dari mana?" + Tau kaget + KLIK!
 
-#ricecooker #magiccom #nasi #faktaunik #kokbisa #sains #fisika #belajardiTikTok #fyp
+## TikTok
+Rice cooker nggak punya timer, nggak punya kamera, apalagi otak… tapi kok nggak pernah telat bunyi "klik"? 🤯🍚
 
-## Instagram Reels / Carousel
-Rice cooker tahu nasi sudah matang dari mana? 🤔 Jawabannya: dia sebenarnya nggak tahu 👇
+Jawabannya ada di magnet kecil di bawah panci 🧲 (dan sebenarnya dia nggak tahu nasimu sudah matang 👀)
 
-🧲 Rahasianya ada di bawah panci
-Waktu tuas masak ditekan, sebuah magnet kecil naik dan menempel ke keping logam khusus di bawah panci. Selama magnet masih menempel, saklar tetap tertahan dan pemanas terus bekerja.
+Tim nasi pulen atau tim nasi pera? Tulis di komentar 👇
 
-💧 Trik fisika: suhu tertahan di 100°C
-Selama masih ada air, suhunya tertahan di sekitar 100°C. Panasnya dipakai untuk mengubah air jadi uap, bukan untuk menaikkan suhu. Seberapa pun lama air mendidih, suhunya nggak naik.
+#ricecooker #magiccom #nasi #kokbisa #faktaunik #sains #fisika #belajardiTikTok #edukasi #fyp
 
-🔥 Air habis, terdengar "klik!"
-Begitu air habis terserap beras dan menguap, suhu naik melewati 100 derajat. Keping logam tadi mencapai titik Curie, yaitu suhu ketika logam itu tidak bisa ditarik magnet lagi. Magnet terlepas, pegas menariknya turun, dan klik! Pemanas utama mati, lampu pindah ke warm.
+## Instagram Reels
+Selama ini kita kira rice cooker "tahu" nasi sudah matang. Ternyata nggak sama sekali 😳👇
 
-🌡️ Mode warm & rice cooker digital
-Di mode warm, nasi dijaga hangat di sekitar 65°C. Rice cooker digital memakai sensor suhu dan chip, tapi prinsipnya sama: yang dia tahu cuma air sudah habis.
+🧲 Waktu tuas ditekan, magnet kecil naik dan menempel ke keping logam khusus di bawah panci. Selama menempel, pemanas terus menyala.
 
-✅ Biar nasimu pas
-1. Takaran air harus pas: kebanyakan bikin lembek, kurang bikin keras.
-2. Bagian bawah panci dan pelat pemanas harus bersih dan kering. Sebutir nasi yang nyangkut saja bisa bikin panasnya nggak merata.
-3. Jangan kelamaan di mode warm. Lebih dari beberapa jam, nasi bisa kering dan menguning.
+💧 Selama masih ada air, suhu tertahan di sekitar 100°C. Panasnya dipakai untuk menguapkan air, bukan menaikkan suhu.
 
-🍚 Kalau kamu baru tahu rahasia "klik"-nya, kasih tanda:
-❤️ Like · 💬 Tim nasi pulen atau tim pera? · 💾 Simpan buat nanti · 📤 Kirim ke teman yang tiap hari masak nasi
+🔥 Begitu air habis, suhu naik lewat 100°C. Keping logam sampai di titik Curie, yaitu suhu ketika logam itu tidak bisa ditarik magnet lagi. Magnet lepas → KLIK! → pindah ke warm.
 
-#ricecooker #magiccom #nasi #dapur #faktaunik #kokbisa #sains #fisika #edukasi
+Jadi yang dia tahu cuma satu: airnya sudah habis.
 
-## Pendukung
-- Cover video: `cover_9x16.png` (teks utama di tengah, aman untuk crop grid IG 3:4).
-- Carousel IG 4:5: `carousel_1.png` … `carousel_6.png` (bisa diposting sebagai carousel terpisah, atau jadi pendamping Reels).
-- Komentar pin: "Jujur: siapa yang dulu mengira rice cooker punya timer di dalamnya? 🙋 Atau kalian tim yang suka buka tutup panci pas lagi masak? 😅"
+✅ 3 tips biar nasi pas:
+1. Takaran air harus pas (kebanyakan = lembek, kurang = keras)
+2. Dasar panci & pelat pemanas bersih dan kering
+3. Jangan kelamaan di mode warm, nanti nasinya kering & menguning
+
+💬 Kamu tim nasi pulen atau tim pera?
+📌 Simpan, lalu kirim ke teman yang tiap hari masak nasi.
+
+#ricecooker #magiccom #nasi #dapur #kokbisa #faktaunik #sains #fisika #edukasi #reelsindonesia
+
+## Komentar pin
+"Jujur, siapa yang dulu mengira di dalam rice cooker ada timer? 🙋‍♂️"
+
+## Tips posting
+- Pakai judul di cover sebagai teks thumbnail. Teks utamanya ada di tengah, jadi tetap aman saat dipotong ke grid IG 3:4.
+- Jam tayang yang ramai: 11.30–13.00 atau 18.30–21.00 WIB.
+- Dalam 30 menit pertama, balas komentar "pulen vs pera" untuk memancing diskusi.

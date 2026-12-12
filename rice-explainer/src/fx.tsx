@@ -101,7 +101,7 @@ export const HeaderFade: React.FC = () => (
 
 export const Watermark: React.FC = () => (
   <div style={{ position: "absolute", left: 0, right: 0, top: 1650, textAlign: "center", fontFamily: "Rubik", fontWeight: 700, fontSize: 26, letterSpacing: 1, color: "rgba(255,255,255,.95)", textShadow: "0 0 6px rgba(0,0,0,.35), 0 1px 2px rgba(0,0,0,.45)", opacity: 0.8 }}>
-    @w4hy03
+    IG: @mau.tau.semua
   </div>
 );
 

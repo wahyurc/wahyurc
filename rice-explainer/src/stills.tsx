@@ -7,6 +7,7 @@ import { C } from "./lib";
 import { Stage } from "./three/Stage";
 import { Lights } from "./three/parts";
 import { Clock, DigitalCooker, LEVER, RiceBowl, RiceCooker } from "./three/rice";
+import { TauSprite } from "./tauSprite";
 
 loadFonts();
 const font = "Rubik";
@@ -40,7 +41,7 @@ const cooked = { water: 0, rice: 0.695, swell: 1, cooked: 1 };
    Bands: chip 300 · headline 370–720 · 3D 760–1400 · answer pill 1440 · handle 1570 */
 export const Cover: React.FC = () => (
   <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, #fbf4ee 0%, #f6ece3 60%, #efd9c7 100%)" }}>
-    <Stage width={1080} height={1920} cam={{ pos: [0.12, 1.3, 7.4], look: [0.12, 1.24, 0], fov: 40 }} bg="#f6ece3">
+    <Stage width={1080} height={1920} cam={{ pos: [0.78, 1.45, 9.4], look: [0.78, 1.05, 0], fov: 40 }} bg="#f6ece3">
       <Lights dir={[3, 7, 6]} />
       <Floor />
       <RiceCooker t={T} cut={1} lever={LEVER.off} heat={0} warm={1} ferriteHeat={0.6} {...cooked} />
@@ -50,13 +51,14 @@ export const Cover: React.FC = () => (
     <div style={{ position: "absolute", left: 50, right: 50, top: 380, textAlign: "center", fontFamily: font, fontWeight: 900, fontSize: 104, lineHeight: 1.0, letterSpacing: -3, color: C.ink, textShadow: "0 6px 0 #fff" }}>
       Rice cooker<br />tahu nasi <span style={{ color: C.orange }}>matang</span><br />dari mana?
     </div>
-    <Klik x={860} y={1080} size={90} />
-    <div style={{ position: "absolute", left: 0, right: 0, top: 1475, textAlign: "center" }}>
+    <TauSprite t={0} talk={false} face="l" cam={{ pos: [0, 1.45, 6.0], look: [0, 1.3, 0], fov: 40 }} pos={[0.95, 0, 0.45]} scale={0.86} keys={[[0, "terkejut"]]} />
+    <Klik x={300} y={850} size={96} />
+    <div style={{ position: "absolute", left: 0, right: 0, top: 1630, textAlign: "center" }}>
       <span style={{ display: "inline-block", padding: "18px 34px", borderRadius: 28, background: C.ink, color: "#fff", fontFamily: font, fontWeight: 900, fontSize: 50 }}>
         Rahasianya: <span style={{ color: C.orangeL }}>🧲 magnet kecil</span>
       </span>
     </div>
-    <div style={{ position: "absolute", left: 0, right: 0, top: 1600, textAlign: "center", fontFamily: font, fontWeight: 800, fontSize: 34, color: "#8a7a6d" }}>@w4hy03</div>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 1750, textAlign: "center", fontFamily: font, fontWeight: 800, fontSize: 34, color: "#8a7a6d" }}>IG: @mau.tau.semua</div>
     <Halftone />
     <Grain />
   </AbsoluteFill>
@@ -79,7 +81,7 @@ const Slide: React.FC<{ n: number; chip: string; title: React.ReactNode; card: R
     <div style={{ position: "absolute", left: 60, right: 60, top: 140, textAlign: "center", fontFamily: font, fontWeight: 900, fontSize: 74, lineHeight: 1.02, letterSpacing: -2, color: C.ink, textShadow: "0 4px 0 #fff" }}>{title}</div>
     <div style={{ position: "absolute", left: 60, right: 60, top: 1060, padding: "22px 30px", borderRadius: 28, background: "rgba(255,250,244,.97)", boxShadow: "0 14px 30px rgba(120,60,20,.15)", fontFamily: "Inter", fontWeight: 600, fontSize: 35, lineHeight: 1.3, color: "#3b322c", textAlign: "center" }}>{card}</div>
     <div style={{ position: "absolute", left: 60, right: 60, top: 1280, display: "flex", justifyContent: "space-between", fontFamily: font, fontWeight: 800, fontSize: 28, color: "#8a7a6d" }}>
-      <span>@w4hy03</span><span>{n}/6 {n < 6 ? "→" : ""}</span>
+      <span>IG: @mau.tau.semua</span><span>{n}/6 {n < 6 ? "→" : ""}</span>
     </div>
     <Halftone />
     <Grain />

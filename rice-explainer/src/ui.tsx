@@ -82,12 +82,12 @@ export const Callout: React.FC<{ t: number; at: number; out?: number; cam: Cam; 
   );
 };
 /** thermometer card: value in °C on a 20..160 scale */
-export const Thermo: React.FC<{ t: number; at: number; out?: number; value: number; label?: React.ReactNode; y?: number; mark?: number; over?: boolean }> = ({ t, at, out = 1e9, value, label, y = 430, mark = 100, over = false }) => {
+export const Thermo: React.FC<{ t: number; at: number; out?: number; value: number; label?: React.ReactNode; y?: number; mark?: number; over?: boolean; l?: number; r?: number }> = ({ t, at, out = 1e9, value, label, y = 430, mark = 100, over = false, l = 70, r = 70 }) => {
   const k = vis(t, at, out);
   const f = (v: number) => Math.min(1, Math.max(0, (v - 20) / 140));
   const col = value >= 99 ? C.red : value > 60 ? C.orange : C.cold;
   return (
-    <div style={{ position: "absolute", left: 70, right: 70, top: y, opacity: k, transform: `translateY(${(1 - k) * 20}px)`, padding: "16px 24px", borderRadius: 24, background: "rgba(255,250,244,.96)", boxShadow: "0 14px 30px rgba(120,60,20,.16)", display: "flex", alignItems: "center", gap: 22, fontFamily: "Rubik" }}>
+    <div style={{ position: "absolute", left: l, right: r, top: y, opacity: k, transform: `translateY(${(1 - k) * 20}px)`, padding: "16px 24px", borderRadius: 24, background: "rgba(255,250,244,.96)", boxShadow: "0 14px 30px rgba(120,60,20,.16)", display: "flex", alignItems: "center", gap: 22, fontFamily: "Rubik" }}>
       <div style={{ fontWeight: 900, fontSize: 54, color: col, width: 210, textAlign: "center" }}>{over ? ">100" : Math.round(value)}°C</div>
       <div style={{ flex: 1, position: "relative", height: 26, borderRadius: 13, background: "#efe2d6" }}>
         <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: `${f(value) * 100}%`, borderRadius: 13, background: `linear-gradient(90deg, ${C.cold}, ${C.orange} 70%, ${C.red})` }} />
