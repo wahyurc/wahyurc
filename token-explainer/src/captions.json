@@ -1,0 +1,232 @@
+[
+ {
+  "s": 1.0,
+  "e": 4.76,
+  "t": "Beli token, dapat dua puluh\nangka. Diketik di meteran,"
+ },
+ {
+  "s": 4.86,
+  "e": 8.040000000000001,
+  "t": "tit tit tit, kWh\nlangsung nambah."
+ },
+ {
+  "s": 8.16,
+  "e": 9.8,
+  "t": "Padahal meteranmu nggak\nnyambung internet,"
+ },
+ {
+  "s": 9.98,
+  "e": 12.58,
+  "t": "nggak ada kabel ke\nkantor PLN. Kok bisa?"
+ },
+ {
+  "s": 13.76,
+  "e": 18.18,
+  "t": "Halo, aku Tau, yang\nselalu mau tau semua. Yuk,"
+ },
+ {
+  "s": 18.22,
+  "e": 19.82,
+  "t": "kita bongkar token listrik."
+ },
+ {
+  "s": 20.32,
+  "e": 22.54,
+  "t": "Dua puluh angka itu\nbukan nomor acak."
+ },
+ {
+  "s": 22.62,
+  "e": 25.42,
+  "t": "Itu pesan rahasia\nyang dikunci. Isinya:"
+ },
+ {
+  "s": 25.72,
+  "e": 27.220000000000002,
+  "t": "berapa kWh yang kamu beli,"
+ },
+ {
+  "s": 27.38,
+  "e": 29.380000000000003,
+  "t": "kapan token itu dibuat\nsampai hitungan menit,"
+ },
+ {
+  "s": 29.42,
+  "e": 31.060000000000002,
+  "t": "dan sebuah kode pengecek."
+ },
+ {
+  "s": 31.36,
+  "e": 34.160000000000004,
+  "t": "Pesan itu dikunci pakai kunci\nrahasia yang dibuat khusus"
+ },
+ {
+  "s": 34.2,
+  "e": 37.339999999999996,
+  "t": "untuk cuma satu\nmeteran: meteranmu."
+ },
+ {
+  "s": 37.6,
+  "e": 40.06,
+  "t": "Kunci yang sama sudah tersimpan\ndi dalam chip meteranmu"
+ },
+ {
+  "s": 40.1,
+  "e": 43.559999999999995,
+  "t": "sejak dari pabrik.\nMakanya waktu beli token,"
+ },
+ {
+  "s": 43.62,
+  "e": 45.14,
+  "t": "kamu harus masukkan nomor meter."
+ },
+ {
+  "s": 45.3,
+  "e": 48.32,
+  "t": "Dari nomor itulah sistem\ntahu kunci mana yang dipakai."
+ },
+ {
+  "s": 48.76,
+  "e": 50.779999999999994,
+  "t": "Saat kamu ketik dua\npuluh angka itu,"
+ },
+ {
+  "s": 50.9,
+  "e": 52.56,
+  "t": "chip di meteran\nmembuka kuncinya,"
+ },
+ {
+  "s": 52.6,
+  "e": 55.339999999999996,
+  "t": "lalu mencocokkan\nkode pengecek. Cocok!"
+ },
+ {
+  "s": 55.46,
+  "e": 57.4,
+  "t": "Berarti pesan ini\nmemang untuk dia."
+ },
+ {
+  "s": 57.56,
+  "e": 58.84,
+  "t": "kWh langsung ditambahkan."
+ },
+ {
+  "s": 58.88,
+  "e": 62.419999999999995,
+  "t": "Kalau token yang sama\ndiketik di meteran tetangga?"
+ },
+ {
+  "s": 62.52,
+  "e": 64.8,
+  "t": "Kuncinya beda,\npesannya jadi acak,"
+ },
+ {
+  "s": 64.84,
+  "e": 67.03999999999999,
+  "t": "kode pengeceknya\nnggak cocok. Ditolak."
+ },
+ {
+  "s": 67.58,
+  "e": 71.08,
+  "t": "Terus, kenapa token nggak\nbisa dipakai dua kali? Ingat,"
+ },
+ {
+  "s": 71.14,
+  "e": 72.89999999999999,
+  "t": "setiap token punya cap waktu."
+ },
+ {
+  "s": 73.16,
+  "e": 75.78,
+  "t": "Meteran mencatat cap waktu\ntoken yang sudah masuk."
+ },
+ {
+  "s": 75.88,
+  "e": 77.8,
+  "t": "Kalau diketik lagi,\ndia langsung tahu:"
+ },
+ {
+  "s": 77.9,
+  "e": 79.48,
+  "t": "ini sudah pernah dipakai."
+ },
+ {
+  "s": 79.78,
+  "e": 81.83999999999999,
+  "t": "Sistem ini namanya STS,"
+ },
+ {
+  "s": 81.88,
+  "e": 84.52,
+  "t": "standar yang dipakai jutaan\nmeteran prabayar di banyak"
+ },
+ {
+  "s": 84.56,
+  "e": 88.22,
+  "t": "negara. Informasinya cuma\nmengalir satu arah: dari kamu,"
+ },
+ {
+  "s": 88.3,
+  "e": 90.5,
+  "t": "ke meteran. Makanya\nnggak perlu internet."
+ },
+ {
+  "s": 90.84,
+  "e": 94.86,
+  "t": "Jadi biar aman: Satu, cek lagi\nnomor meter sebelum bayar."
+ },
+ {
+  "s": 94.9,
+  "e": 98.52,
+  "t": "Token untuk nomor yang salah\nnggak bisa masuk\nke meteranmu. Dua,"
+ },
+ {
+  "s": 98.64,
+  "e": 102.61999999999999,
+  "t": "simpan dua puluh angkanya\nsampai berhasil masuk. Tiga,"
+ },
+ {
+  "s": 102.86,
+  "e": 105.19999999999999,
+  "t": "kalau meteran bunyi\ntit-tit terus,"
+ },
+ {
+  "s": 105.24,
+  "e": 107.82,
+  "t": "itu tanda kWh-mu\nmenipis. Segera isi,"
+ },
+ {
+  "s": 107.86,
+  "e": 109.6,
+  "t": "sebelum listriknya padam."
+ },
+ {
+  "s": 110.38,
+  "e": 113.0,
+  "t": "Jadi dua puluh angka itu\nsebenarnya surat rahasia,"
+ },
+ {
+  "s": 113.04,
+  "e": 117.03999999999999,
+  "t": "yang cuma bisa dibuka oleh\nsatu meteran di dunia: punyamu."
+ },
+ {
+  "s": 117.76,
+  "e": 119.52,
+  "t": "Kamu biasanya beli token berapa,"
+ },
+ {
+  "s": 119.72,
+  "e": 123.16,
+  "t": "dua puluh ribu atau langsung\nyang gede? Tulis di komentar."
+ },
+ {
+  "s": 124.3,
+  "e": 126.83999999999999,
+  "t": "Kirim video ini ke teman yang\nsuka panik pas meterannya"
+ },
+ {
+  "s": 126.88,
+  "e": 130.1,
+  "t": "bunyi, dan follow, biar\nkita makin tau semua."
+ }
+]

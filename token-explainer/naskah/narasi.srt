@@ -1,0 +1,219 @@
+1
+00:00:01,000 --> 00:00:04,760
+Beli token, dapat dua puluh
+angka. Diketik di meteran,
+
+2
+00:00:04,860 --> 00:00:08,040
+tit tit tit, kWh
+langsung nambah.
+
+3
+00:00:08,160 --> 00:00:09,800
+Padahal meteranmu nggak
+nyambung internet,
+
+4
+00:00:09,980 --> 00:00:12,580
+nggak ada kabel ke
+kantor PLN. Kok bisa?
+
+5
+00:00:13,760 --> 00:00:18,180
+Halo, aku Tau, yang
+selalu mau tau semua. Yuk,
+
+6
+00:00:18,220 --> 00:00:19,820
+kita bongkar token listrik.
+
+7
+00:00:20,320 --> 00:00:22,540
+Dua puluh angka itu
+bukan nomor acak.
+
+8
+00:00:22,620 --> 00:00:25,420
+Itu pesan rahasia
+yang dikunci. Isinya:
+
+9
+00:00:25,720 --> 00:00:27,220
+berapa kWh yang kamu beli,
+
+10
+00:00:27,380 --> 00:00:29,380
+kapan token itu dibuat
+sampai hitungan menit,
+
+11
+00:00:29,420 --> 00:00:31,060
+dan sebuah kode pengecek.
+
+12
+00:00:31,360 --> 00:00:34,160
+Pesan itu dikunci pakai kunci
+rahasia yang dibuat khusus
+
+13
+00:00:34,200 --> 00:00:37,340
+untuk cuma satu
+meteran: meteranmu.
+
+14
+00:00:37,600 --> 00:00:40,060
+Kunci yang sama sudah tersimpan
+di dalam chip meteranmu
+
+15
+00:00:40,100 --> 00:00:43,560
+sejak dari pabrik.
+Makanya waktu beli token,
+
+16
+00:00:43,620 --> 00:00:45,140
+kamu harus masukkan nomor meter.
+
+17
+00:00:45,300 --> 00:00:48,320
+Dari nomor itulah sistem
+tahu kunci mana yang dipakai.
+
+18
+00:00:48,760 --> 00:00:50,780
+Saat kamu ketik dua
+puluh angka itu,
+
+19
+00:00:50,900 --> 00:00:52,560
+chip di meteran
+membuka kuncinya,
+
+20
+00:00:52,600 --> 00:00:55,340
+lalu mencocokkan
+kode pengecek. Cocok!
+
+21
+00:00:55,460 --> 00:00:57,400
+Berarti pesan ini
+memang untuk dia.
+
+22
+00:00:57,560 --> 00:00:58,840
+kWh langsung ditambahkan.
+
+23
+00:00:58,880 --> 00:01:02,420
+Kalau token yang sama
+diketik di meteran tetangga?
+
+24
+00:01:02,520 --> 00:01:04,800
+Kuncinya beda,
+pesannya jadi acak,
+
+25
+00:01:04,840 --> 00:01:07,040
+kode pengeceknya
+nggak cocok. Ditolak.
+
+26
+00:01:07,580 --> 00:01:11,080
+Terus, kenapa token nggak
+bisa dipakai dua kali? Ingat,
+
+27
+00:01:11,140 --> 00:01:12,900
+setiap token punya cap waktu.
+
+28
+00:01:13,160 --> 00:01:15,780
+Meteran mencatat cap waktu
+token yang sudah masuk.
+
+29
+00:01:15,880 --> 00:01:17,800
+Kalau diketik lagi,
+dia langsung tahu:
+
+30
+00:01:17,900 --> 00:01:19,480
+ini sudah pernah dipakai.
+
+31
+00:01:19,780 --> 00:01:21,840
+Sistem ini namanya STS,
+
+32
+00:01:21,880 --> 00:01:24,520
+standar yang dipakai jutaan
+meteran prabayar di banyak
+
+33
+00:01:24,560 --> 00:01:28,220
+negara. Informasinya cuma
+mengalir satu arah: dari kamu,
+
+34
+00:01:28,300 --> 00:01:30,500
+ke meteran. Makanya
+nggak perlu internet.
+
+35
+00:01:30,840 --> 00:01:34,860
+Jadi biar aman: Satu, cek lagi
+nomor meter sebelum bayar.
+
+36
+00:01:34,900 --> 00:01:38,520
+Token untuk nomor yang salah nggak
+bisa masuk ke meteranmu. Dua,
+
+37
+00:01:38,640 --> 00:01:42,620
+simpan dua puluh angkanya
+sampai berhasil masuk. Tiga,
+
+38
+00:01:42,860 --> 00:01:45,200
+kalau meteran bunyi
+tit-tit terus,
+
+39
+00:01:45,240 --> 00:01:47,820
+itu tanda kWh-mu
+menipis. Segera isi,
+
+40
+00:01:47,860 --> 00:01:49,600
+sebelum listriknya padam.
+
+41
+00:01:50,380 --> 00:01:53,000
+Jadi dua puluh angka itu
+sebenarnya surat rahasia,
+
+42
+00:01:53,040 --> 00:01:57,040
+yang cuma bisa dibuka oleh
+satu meteran di dunia: punyamu.
+
+43
+00:01:57,760 --> 00:01:59,520
+Kamu biasanya beli token berapa,
+
+44
+00:01:59,720 --> 00:02:03,160
+dua puluh ribu atau langsung
+yang gede? Tulis di komentar.
+
+45
+00:02:04,300 --> 00:02:06,840
+Kirim video ini ke teman yang
+suka panik pas meterannya
+
+46
+00:02:06,880 --> 00:02:10,100
+bunyi, dan follow, biar
+kita makin tau semua.

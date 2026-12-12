@@ -1,0 +1,21 @@
+Beli token, dapat dua puluh angka. Diketik di meteran, tit tit tit, kWh langsung nambah. Padahal meteranmu nggak nyambung internet, nggak ada kabel ke kantor PLN. Kok bisa?
+
+Halo, aku Tau, yang selalu mau tau semua. Yuk, kita bongkar token listrik.
+
+Dua puluh angka itu bukan nomor acak. Itu pesan rahasia yang dikunci. Isinya: berapa kWh yang kamu beli, kapan token itu dibuat sampai hitungan menit, dan sebuah kode pengecek.
+
+Pesan itu dikunci pakai kunci rahasia yang dibuat khusus untuk cuma satu meteran: meteranmu. Kunci yang sama sudah tersimpan di dalam chip meteranmu sejak dari pabrik. Makanya waktu beli token, kamu harus masukkan nomor meter. Dari nomor itulah sistem tahu kunci mana yang dipakai.
+
+Saat kamu ketik dua puluh angka itu, chip di meteran membuka kuncinya, lalu mencocokkan kode pengecek. Cocok! Berarti pesan ini memang untuk dia. kWh langsung ditambahkan.
+
+Kalau token yang sama diketik di meteran tetangga? Kuncinya beda, pesannya jadi acak, kode pengeceknya nggak cocok. Ditolak.
+
+Terus, kenapa token nggak bisa dipakai dua kali? Ingat, setiap token punya cap waktu. Meteran mencatat cap waktu token yang sudah masuk. Kalau diketik lagi, dia langsung tahu: ini sudah pernah dipakai.
+
+Sistem ini namanya STS, standar yang dipakai jutaan meteran prabayar di banyak negara. Informasinya cuma mengalir satu arah: dari kamu, ke meteran. Makanya nggak perlu internet.
+
+Jadi biar aman: Satu, cek lagi nomor meter sebelum bayar. Token untuk nomor yang salah nggak bisa masuk ke meteranmu. Dua, simpan dua puluh angkanya sampai berhasil masuk. Tiga, kalau meteran bunyi tit-tit terus, itu tanda kWh-mu menipis. Segera isi, sebelum listriknya padam.
+
+Jadi dua puluh angka itu sebenarnya surat rahasia, yang cuma bisa dibuka oleh satu meteran di dunia: punyamu.
+
+Kamu biasanya beli token berapa, dua puluh ribu atau langsung yang gede? Tulis di komentar. Kirim video ini ke teman yang suka panik pas meterannya bunyi, dan follow, biar kita makin tau semua.
