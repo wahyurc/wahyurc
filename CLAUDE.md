@@ -10,6 +10,9 @@
 - Jangan monoton objek selalu di kiri: selang-seling per adegan — Tau di kanan/objek di kiri, lalu Tau di kiri/objek di kanan.
   Arah hadap ikut berganti tiap kali sisi objek berganti.
 - Tetap: Tau tidak boleh menutupi objek, teks tidak boleh tumpang tindih.
+- Berlaku juga untuk GAMBAR COVER: posisi Tau di cover jangan selalu di kanan. Selang-seling antar video
+  (cover token listrik & rice cooker = Tau di kanan → cover video berikutnya Tau di KIRI, lalu kanan, dst.).
+  Tau di cover juga harus menghadap objek utama (pakai `face`, pose dicerminkan bila perlu).
 
 ## Ekspresi Tau harus presisi dengan isi kalimat
 Pilih pose per kalimat/frasa (bukan per adegan), dan ganti tepat di kata kuncinya. Panduan:
