@@ -13,6 +13,11 @@
 - Berlaku juga untuk GAMBAR COVER: posisi Tau di cover jangan selalu di kanan. Selang-seling antar video
   (cover token listrik & rice cooker = Tau di kanan → cover video berikutnya Tau di KIRI, lalu kanan, dst.).
   Tau di cover juga harus menghadap objek utama (pakai `face`, pose dicerminkan bila perlu).
+- Tau BOLEH tampil setengah badan (pinggang ke atas), tidak harus seluruh tubuh, supaya layar lebih fokus ke objek.
+  Caranya: turunkan posisi Tau sehingga kaki keluar dari bawah frame (mis. `pos` y negatif / kamera Tau lebih dekat),
+  dan atur skalanya supaya kepala & tangan tetap terlihat jelas.
+  Boleh dicampur per adegan: setengah badan saat objek butuh ruang besar (close-up), seluruh tubuh saat pembukaan/penutup.
+  Pastikan bagian yang terpotong rapi di tepi bawah, tidak tertutup caption secara janggal.
 
 ## Ekspresi Tau harus presisi dengan isi kalimat
 Pilih pose per kalimat/frasa (bukan per adegan), dan ganti tepat di kata kuncinya. Panduan:
