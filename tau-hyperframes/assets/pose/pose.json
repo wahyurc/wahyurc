@@ -1,0 +1,102 @@
+{
+ "netral": {
+  "w": 581,
+  "h": 1630,
+  "sumber": "besar"
+ },
+ "senyum": {
+  "w": 592,
+  "h": 1630,
+  "sumber": "besar"
+ },
+ "senang": {
+  "w": 618,
+  "h": 1628,
+  "sumber": "besar"
+ },
+ "tertawa": {
+  "w": 673,
+  "h": 1643,
+  "sumber": "besar"
+ },
+ "antusias": {
+  "w": 704,
+  "h": 1634,
+  "sumber": "besar"
+ },
+ "penasaran": {
+  "w": 569,
+  "h": 1619,
+  "sumber": "utama"
+ },
+ "berpikir": {
+  "w": 521,
+  "h": 1613,
+  "sumber": "utama"
+ },
+ "menganalisis": {
+  "w": 694,
+  "h": 1514,
+  "sumber": "utama"
+ },
+ "menemukan-ide": {
+  "w": 662,
+  "h": 1632,
+  "sumber": "utama"
+ },
+ "oh-begitu": {
+  "w": 770,
+  "h": 1610,
+  "sumber": "utama"
+ },
+ "terkejut": {
+  "w": 775,
+  "h": 1604,
+  "sumber": "utama"
+ },
+ "kagum": {
+  "w": 593,
+  "h": 1614,
+  "sumber": "utama"
+ },
+ "takjub": {
+  "w": 616,
+  "h": 1614,
+  "sumber": "utama"
+ },
+ "khawatir": {
+  "w": 559,
+  "h": 1602,
+  "sumber": "utama"
+ },
+ "takut": {
+  "w": 652,
+  "h": 1569,
+  "sumber": "utama"
+ },
+ "bingung": {
+  "w": 688,
+  "h": 1665,
+  "sumber": "utama"
+ },
+ "ragu": {
+  "w": 530,
+  "h": 1631,
+  "sumber": "utama"
+ },
+ "kecewa": {
+  "w": 576,
+  "h": 1623,
+  "sumber": "utama"
+ },
+ "frustrasi": {
+  "w": 704,
+  "h": 1694,
+  "sumber": "utama"
+ },
+ "lega": {
+  "w": 697,
+  "h": 1628,
+  "sumber": "utama"
+ }
+}
