@@ -14,14 +14,14 @@ const font = "Rubik";
 const TAU = (POSES as Record<string, { w: number; h: number; foot: number; fx: number }>).terkejut;
 
 export const Cover: React.FC = () => {
-  const H = 1060, s = H / TAU.foot, fx = 800, fy = 1540;
+  const H = 800, s = H / TAU.foot, fx = 805, fy = 1530;
   return (
     <AbsoluteFill style={{ background: C.bg }}>
-      <Stage width={1080} height={1920} cam={{ pos: [0.35, 1.45, 5.0], look: [0.35, 1.3, 0], fov: 40 }} bg="#e9edf2">
+      <Stage width={1080} height={1920} cam={{ pos: [0.3, 1.3, 7.4], look: [0.3, 1.25, 0], fov: 40 }} bg="#e9edf2">
         <Lights dir={[2.5, 6, 6]} />
         <Studio />
-        <Glow position={[-0.45, 1.25, -0.1]} color={C.teal} o={0.5} s={2.2} />
-        <PrepaidMeter position={[-0.45, 1.2, 0]} scale={1.05} lcd={["kWh", "+33.50"]} ledGreen={1} />
+        <Glow position={[-0.55, 1.05, -0.1]} color={C.teal} o={0.5} s={1.8} />
+        <PrepaidMeter position={[-0.55, 1.0, 0]} scale={0.95} lcd={["kWh", "45.90"]} ledGreen={1} />
       </Stage>
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(238,241,245,.98) 0%, rgba(238,241,245,.95) 34%, rgba(238,241,245,0) 41%)" }} />
       <AbsoluteFill style={{ background: "linear-gradient(0deg, rgba(238,241,245,.97) 0%, rgba(238,241,245,.9) 16%, rgba(238,241,245,0) 26%)" }} />
@@ -37,7 +37,7 @@ export const Cover: React.FC = () => {
         20 angka ini<br /><span style={{ color: C.red }}>bukan nomor acak</span>
       </div>
       {/* token */}
-      <div style={{ position: "absolute", left: 540, top: 628, transform: "translateX(-50%) rotate(-2deg)", padding: "14px 26px", borderRadius: 22, background: "#fff", border: `5px solid ${C.ink}`, boxShadow: "0 14px 30px rgba(20,30,50,.18)", fontFamily: font, fontWeight: 900, fontSize: 50, letterSpacing: 2, color: C.ink, whiteSpace: "nowrap" }}>
+      <div style={{ position: "absolute", left: 540, top: 610, transform: "translateX(-50%) rotate(-2deg)", padding: "14px 26px", borderRadius: 22, background: "#fff", border: `5px solid ${C.ink}`, boxShadow: "0 14px 30px rgba(20,30,50,.18)", fontFamily: font, fontWeight: 900, fontSize: 50, letterSpacing: 2, color: C.ink, whiteSpace: "nowrap" }}>
         4721 0398 5512 7740 2685
       </div>
 
