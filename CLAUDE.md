@@ -31,3 +31,7 @@ Pilih pose per kalimat/frasa (bukan per adegan), dan ganti tepat di kata kunciny
 - Bahaya, kesalahan, akibat buruk (ditolak, salah nomor, padam, korslet): `khawatir`, `takut`, `kecewa`, atau `frustrasi` — JANGAN `tertawa`/`senang`.
 - Masalah selesai / aman: `lega`. `tertawa` hanya untuk hal yang memang lucu.
 - `netral` hanya untuk jeda/transisi, bukan saat menjelaskan.
+
+## Naskah VO
+- Setiap membuat/mengubah naskah VO, SELALU tampilkan naskah lengkapnya di chat (dalam blok kode agar mudah disalin),
+  termasuk versi untuk TTS (`vo_google_ai_studio.txt`: instruksi gaya + teks), bukan hanya menyebut lokasi filenya.
