@@ -1,6 +1,6 @@
 # Storyboard: "Kenapa chat 'sudah dibaca tapi nggak dibalas' rasanya sakit banget?"
 
-VO ±105 detik (257 kata). Watermark `IG: @mau.tau.semua`.
+VO ±125 detik (±305 kata). Watermark `IG: @mau.tau.semua`.
 Cover: **Tau di KANAN**, menghadap kiri ke layar ponsel (giliran kanan; cover mi instan = kiri).
 Tau boleh setengah badan pada adegan yang objeknya butuh ruang.
 
@@ -14,10 +14,14 @@ Tau boleh setengah badan pada adegan yang objeknya butuh ruang.
 | 6 | Tips | 1: napas + ponsel diletakkan · 2: 3 balon alasan (sibuk / bingung / lupa) · 3: satu pesan jelas lalu ikon aktivitas lain | kanan, seluruh badan | tiap nomor `menemukan-ide`; alasan `oh-begitu`; "alihkan" `senyum` |
 | 7 | Simpul | alarm kuno (jam weker) di sebelah ponsel pintar | kiri, seluruh badan | `menemukan-ide` → "bukan lebay" `lega` → "alarm kuno" `senyum` |
 | 8 | CTA | dua balon: "langsung tanya" vs "pura-pura santai" | kanan, seluruh badan | `penasaran` → like/follow `antusias` → akhir `senang` |
+| 9 | Sumber | kartu daftar sumber (7 baris: penulis, tahun, topik) muncul satu per satu; ikon buku/jurnal | kiri, setengah badan | `senyum` → menyebut nama peneliti `menganalisis` → "bukan pengganti bantuan profesional" `lega`/`senyum` |
 
 Catatan fakta (jaga akurasi, jangan melebih-lebihkan):
 - Eisenberger dkk. (2003, Science): pengucilan sosial (Cyberball) mengaktifkan dorsal anterior cingulate dan insula anterior, area yang juga terlibat pada nyeri. Penelitian lanjutan menunjukkan pola aktivasinya tidak identik dengan nyeri fisik, makanya naskah menulis "tidak persis sama".
 - Stres sosial dan ancaman penolakan terkait peningkatan kortisol (Dickerson & Kemeny, 2004).
-- Ketidakpastian lebih menstres daripada kepastian buruk: de Berker dkk. (2016, Nature Communications), eksperimen kejutan listrik dengan peluang 50 %.
+- Stres subjektif dan fisiologis (pupil, konduktansi kulit) mengikuti tingkat ketidakpastian soal kejutan listrik: de Berker dkk. (2016, Nature Communications). Naskah memakai "makin tidak pasti, makin stres", bukan klaim "lebih buruk dari kepastian".
+- Dugaan evolusi (butuh dimiliki kelompok) ditulis "para peneliti menduga": Eisenberger & Lieberman (2004), Baumeister & Leary (1995).
+- Hadiah acak → sulit berhenti: Ferster & Skinner (1957). Kaitan dengan cek ponsel ditulis "mirip" (analogi), bukan temuan langsung.
+- Daftar lengkap & peta klaim: `sumber.md`.
 - Hadiah acak (variable reward) mendorong pengecekan berulang: konsep umum dari psikologi perilaku.
 - Beri disclaimer di caption: penjelasan umum, bukan diagnosis; bila perasaan sangat mengganggu, bicarakan dengan orang tepercaya atau profesional.
