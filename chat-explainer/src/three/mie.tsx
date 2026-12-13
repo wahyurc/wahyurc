@@ -407,3 +407,51 @@ export const Table: React.FC<P & { w?: number }> = ({ w = 4.2, ...p }) => (
     <RBox size={[w, 0.14, 1.9]} r={0.05} color="#c98e5b" rough={0.6} position={[0, -0.07, 0]} />
   </group>
 );
+
+
+/* ---------- realistic brain: FreeSurfer cortex mesh (dfsp-spirit/scimesh, MIT), decimated to ~54k triangles ---------- */
+import { continueRender, delayRender, staticFile } from "remotion";
+let _brain: THREE.BufferGeometry[] | null = null;
+const loadBrain = async () => {
+  if (_brain) return _brain;
+  const buf = await (await fetch(staticFile("brain.bin"))).arrayBuffer();
+  const dv = new DataView(buf);
+  let o = 4;
+  const n = dv.getUint32(0, true);
+  const geos: THREE.BufferGeometry[] = [];
+  for (let h = 0; h < n; h++) {
+    const nv = dv.getUint32(o, true), nf = dv.getUint32(o + 4, true); o += 8;
+    const pos = new Float32Array(buf.slice(o, o + nv * 12)); o += nv * 12;
+    o += nv; // per-vertex sulcal colour (unused)
+    const idx = new Uint32Array(buf.slice(o, o + nf * 12)); o += nf * 12;
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    g.setIndex(new THREE.BufferAttribute(idx, 1));
+    g.computeVertexNormals();
+    geos.push(g);
+  }
+  _brain = geos;
+  return geos;
+};
+const _h = delayRender("brain mesh");
+loadBrain().then(() => continueRender(_h)).catch((e) => { console.error("brain load failed", e); continueRender(_h); });
+export const RealBrain: React.FC<P & { glow?: number; hot?: number }> = ({ glow = 0, hot = 0, ...p }) => {
+  const geos = _brain;
+  if (!geos) return null;
+  return (
+    <group {...p}>
+      <group rotation={[-Math.PI / 2, 0, 0]}>
+        {geos.map((g, i) => (
+          <mesh key={i} geometry={g} castShadow>
+            <meshStandardMaterial color="#f0a3b8" roughness={0.55} emissive="#ff4a5a" emissiveIntensity={0.05 + 0.35 * glow} />
+          </mesh>
+        ))}
+      </group>
+      {/* pain hot-spot on the cortex surface */}
+      <mesh position={[-0.2, 0.08, -0.12]} scale={1 + 0.15 * hot}>
+        <sphereGeometry args={[0.07, 24, 16]} />
+        <meshStandardMaterial color="#ff4030" emissive="#ff2010" emissiveIntensity={0.1 + 2 * hot} transparent opacity={0.15 + 0.8 * hot} depthWrite={false} />
+      </mesh>
+    </group>
+  );
+};

@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill } from "remotion";
 import { Stage } from "../three/Stage";
 import { Lights } from "../three/parts";
-import { Brain, Clock, Floor, Person, Puff, Wall, V3 } from "../three/mie";
+import { RealBrain, Clock, Floor, Person, Puff, Wall, V3 } from "../three/mie";
 import { Bubble, Phone, Ref, Typing } from "../chatui";
 import { C, SCENES, cue, eIn, eSoft, lerp, on, pop } from "../lib";
 import { HeaderFade, Halftone, Title } from "../fx";
@@ -95,14 +95,16 @@ export const Hook: React.FC<{ t: number }> = ({ t }) => {
 /* ===================== 2 · OTAK — Tau right, half body; brain left ===================== */
 export const Otak: React.FC<{ t: number }> = ({ t }) => {
   const t0 = SCENES.otak[0], tEks = k("eksperimen", 19), tKuc = k("dikucilkan"), tArea = k("area"), tNyeri = k("nyeri", 26), tRasa = k("rasanya"), tPersis = k("persis"), tSerius = k("serius");
-  const c = cam(t, [[t0, V(6.8, 0.9, 1, 0, 0.2, 235)]]);
+  const c = cam(t, [[t0, V(6.8, 0.9, 1, -0.14, 0.2, 235)]]);
   const glow = lerp(t, [tArea, tNyeri + 0.4], [0, 1]) * (1 - 0.35 * on(t, tRasa, 0.6)) + 0.1 * on(t, tSerius, 0.5);
   const brain = project(c, [0, 0.9, 0]);
+  const hs = project(c, [-0.35, 1.15, 0.2]);
+  const hp = vis(t, tArea, tRasa - 0.1, 0.3) * (0.7 + 0.3 * Math.sin(t * 8));
   return (
     <AbsoluteFill>
       <Stage cam={c} bg={BG}>
         <Lights dir={[3, 7, 6]} /><Floor color="#dccabb" />
-        <group position={[0, 0.9, 0]} rotation={[0.1, 0.4, 0]} scale={0.85}><Brain glow={Math.min(1, glow)} core="#ff5a4a" coreE="#ff2a1a" /></group>
+        <group position={[0, 1.0, 0]} rotation={[0.05, -0.5, 0]} scale={1.55}><RealBrain glow={Math.min(1, glow)} hot={Math.min(1, glow)} /></group>
         <mesh position={[0, -0.04, 0]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.9, 40]} /><meshStandardMaterial color="#d9c4b0" /></mesh>
       </Stage>
       <HeaderFade />
@@ -111,7 +113,8 @@ export const Otak: React.FC<{ t: number }> = ({ t }) => {
         <div style={{ opacity: vis(t, tEks - 0.2, tArea - 0.2, 0.25) }}><Chip t={t} at={tEks - 0.2} bg={C.coldD} size={32}>🎮 permainan sederhana</Chip></div>
         <div style={{ opacity: vis(t, tKuc - 0.1, tArea - 0.2, 0.25) }}><Chip t={t} at={tKuc - 0.1} bg={C.red} size={32}>🚫 dikucilkan</Chip></div>
       </Row>
-      <Callout t={t} at={tArea} out={tRasa - 0.1} cam={c} anchor={[0.0, 0.92, 0.7]} to={[610, 560]} side="r" color={C.red}>area nyeri aktif</Callout>
+      <div style={{ position: "absolute", left: hs[0] - 110, top: hs[1] - 110, width: 220, height: 220, borderRadius: 110, background: "radial-gradient(circle, rgba(255,40,20,.75) 0%, rgba(255,60,30,.35) 45%, rgba(255,60,30,0) 70%)", opacity: hp }} />
+      <Callout t={t} at={tArea} out={tRasa - 0.1} cam={c} anchor={[-0.35, 1.15, 0.2]} to={[610, 560]} side="r" color={C.red}>area nyeri aktif</Callout>
       <Em t={t} at={tNyeri} out={tRasa - 0.2} x={brain[0]} y={1090} size={120} bob={6}>💢</Em>
       <Row x={20} y={1120} w={620} gap={10}>
         <div style={{ opacity: vis(t, tPersis - 0.3, tSerius - 0.2, 0.25) }}><Chip t={t} at={tPersis - 0.3} bg="#8a7a6d" size={30}>≠ persis sama dgn luka fisik</Chip></div>
