@@ -1,6 +1,6 @@
 # Storyboard: "Kenapa chat 'sudah dibaca tapi nggak dibalas' rasanya sakit banget?"
 
-VO ±118 detik (±295 kata). Watermark `IG: @mau.tau.semua`.
+VO ±105 detik (257 kata). Watermark `IG: @mau.tau.semua`.
 Cover: **Tau di KANAN**, menghadap kiri ke layar ponsel (giliran kanan; cover mi instan = kiri).
 Tau boleh setengah badan pada adegan yang objeknya butuh ruang.
 
