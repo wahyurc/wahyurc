@@ -8,8 +8,8 @@ Section by section:
 - "Lalu muncul jebakannya": knowing, a little teasing.
 - Tips: caring and practical, clear numbering ("Satu... Dua... Tiga...").
 - "Jadi, rasa sakitnya bukan karena kamu lebay": slower, warm "aha" conclusion.
-- CTA: playful, rising intonation on "tim pura-pura santai?", upbeat ending.
 - "Oh iya, cerita ini bersumber...": friendly, slightly quicker "by the way" tone, sincere and caring on "bukan pengganti bantuan profesional".
+- CTA: playful, rising intonation on "tim pura-pura santai?", upbeat ending.
 
 === TEXT ===
 Kamu kirim chat. <short pause> Muncul tulisan "dibaca". Lalu... <short pause> sepi. Satu jam, dua jam. Dadamu mulai sesak, perutmu mulas. Apa kamu lebay? Ternyata tidak. Ada tiga alasan ilmiahnya.
@@ -26,6 +26,6 @@ Kamu kirim chat. <short pause> Muncul tulisan "dibaca". Lalu... <short pause> se
 
 <short pause> Jadi, rasa sakitnya bukan karena kamu lebay. Itu alarm kuno di otakmu, yang berbunyi di zaman ponsel pintar.
 
-<breath> Kamu tim langsung tanya, atau tim pura-pura santai? Tulis di komentar. Like dan follow, biar kita bahas kimia di balik perasaan lainnya.
-
 <breath> Oh iya, cerita ini bersumber dari penelitian para ilmuwan. Ada Eisenberger dan Woo soal nyeri sosial, Dickerson soal kortisol, de Berker soal ketidakpastian, serta Baumeister dan Skinner. Daftar lengkapnya ada di layar. Dan ingat, ini penjelasan umum, bukan pengganti bantuan profesional.
+
+<breath> Kamu tim langsung tanya, atau tim pura-pura santai? Tulis di komentar. Like dan follow, biar kita bahas kimia di balik perasaan lainnya.
