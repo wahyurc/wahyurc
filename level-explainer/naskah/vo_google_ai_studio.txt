@@ -1,0 +1,34 @@
+=== STYLE INSTRUCTIONS ===
+Speak Indonesian as a warm, friendly, thoughtful science-and-psychology explainer talking to a close friend on TikTok. Calm, gentle and relaxed, medium pace (not rushed), crisp consonants. Read ONLY the provided text, do not add or repeat any sentence.
+Section by section:
+- Opening: intriguing, slightly mysterious, then reassuring on "Bukan karena kurang pintar".
+- Each "Level ..." line: clear, calm teaching tone, with a short pause after the level name.
+- Level 3: slightly heavy and a bit worried, then a knowing tone on "Jebakannya".
+- Level 4: soft, curious, almost whispered on the question, then warm on "kamu yang mendengarnya".
+- Level 6 and 7: slower, gentle, awe and calm.
+- "Tapi ini bukan tangga...": warm "aha" conclusion, playful on "selamat datang di level empat".
+- "Oh iya, ini sumbernya...": friendly, slightly quicker "by the way" tone, sincere on "bukan teori ilmiah baku".
+- CTA: playful, rising intonation on "level berapa?", upbeat ending.
+
+=== TEXT ===
+Ada tujuh level kesadaran, dan kebanyakan orang berhenti di level tiga tanpa sadar. Bukan karena kurang pintar, tapi karena dari dalam, level tiga terasa seperti puncak. Ini kerangka populer untuk berkaca, bukan teori baku. Yuk, naik satu per satu.
+
+<breath> Level satu, <short pause> autopilot. Bangun tidur, jempol langsung scroll. Otak hemat energi, jadi apa yang diulang diserahkan ke kebiasaan. Menurut riset Wendy Wood, sekitar empat puluh persen aktivitas harianmu adalah kebiasaan.
+
+<breath> Level dua, <short pause> identitas pinjaman. Pendapatmu mirip teman, tujuanmu mirip orang tua. Di eksperimen Asch, sekitar tiga dari empat orang pernah ikut jawaban salah kelompok, padahal jawabannya jelas. Pertanyaannya: apa kata orang?
+
+<breath> Level tiga, <short pause> terjebak pikiran. Suara di kepala tak pernah diam: membandingkan diri, mencemaskan besok. Kamu merasa kamu adalah pikiranmu. Studi Harvard menemukan, pikiran melayang hampir separuh waktu, dan itu membuat kita kurang bahagia. Jebakannya: level ini terasa pintar dan produktif.
+
+<breath> Level empat, <short pause> sang pengamat. Tanyakan: kalau aku mendengar suara ini, siapa yang mendengarkan? Kamu bukan suara itu, kamu yang mendengarnya. Riset UCLA menemukan, sekadar menamai perasaan, seperti "aku cemas", bisa meredakan alarm di otak.
+
+<breath> Level lima, <short pause> memilih respons. Ada jeda antara kejadian dan reaksi, gagasan yang sering dikaitkan dengan Viktor Frankl. Dikritik bos, kamu tetap merasa sakit, tapi bertanya: apa yang berguna sekarang?
+
+<breath> Level enam, <short pause> keterhubungan. Tembok antara kamu dan dunia menipis. Kamu sadar pengemudi di sebelahmu juga punya dunia batin yang ramai. Mirip kondisi flow menurut Csikszentmihalyi, atau astronaut yang melihat Bumi dan merasa semuanya terhubung.
+
+<breath> Level tujuh, <short pause> kesadaran murni. Pikiran datang dan pergi, perasaan datang dan pergi, tapi yang menyaksikannya tetap sama. Kebanyakan orang hanya merasakannya sekilas: menatap senja, atau berdiri di halte saat hujan.
+
+<breath> Tapi ini bukan tangga yang dipanjat sekali lalu menetap. Level enam saat fajar, level satu lagi saat siang, scroll tanpa sadar. Tujuannya bukan di puncak, tapi menyadari kamu di mana. Kalau terpikir "aku pasti level lima", itu suara level tiga. Dan kalau kamu menyadarinya, selamat datang di level empat.
+
+<breath> Oh iya, ini sumbernya: Wood, Asch, Killingsworth dan Gilbert, Lieberman, serta Csikszentmihalyi. Daftar lengkapnya ada di layar. Ingat, tujuh level ini bukan teori ilmiah baku.
+
+<breath> Kamu paling sering di level berapa? Tulis di komentar. Like dan follow, biar kita jelajahi sisi lain pikiran manusia.
