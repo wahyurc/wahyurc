@@ -3,6 +3,7 @@ import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame } from "remo
 import { loadFonts } from "./fonts";
 import { FPS, SCENES, TOTAL } from "./lib";
 import { Captions, Grain, SceneFade, Vignette, Watermark } from "./fx";
+import { LightLeak } from "./cine";
 import { Cta, Hook, L1, L2, L3, L4, L5, L6, L7, Simpul, Sumber } from "./scenes/scenes";
 
 loadFonts();
@@ -12,7 +13,10 @@ const Scene: React.FC<{ a: number; b: number; Comp: React.FC<{ t: number }> }> =
   const t = (useCurrentFrame() + Math.round(a * FPS)) / FPS;
   return (
     <SceneFade t={t} a={a} b={b}>
-      <Comp t={t} />
+      <div style={{ position: "absolute", inset: 0, transformOrigin: "50% 42%", transform: `scale(${1 + 0.035 * Math.max(0, Math.min(1, (t - a) / Math.max(1, b - a)))})` }}>
+        <Comp t={t} />
+      </div>
+      <LightLeak t={t} a={a} />
     </SceneFade>
   );
 };

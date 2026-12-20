@@ -10,12 +10,16 @@ export const slabTop = (i: number) => i * SLAB_H + 0.3;
 const mute = (c: string, k: number) => "#" + new THREE.Color(c).lerp(new THREE.Color("#d8cdc3"), k).getHexString();
 
 /** 7-storey tower. active: fractional level 1..7 (the glowing one); figures: how many small people stand on slab `at` */
-export const Tower: React.FC<{ position?: V3; scale?: number; active?: number; mutedK?: number; crowd?: { at: number; n: number }; t?: number }> = ({ position = [0, 0, 0], scale = 1, active = 0, mutedK = 0.55, crowd, t = 0 }) => (
+export const Tower: React.FC<{ position?: V3; scale?: number; active?: number; mutedK?: number; crowd?: { at: number; n: number }; t?: number; build?: number }> = ({ position = [0, 0, 0], scale = 1, active = 0, mutedK = 0.55, crowd, t = 0, build = 99 }) => (
   <group position={position} scale={scale}>
     {LEVEL_COLORS.map((c, i) => {
       const on = Math.max(0, 1 - Math.abs(active - (i + 1)));
+      const bp = Math.max(0, Math.min(1, (build - i * 0.14) / 0.5)); // slabs rise one after another
+      const ease = 1 - Math.pow(1 - bp, 3);
       return (
-        <RBox key={i} size={[1.7, 0.3, 1.1]} r={0.06} color={mute(c, mutedK * (1 - on))} emissive={on > 0.5 ? c : undefined} position={[0, i * SLAB_H + 0.15, 0]} rough={0.55} />
+        <group key={i} scale={0.001 + 0.999 * (bp > 0 ? 1 : 0)} visible={bp > 0}>
+          <RBox size={[1.7, 0.3, 1.1]} r={0.06} color={mute(c, mutedK * (1 - on))} emissive={on > 0.5 ? c : undefined} position={[(1 - ease) * (i % 2 ? 2.2 : -2.2), i * SLAB_H + 0.15 + (1 - ease) * 1.4, 0]} rough={0.55} />
+        </group>
       );
     })}
     {/* flag on top */}

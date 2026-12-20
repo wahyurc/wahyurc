@@ -1,12 +1,13 @@
 import React from "react";
 import { C, lerp, on, pop } from "./lib";
 import { vis } from "./ui";
+import { Cine } from "./cine";
 
 /** flat phone mock-up. x,y = top-left; screen content goes in children (positioned relative to the screen). */
 export const Phone: React.FC<{ t: number; at?: number; out?: number; x: number; y: number; w?: number; h?: number; name?: string; dim?: number; children?: React.ReactNode; tilt?: number }> = ({ t, at = 0, out = 1e9, x, y, w = 480, h = 700, name = "Dia 💬", dim = 0, children, tilt = 0 }) => {
-  const k = vis(t, at, out, 0.35);
   return (
-    <div style={{ position: "absolute", left: x, top: y, width: w, height: h, opacity: k, transform: `translateY(${(1 - k) * 40}px) scale(${0.94 + 0.06 * k}) rotate(${tilt}deg)`, borderRadius: 64, background: "#2a2320", padding: 14, boxShadow: "0 30px 50px rgba(80,40,10,.28)" }}>
+    <Cine t={t} at={at} out={out} r={64} dur={0.9} base={`rotate(${tilt}deg)`} style={{ position: "absolute", left: x, top: y, width: w, height: h }}>
+    <div style={{ width: "100%", height: "100%", borderRadius: 64, background: "#2a2320", padding: 14, boxShadow: "0 30px 50px rgba(80,40,10,.28)", boxSizing: "border-box" }}>
       <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: 52, overflow: "hidden", background: "#f4ede6" }}>
         <div style={{ height: 96, background: "#fff", display: "flex", alignItems: "center", gap: 14, padding: "20px 24px 0", borderBottom: "2px solid #eadfd5", fontFamily: "Rubik", fontWeight: 800, fontSize: 30, color: C.ink }}>
           <div style={{ width: 46, height: 46, borderRadius: 23, background: "#f3b27a" }} />{name}
@@ -15,6 +16,7 @@ export const Phone: React.FC<{ t: number; at?: number; out?: number; x: number; 
         <div style={{ position: "absolute", inset: 0, background: "#1f1a17", opacity: dim }} />
       </div>
     </div>
+    </Cine>
   );
 };
 

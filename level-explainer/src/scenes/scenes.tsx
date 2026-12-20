@@ -4,8 +4,10 @@ import { Stage } from "../three/Stage";
 import { Lights } from "../three/parts";
 import { RealBrain, Floor, V3 } from "../three/mie";
 import { Tower } from "../three/tower";
+import { Cine } from "../cine";
 import { Phone, Ref } from "../chatui";
-import { C, SCENES, cue, eIn, eSoft, lerp, on, pop } from "../lib";
+import { C, SCENES, cue, eIn, eSoft, lerp, on, pop, eOut, eBack } from "../lib";
+const eOut3 = eOut, eBack3 = eBack;
 import { HeaderFade, Halftone, Title } from "../fx";
 import { Big, Callout, Pill, Steps, camPath, project, vis } from "../ui";
 import { TauSprite, TauPose } from "../tauSprite";
@@ -40,10 +42,10 @@ const k = (w: string, after = 0, d = 0.1): number => cue(w, after) - d;
 
 /** emoji chip that pops at `at` */
 const Chip: React.FC<{ t: number; at: number; out?: number; bg: string; color?: string; size?: number; children: React.ReactNode }> = ({ t, at, out = 1e9, bg, color = "#fff", size = 38, children }) => (
-  <div style={{ opacity: vis(t, at, out, 0.25), transform: `scale(${pop(t, at)})` }}><Pill bg={bg} color={color} size={size}>{children}</Pill></div>
+  <Cine t={t} at={at} out={out} r={999} style={{ display: "inline-block" }}><Pill bg={bg} color={color} size={size}>{children}</Pill></Cine>
 );
 const Em: React.FC<{ t: number; at: number; out?: number; x: number; y: number; size?: number; children: React.ReactNode; bob?: number }> = ({ t, at, out = 1e9, x, y, size = 120, children, bob = 0 }) => (
-  <div style={{ position: "absolute", left: x, top: y + Math.sin(t * 3) * bob, transform: `translate(-50%,-50%) scale(${pop(t, at)})`, opacity: vis(t, at, out, 0.25), fontSize: size, lineHeight: 1 }}>{children}</div>
+  <Cine t={t} at={at} out={out} r={size / 2} base="translate(-50%,-50%)" glow="255,210,90" style={{ position: "absolute", left: x, top: y + Math.sin(t * 3) * bob, fontSize: size, lineHeight: 1 }}>{children}</Cine>
 );
 
 
@@ -55,25 +57,28 @@ const Row: React.FC<{ x: number; y: number; w: number; gap?: number; dir?: "row"
 const Slot: React.FC<{ y: number; children: React.ReactNode }> = ({ y, children }) => (
   <div style={{ position: "absolute", left: 30, right: 30, top: y, display: "flex", justifyContent: "center" }}>{children}</div>
 );
-const Card: React.FC<{ t: number; at: number; out?: number; x: number; y: number; w: number; h?: number; bg?: string; children?: React.ReactNode; border?: string }> = ({ t, at, out = 1e9, x, y, w, h, bg = "rgba(255,250,244,.96)", border, children }) => {
-  const kk = vis(t, at, out, 0.35);
-  return <div style={{ position: "absolute", left: x, top: y, width: w, height: h, opacity: kk, transform: `translateY(${(1 - kk) * 30}px) scale(${0.96 + 0.04 * kk})`, borderRadius: 30, background: bg, boxShadow: "0 16px 34px rgba(80,40,10,.2)", overflow: "hidden", border, fontFamily: "Rubik" }}>{children}</div>;
-};
+const Card: React.FC<{ t: number; at: number; out?: number; x: number; y: number; w: number; h?: number; bg?: string; children?: React.ReactNode; border?: string }> = ({ t, at, out = 1e9, x, y, w, h, bg = "rgba(255,250,244,.96)", border, children }) => (
+  <Cine t={t} at={at} out={out} r={30} style={{ position: "absolute", left: x, top: y, width: w, height: h }}>
+    <div style={{ width: "100%", height: h ? "100%" : undefined, borderRadius: 30, background: bg, boxShadow: "0 16px 34px rgba(80,40,10,.2)", overflow: "hidden", border, fontFamily: "Rubik" }}>{children}</div>
+  </Cine>
+);
 /** labelled progress bar */
 const Meter: React.FC<{ t: number; at: number; out?: number; x: number; y: number; w: number; v: number; color: string; label: React.ReactNode; big: string }> = ({ t, at, out = 1e9, x, y, w, v, color, label, big }) => (
-  <div style={{ position: "absolute", left: x, top: y, width: w, opacity: vis(t, at, out, 0.3), fontFamily: "Rubik" }}>
+  <Cine t={t} at={at} out={out} r={18} style={{ position: "absolute", left: x, top: y, width: w, fontFamily: "Rubik" }}>
     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", fontWeight: 900, color: C.ink }}>
       <span style={{ fontSize: 28 }}>{label}</span><span style={{ fontSize: 50, color }}>{big}</span>
     </div>
     <div style={{ marginTop: 6, height: 30, borderRadius: 15, background: "#efe2d6", overflow: "hidden" }}><div style={{ width: `${v * 100}%`, height: "100%", background: color, borderRadius: 15 }} /></div>
-  </div>
+  </Cine>
 );
 const LV = ["#d9784a", "#e8a13a", "#f2c94c", "#7fc47f", "#4fb0c6", "#6a7fd6", "#a06ad6"];
 const LevelTag: React.FC<{ t: number; at: number; n: number; text: string; y?: number }> = ({ t, at, n, text, y = 440 }) => (
-  <div style={{ position: "absolute", left: 0, right: 0, top: y, display: "flex", justifyContent: "center", opacity: on(t, at, 0.3), transform: `scale(${pop(t, at)})` }}>
-    <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "8px 26px 8px 10px", borderRadius: 999, background: C.ink, fontFamily: "Rubik", fontWeight: 900, fontSize: 38, color: "#fff" }}>
-      <span style={{ width: 56, height: 56, borderRadius: 28, background: LV[n - 1], display: "flex", alignItems: "center", justifyContent: "center", fontSize: 34 }}>{n}</span>{text}
-    </div>
+  <div style={{ position: "absolute", left: 0, right: 0, top: y, display: "flex", justifyContent: "center" }}>
+    <Cine t={t} at={at} r={999} dur={0.85} glow="255,150,60" style={{ display: "inline-block" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "8px 26px 8px 10px", borderRadius: 999, background: C.ink, fontFamily: "Rubik", fontWeight: 900, fontSize: 38, color: "#fff" }}>
+        <span style={{ width: 56, height: 56, borderRadius: 28, background: LV[n - 1], display: "flex", alignItems: "center", justifyContent: "center", fontSize: 34 }}>{n}</span>{text}
+      </div>
+    </Cine>
   </div>
 );
 const Sky: React.FC<{ t: number; at: number; out?: number; x: number; y: number; w: number; h: number; top: string; bot: string; children?: React.ReactNode }> = ({ t, at, out, x, y, w, h, top, bot, children }) => (
@@ -81,17 +86,17 @@ const Sky: React.FC<{ t: number; at: number; out?: number; x: number; y: number;
 );
 /** HTML labels pinned to the 3D tower: level numbers, the crowd on one level, and the marker (🧒) on the active level */
 const TOWER_S = 0.82;
-const TowerLabels: React.FC<{ t: number; c: { pos: V3; look: V3; fov: number }; active?: number; crowd?: { at: number; n: number } }> = ({ t, c, active = 0, crowd }) => {
+const TowerLabels: React.FC<{ t: number; c: { pos: V3; look: V3; fov: number }; active?: number; crowd?: { at: number; n: number }; build?: number; tCrowd?: number }> = ({ t, c, active = 0, crowd, build = -9, tCrowd = -9 }) => {
   const at = (lvl: number, x: number): [number, number] => project(c, [x * TOWER_S, ((lvl - 1) * 0.36 + 0.15) * TOWER_S, 0.56 * TOWER_S]);
   return (
     <>
       {LV.map((col, i) => {
         const [x, y] = at(i + 1, -0.72);
-        return <div key={i} style={{ position: "absolute", left: x - 22, top: y - 22, width: 44, height: 44, borderRadius: 22, background: col, border: "3px solid #fff", color: "#fff", fontFamily: "Rubik", fontWeight: 900, fontSize: 26, display: "flex", alignItems: "center", justifyContent: "center" }}>{i + 1}</div>;
+        return <div key={i} style={{ position: "absolute", left: x - 22, top: y - 22, width: 44, height: 44, borderRadius: 22, background: col, border: "3px solid #fff", color: "#fff", fontFamily: "Rubik", fontWeight: 900, fontSize: 26, display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${pop(t, build + i * 0.14, 0.35)})`, opacity: on(t, build + i * 0.14, 0.15) }}>{i + 1}</div>;
       })}
       {crowd && Array.from({ length: crowd.n }).map((_, j) => {
         const [x, y] = at(crowd.at, -0.4 + j * 0.28);
-        return <div key={j} style={{ position: "absolute", left: x - 26, top: y - 52 + Math.abs(Math.sin(t * 3 + j * 1.7)) * -6, fontSize: 52, lineHeight: 1 }}>🧍</div>;
+        return <div key={j} style={{ position: "absolute", left: x - 26, top: y - 52 + Math.abs(Math.sin(t * 3 + j * 1.7)) * -6, fontSize: 52, lineHeight: 1, transform: `scale(${pop(t, tCrowd + j * 0.12, 0.35)})` }}>🧍</div>;
       })}
       {active > 0 && (() => {
         const lo = Math.floor(active), f = active - lo;
@@ -113,9 +118,9 @@ export const Hook: React.FC<{ t: number }> = ({ t }) => {
     <AbsoluteFill>
       <Stage cam={c} bg={BG}>
         <Lights dir={[3, 7, 6]} /><Floor color="#dccabb" />
-        <Tower t={t} scale={0.82} active={act} mutedK={lerp(t, [tTujuh, tTujuh + 1], [0.7, 0.45])} />
+        <Tower t={t} scale={0.82} active={act} build={t - 0.3} mutedK={lerp(t, [tTujuh, tTujuh + 1], [0.7, 0.45])} />
       </Stage>
-      <TowerLabels t={t} c={c} crowd={on(t, tTiga, 0.5) > 0.5 ? { at: 3, n: 5 } : undefined} />
+      <TowerLabels t={t} c={c} build={0.45} tCrowd={tTiga} crowd={t > tTiga ? { at: 3, n: 5 } : undefined} />
       <HeaderFade />
       <Title t={t} at={0.15} chip="KESADARAN" title="7 level kesadaran" accent="7 level" y={170} />
       <>
@@ -206,7 +211,7 @@ export const L3: React.FC<{ t: number }> = ({ t }) => {
     <AbsoluteFill>
       <Stage cam={c} bg={BG}>
         <Lights dir={[3, 7, 6]} /><Floor color="#dccabb" />
-        <group position={[0, 1.0, 0]} rotation={[0.05, -0.5, 0]} scale={1.55}><RealBrain glow={lerp(t, [tSuara, tPikir], [0.1, 0.8])} hot={0} /></group>
+        <group position={[0, 1.0, 0]} rotation={[0.05, -0.5 - (1 - eOut3(on(t, t0 + 0.3, 1.1))) * 1.6, 0]} scale={1.55 * (0.2 + 0.8 * eBack3(on(t, t0 + 0.3, 1.1)))}><RealBrain glow={lerp(t, [tSuara, tPikir], [0.1, 0.8])} hot={0} /></group>
         <mesh position={[0, -0.04, 0]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.9, 40]} /><meshStandardMaterial color="#d9c4b0" /></mesh>
       </Stage>
       <HeaderFade />

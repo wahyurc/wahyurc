@@ -77,17 +77,30 @@ export const Label: React.FC<{ t: number; at: number; x: number; y: number; text
 const KEY = /^(level|kesadaran|autopilot|pikiran|kebiasaan|pengamat|respons|jeda|puncak|tujuh|tiga|empat|sumber|like|follow|komentar|flow|identitas|kebahagiaan|bahagia|murni|teori)/i;
 export const Captions: React.FC<{ fromFrame?: number }> = ({ fromFrame = 0 }) => {
   const t = (useCurrentFrame() + fromFrame) / FPS;
-  const cap = (CAPS as { s: number; e: number; t: string }[]).find((c) => t >= c.s - 0.05 && t <= c.e + 0.05);
+  type Cp = { s: number; e: number; t: string; w?: [string, number, number][] };
+  const cap = (CAPS as Cp[]).find((c) => t >= c.s - 0.05 && t <= c.e + 0.05);
   if (!cap) return null;
   const k = lerp(t, [cap.s - 0.05, cap.s + 0.15], [0, 1], eOut);
+  const lines = cap.t.split("\n").map((l) => l.split(" "));
+  const flat = lines.flat();
+  // per-word times from the aligned voice (fallback: spread evenly)
+  const wt: [number, number][] = flat.map((_, i) => (cap.w && cap.w.length === flat.length ? [cap.w[i][1], cap.w[i][2]] : [cap.s + ((cap.e - cap.s) * i) / flat.length, cap.s + ((cap.e - cap.s) * (i + 1)) / flat.length]));
+  let idx = 0;
   return (
-    <div style={{ position: "absolute", left: 110, right: 110, top: 1390, display: "flex", justifyContent: "center" }}>
-      <div style={{ padding: "16px 28px", borderRadius: 22, background: "rgba(31,26,23,.82)", color: "#fff", fontFamily: "Rubik", fontWeight: 700, fontSize: 44, lineHeight: 1.22, textAlign: "center", whiteSpace: "pre-line", transform: `translateY(${(1 - k) * 14}px)`, opacity: k, boxShadow: "0 12px 30px rgba(0,0,0,.18)" }}>
-        {cap.t.split("\n").map((line, li) => (
+    <div style={{ position: "absolute", left: 90, right: 90, top: 1390, display: "flex", justifyContent: "center" }}>
+      <div style={{ padding: "14px 22px", borderRadius: 24, background: "rgba(31,26,23,.84)", color: "#fff", fontFamily: "Rubik", fontWeight: 700, fontSize: 44, lineHeight: 1.3, textAlign: "center", transform: `translateY(${(1 - k) * 14}px)`, opacity: k, boxShadow: "0 12px 30px rgba(0,0,0,.18)" }}>
+        {lines.map((line, li) => (
           <div key={li}>
-            {line.split(" ").map((w, i) => (
-              <span key={i} style={{ color: KEY.test(w) ? C.orangeL : undefined }}>{w} </span>
-            ))}
+            {line.map((w, i) => {
+              const [ws, we] = wt[idx++];
+              const next = idx < wt.length ? wt[idx][0] : we + 0.3;
+              const spoken = t >= ws - 0.02;
+              const act = t >= ws - 0.02 && t < Math.max(we + 0.06, Math.min(next, we + 0.35));
+              const pk = lerp(t, [ws - 0.04, ws + 0.12], [0, 1], eOut);
+              return (
+                <span key={i} style={{ display: "inline-block", margin: "0 2px", padding: "0 8px", borderRadius: 14, color: act ? C.ink : spoken ? (KEY.test(w) ? C.orangeL : "#fff") : "rgba(255,255,255,.5)", background: act ? C.orangeL : "transparent", boxShadow: act ? "0 4px 14px rgba(255,140,50,.55)" : undefined, transform: act ? `translateY(${-4 * pk}px) scale(${1 + 0.1 * pk})` : undefined }}>{w}</span>
+              );
+            })}
           </div>
         ))}
       </div>

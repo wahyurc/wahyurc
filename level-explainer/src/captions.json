@@ -2,286 +2,2200 @@
 {
 "s": 1.0,
 "e": 2.64,
-"t": "Ada tujuh level kesadaran,"
+"t": "Ada tujuh level kesadaran,",
+"w": [
+[
+"Ada",
+1.0,
+1.24
+],
+[
+"tujuh",
+1.24,
+1.66
+],
+[
+"level",
+1.66,
+1.84
+],
+[
+"kesadaran,",
+1.84,
+2.42
+]
+]
 },
 {
 "s": 2.68,
 "e": 5.4799999999999995,
-"t": "dan kebanyakan orang berhenti\ndi level tiga tanpa sadar."
+"t": "dan kebanyakan orang berhenti\ndi level tiga tanpa sadar.",
+"w": [
+[
+"dan",
+2.68,
+2.98
+],
+[
+"kebanyakan",
+2.98,
+3.34
+],
+[
+"orang",
+3.34,
+3.62
+],
+[
+"berhenti",
+3.62,
+4.04
+],
+[
+"di",
+4.04,
+4.18
+],
+[
+"level",
+4.18,
+4.36
+],
+[
+"tiga",
+4.36,
+4.68
+],
+[
+"tanpa",
+4.68,
+4.96
+],
+[
+"sadar.",
+4.96,
+5.34
+]
+]
 },
 {
 "s": 5.52,
 "e": 8.38,
-"t": "Bukan karena kurang pintar,\ntapi karena dari dalam,"
+"t": "Bukan karena kurang pintar,\ntapi karena dari dalam,",
+"w": [
+[
+"Bukan",
+5.52,
+6.0
+],
+[
+"karena",
+6.0,
+6.2
+],
+[
+"kurang",
+6.2,
+6.44
+],
+[
+"pintar,",
+6.44,
+6.92
+],
+[
+"tapi",
+7.12,
+7.34
+],
+[
+"karena",
+7.34,
+7.54
+],
+[
+"dari",
+7.54,
+7.76
+],
+[
+"dalam,",
+7.76,
+8.08
+]
+]
 },
 {
 "s": 8.46,
 "e": 10.120000000000001,
-"t": "level tiga terasa\nseperti puncak."
+"t": "level tiga terasa\nseperti puncak.",
+"w": [
+[
+"level",
+8.46,
+8.66
+],
+[
+"tiga",
+8.66,
+8.9
+],
+[
+"terasa",
+8.9,
+9.2
+],
+[
+"seperti",
+9.2,
+9.42
+],
+[
+"puncak.",
+9.42,
+9.82
+]
+]
 },
 {
 "s": 10.52,
 "e": 13.96,
-"t": "Ini kerangka populer untuk\nberkaca, bukan teori baku. Yuk,"
+"t": "Ini kerangka populer untuk\nberkaca, bukan teori baku. Yuk,",
+"w": [
+[
+"Ini",
+10.52,
+10.72
+],
+[
+"kerangka",
+10.72,
+11.08
+],
+[
+"populer",
+11.08,
+11.46
+],
+[
+"untuk",
+11.46,
+11.64
+],
+[
+"berkaca,",
+11.64,
+12.08
+],
+[
+"bukan",
+12.4,
+12.62
+],
+[
+"teori",
+12.62,
+12.88
+],
+[
+"baku.",
+12.88,
+13.2
+],
+[
+"Yuk,",
+13.54,
+13.66
+]
+]
 },
 {
 "s": 14.08,
 "e": 15.100000000000001,
-"t": "naik satu per satu."
+"t": "naik satu per satu.",
+"w": [
+[
+"naik",
+14.08,
+14.2
+],
+[
+"satu",
+14.2,
+14.4
+],
+[
+"per",
+14.4,
+14.54
+],
+[
+"satu.",
+14.54,
+14.8
+]
+]
 },
 {
 "s": 15.94,
 "e": 18.76,
-"t": "Level satu, autopilot.\nBangun tidur,"
+"t": "Level satu, autopilot.\nBangun tidur,",
+"w": [
+[
+"Level",
+15.94,
+16.06
+],
+[
+"satu,",
+16.06,
+16.4
+],
+[
+"autopilot.",
+16.92,
+17.54
+],
+[
+"Bangun",
+18.12,
+18.42
+],
+[
+"tidur,",
+18.42,
+18.8
+]
+]
 },
 {
 "s": 18.8,
 "e": 21.42,
-"t": "jempol langsung scroll.\nOtak hemat energi,"
+"t": "jempol langsung scroll.\nOtak hemat energi,",
+"w": [
+[
+"jempol",
+18.8,
+19.14
+],
+[
+"langsung",
+19.14,
+19.44
+],
+[
+"scroll.",
+19.44,
+19.76
+],
+[
+"Otak",
+20.18,
+20.48
+],
+[
+"hemat",
+20.48,
+20.76
+],
+[
+"energi,",
+20.76,
+21.12
+]
+]
 },
 {
 "s": 21.52,
 "e": 23.82,
-"t": "jadi apa yang diulang\ndiserahkan ke kebiasaan."
+"t": "jadi apa yang diulang\ndiserahkan ke kebiasaan.",
+"w": [
+[
+"jadi",
+21.52,
+21.72
+],
+[
+"apa",
+21.72,
+21.88
+],
+[
+"yang",
+21.88,
+22.02
+],
+[
+"diulang",
+22.02,
+22.4
+],
+[
+"diserahkan",
+22.4,
+22.92
+],
+[
+"ke",
+22.92,
+23.22
+],
+[
+"kebiasaan.",
+23.22,
+23.52
+]
+]
 },
 {
 "s": 24.1,
 "e": 25.64,
-"t": "Menurut riset Wendy Wood,"
+"t": "Menurut riset Wendy Wood,",
+"w": [
+[
+"Menurut",
+24.1,
+24.48
+],
+[
+"riset",
+24.48,
+24.78
+],
+[
+"Wendy",
+24.78,
+25.08
+],
+[
+"Wood,",
+25.08,
+25.38
+]
+]
 },
 {
 "s": 25.68,
 "e": 28.52,
-"t": "sekitar empat puluh persen\naktivitas harianmu adalah kebiasaan."
+"t": "sekitar empat puluh persen\naktivitas harianmu adalah kebiasaan.",
+"w": [
+[
+"sekitar",
+25.68,
+25.9
+],
+[
+"empat",
+25.9,
+26.14
+],
+[
+"puluh",
+26.14,
+26.38
+],
+[
+"persen",
+26.38,
+26.84
+],
+[
+"aktivitas",
+26.84,
+27.24
+],
+[
+"harianmu",
+27.24,
+27.8
+],
+[
+"adalah",
+27.8,
+28.0
+],
+[
+"kebiasaan.",
+28.0,
+28.56
+]
+]
 },
 {
 "s": 28.56,
 "e": 33.519999999999996,
-"t": "Level dua, identitas pinjaman.\nPendapatmu mirip teman,"
+"t": "Level dua, identitas pinjaman.\nPendapatmu mirip teman,",
+"w": [
+[
+"Level",
+28.56,
+29.8
+],
+[
+"dua,",
+29.8,
+30.12
+],
+[
+"identitas",
+30.6,
+31.2
+],
+[
+"pinjaman.",
+31.2,
+31.62
+],
+[
+"Pendapatmu",
+32.12,
+32.68
+],
+[
+"mirip",
+32.68,
+32.9
+],
+[
+"teman,",
+32.9,
+33.22
+]
+]
 },
 {
 "s": 33.64,
 "e": 36.879999999999995,
-"t": "tujuanmu mirip orang\ntua. Di eksperimen Asch,"
+"t": "tujuanmu mirip orang\ntua. Di eksperimen Asch,",
+"w": [
+[
+"tujuanmu",
+33.64,
+34.12
+],
+[
+"mirip",
+34.12,
+34.42
+],
+[
+"orang",
+34.42,
+34.56
+],
+[
+"tua.",
+34.56,
+34.84
+],
+[
+"Di",
+35.58,
+35.74
+],
+[
+"eksperimen",
+35.74,
+36.14
+],
+[
+"Asch,",
+36.14,
+36.58
+]
+]
 },
 {
 "s": 36.94,
 "e": 39.28,
-"t": "sekitar tiga dari empat orang\npernah ikut jawaban salah"
+"t": "sekitar tiga dari empat orang\npernah ikut jawaban salah",
+"w": [
+[
+"sekitar",
+36.94,
+37.16
+],
+[
+"tiga",
+37.16,
+37.54
+],
+[
+"dari",
+37.54,
+37.8
+],
+[
+"empat",
+37.8,
+38.0
+],
+[
+"orang",
+38.0,
+38.36
+],
+[
+"pernah",
+38.36,
+38.62
+],
+[
+"ikut",
+38.62,
+38.84
+],
+[
+"jawaban",
+38.84,
+39.16
+],
+[
+"salah",
+39.16,
+39.32
+]
+]
 },
 {
 "s": 39.32,
 "e": 42.76,
-"t": "kelompok, padahal jawabannya\njelas. Pertanyaannya:"
+"t": "kelompok, padahal jawabannya\njelas. Pertanyaannya:",
+"w": [
+[
+"kelompok,",
+39.32,
+39.76
+],
+[
+"padahal",
+40.04,
+40.5
+],
+[
+"jawabannya",
+40.5,
+40.9
+],
+[
+"jelas.",
+40.9,
+41.18
+],
+[
+"Pertanyaannya:",
+41.78,
+42.46
+]
+]
 },
 {
 "s": 42.84,
 "e": 43.82,
-"t": "apa kata orang?"
+"t": "apa kata orang?",
+"w": [
+[
+"apa",
+42.84,
+42.98
+],
+[
+"kata",
+42.98,
+43.2
+],
+[
+"orang?",
+43.2,
+43.52
+]
+]
 },
 {
 "s": 44.7,
 "e": 46.86,
-"t": "Level tiga, terjebak pikiran."
+"t": "Level tiga, terjebak pikiran.",
+"w": [
+[
+"Level",
+44.7,
+44.92
+],
+[
+"tiga,",
+44.92,
+45.24
+],
+[
+"terjebak",
+45.84,
+46.16
+],
+[
+"pikiran.",
+46.16,
+46.56
+]
+]
 },
 {
 "s": 47.22,
 "e": 50.06,
-"t": "Suara di kepala tak pernah\ndiam: membandingkan diri,"
+"t": "Suara di kepala tak pernah\ndiam: membandingkan diri,",
+"w": [
+[
+"Suara",
+47.22,
+47.52
+],
+[
+"di",
+47.52,
+47.64
+],
+[
+"kepala",
+47.64,
+47.94
+],
+[
+"tak",
+47.94,
+48.08
+],
+[
+"pernah",
+48.08,
+48.32
+],
+[
+"diam:",
+48.32,
+48.58
+],
+[
+"membandingkan",
+49.04,
+49.54
+],
+[
+"diri,",
+49.54,
+49.96
+]
+]
 },
 {
 "s": 50.1,
 "e": 53.3,
-"t": "mencemaskan besok. Kamu\nmerasa kamu adalah pikiranmu."
+"t": "mencemaskan besok. Kamu\nmerasa kamu adalah pikiranmu.",
+"w": [
+[
+"mencemaskan",
+50.1,
+50.56
+],
+[
+"besok.",
+50.56,
+50.94
+],
+[
+"Kamu",
+51.4,
+51.66
+],
+[
+"merasa",
+51.66,
+51.94
+],
+[
+"kamu",
+51.94,
+52.24
+],
+[
+"adalah",
+52.24,
+52.46
+],
+[
+"pikiranmu.",
+52.46,
+53.0
+]
+]
 },
 {
 "s": 53.52,
 "e": 54.72,
-"t": "Studi Harvard menemukan,"
+"t": "Studi Harvard menemukan,",
+"w": [
+[
+"Studi",
+53.52,
+53.96
+],
+[
+"Harvard",
+53.96,
+54.22
+],
+[
+"menemukan,",
+54.22,
+54.76
+]
+]
 },
 {
 "s": 54.76,
 "e": 56.62,
-"t": "pikiran melayang\nhampir separuh waktu,"
+"t": "pikiran melayang\nhampir separuh waktu,",
+"w": [
+[
+"pikiran",
+54.76,
+55.46
+],
+[
+"melayang",
+55.46,
+55.82
+],
+[
+"hampir",
+55.82,
+56.1
+],
+[
+"separuh",
+56.1,
+56.4
+],
+[
+"waktu,",
+56.4,
+56.66
+]
+]
 },
 {
 "s": 56.66,
 "e": 59.92,
-"t": "dan itu membuat kita\nkurang bahagia. Jebakannya:"
+"t": "dan itu membuat kita\nkurang bahagia. Jebakannya:",
+"w": [
+[
+"dan",
+56.66,
+57.24
+],
+[
+"itu",
+57.24,
+57.44
+],
+[
+"membuat",
+57.44,
+57.68
+],
+[
+"kita",
+57.68,
+57.88
+],
+[
+"kurang",
+57.88,
+58.12
+],
+[
+"bahagia.",
+58.12,
+58.52
+],
+[
+"Jebakannya:",
+59.04,
+59.64
+]
+]
 },
 {
 "s": 59.96,
 "e": 62.08,
-"t": "level ini terasa\npintar dan produktif."
+"t": "level ini terasa\npintar dan produktif.",
+"w": [
+[
+"level",
+59.96,
+60.14
+],
+[
+"ini",
+60.14,
+60.38
+],
+[
+"terasa",
+60.38,
+60.66
+],
+[
+"pintar",
+60.66,
+61.1
+],
+[
+"dan",
+61.1,
+61.22
+],
+[
+"produktif.",
+61.22,
+61.78
+]
+]
 },
 {
 "s": 62.7,
 "e": 65.58,
-"t": "Level empat, sang\npengamat. Tanyakan:"
+"t": "Level empat, sang\npengamat. Tanyakan:",
+"w": [
+[
+"Level",
+62.7,
+62.86
+],
+[
+"empat,",
+62.86,
+63.22
+],
+[
+"sang",
+63.58,
+63.88
+],
+[
+"pengamat.",
+63.88,
+64.34
+],
+[
+"Tanyakan:",
+64.9,
+65.28
+]
+]
 },
 {
 "s": 65.84,
 "e": 68.82,
-"t": "kalau aku mendengar suara\nini, siapa yang mendengarkan?"
+"t": "kalau aku mendengar suara\nini, siapa yang mendengarkan?",
+"w": [
+[
+"kalau",
+65.84,
+66.06
+],
+[
+"aku",
+66.06,
+66.24
+],
+[
+"mendengar",
+66.24,
+66.64
+],
+[
+"suara",
+66.64,
+66.92
+],
+[
+"ini,",
+66.92,
+67.24
+],
+[
+"siapa",
+67.24,
+67.98
+],
+[
+"yang",
+67.98,
+68.08
+],
+[
+"mendengarkan?",
+68.08,
+68.52
+]
+]
 },
 {
 "s": 69.16,
 "e": 71.98,
-"t": "Kamu bukan suara itu,\nkamu yang mendengarnya."
+"t": "Kamu bukan suara itu,\nkamu yang mendengarnya.",
+"w": [
+[
+"Kamu",
+69.16,
+69.66
+],
+[
+"bukan",
+69.66,
+69.8
+],
+[
+"suara",
+69.8,
+70.08
+],
+[
+"itu,",
+70.08,
+70.36
+],
+[
+"kamu",
+70.74,
+70.96
+],
+[
+"yang",
+70.96,
+71.1
+],
+[
+"mendengarnya.",
+71.1,
+71.68
+]
+]
 },
 {
 "s": 72.26,
 "e": 75.36,
-"t": "Riset UCLA menemukan,\nsekadar menamai perasaan,"
+"t": "Riset UCLA menemukan,\nsekadar menamai perasaan,",
+"w": [
+[
+"Riset",
+72.26,
+72.7
+],
+[
+"UCLA",
+72.7,
+73.06
+],
+[
+"menemukan,",
+73.06,
+73.54
+],
+[
+"sekadar",
+73.54,
+74.28
+],
+[
+"menamai",
+74.28,
+74.64
+],
+[
+"perasaan,",
+74.64,
+75.22
+]
+]
 },
 {
 "s": 75.4,
 "e": 78.52,
-"t": "seperti \"aku cemas\", bisa\nmeredakan alarm di otak."
+"t": "seperti \"aku cemas\", bisa\nmeredakan alarm di otak.",
+"w": [
+[
+"seperti",
+75.4,
+75.62
+],
+[
+"\"aku",
+75.62,
+76.14
+],
+[
+"cemas\",",
+76.14,
+76.48
+],
+[
+"bisa",
+76.86,
+77.08
+],
+[
+"meredakan",
+77.08,
+77.46
+],
+[
+"alarm",
+77.46,
+77.84
+],
+[
+"di",
+77.84,
+78.0
+],
+[
+"otak.",
+78.0,
+78.22
+]
+]
 },
 {
 "s": 79.02,
 "e": 80.88,
-"t": "Level lima, memilih respons."
+"t": "Level lima, memilih respons.",
+"w": [
+[
+"Level",
+79.02,
+79.24
+],
+[
+"lima,",
+79.24,
+79.6
+],
+[
+"memilih",
+80.02,
+80.32
+],
+[
+"respons.",
+80.32,
+80.58
+]
+]
 },
 {
 "s": 81.34,
 "e": 83.42,
-"t": "Ada jeda antara\nkejadian dan reaksi,"
+"t": "Ada jeda antara\nkejadian dan reaksi,",
+"w": [
+[
+"Ada",
+81.34,
+81.62
+],
+[
+"jeda",
+81.62,
+81.88
+],
+[
+"antara",
+81.88,
+82.16
+],
+[
+"kejadian",
+82.16,
+82.56
+],
+[
+"dan",
+82.56,
+82.76
+],
+[
+"reaksi,",
+82.76,
+83.12
+]
+]
 },
 {
 "s": 83.62,
 "e": 85.73299999999999,
-"t": "gagasan yang sering dikaitkan\ndengan Viktor Frankl."
+"t": "gagasan yang sering dikaitkan\ndengan Viktor Frankl.",
+"w": [
+[
+"gagasan",
+83.62,
+83.86
+],
+[
+"yang",
+83.86,
+84.02
+],
+[
+"sering",
+84.02,
+84.22
+],
+[
+"dikaitkan",
+84.22,
+84.74
+],
+[
+"dengan",
+84.74,
+84.9
+],
+[
+"Viktor",
+84.9,
+85.2
+],
+[
+"Frankl.",
+85.2,
+85.773
+]
+]
 },
 {
 "s": 85.773,
 "e": 89.44,
-"t": "Dikritik bos, kamu tetap\nmerasa sakit, tapi bertanya:"
+"t": "Dikritik bos, kamu tetap\nmerasa sakit, tapi bertanya:",
+"w": [
+[
+"Dikritik",
+85.773,
+86.347
+],
+[
+"bos,",
+86.347,
+86.92
+],
+[
+"kamu",
+87.24,
+87.38
+],
+[
+"tetap",
+87.38,
+87.62
+],
+[
+"merasa",
+87.62,
+87.84
+],
+[
+"sakit,",
+87.84,
+88.28
+],
+[
+"tapi",
+88.54,
+88.8
+],
+[
+"bertanya:",
+88.8,
+89.14
+]
+]
 },
 {
 "s": 89.66,
 "e": 90.88,
-"t": "apa yang berguna sekarang?"
+"t": "apa yang berguna sekarang?",
+"w": [
+[
+"apa",
+89.66,
+89.86
+],
+[
+"yang",
+89.86,
+90.02
+],
+[
+"berguna",
+90.02,
+90.28
+],
+[
+"sekarang?",
+90.28,
+90.58
+]
+]
 },
 {
 "s": 91.72,
 "e": 93.0,
-"t": "Level enam, keterhubungan."
+"t": "Level enam, keterhubungan.",
+"w": [
+[
+"Level",
+91.72,
+91.72
+],
+[
+"enam,",
+91.72,
+91.96
+],
+[
+"keterhubungan.",
+92.4,
+93.04
+]
+]
 },
 {
 "s": 93.04,
 "e": 95.78,
-"t": "Tembok antara kamu\ndan dunia menipis."
+"t": "Tembok antara kamu\ndan dunia menipis.",
+"w": [
+[
+"Tembok",
+93.04,
+94.0
+],
+[
+"antara",
+94.0,
+94.32
+],
+[
+"kamu",
+94.32,
+94.58
+],
+[
+"dan",
+94.58,
+94.76
+],
+[
+"dunia",
+94.76,
+95.02
+],
+[
+"menipis.",
+95.02,
+95.48
+]
+]
 },
 {
 "s": 95.86,
 "e": 98.32,
-"t": "Kamu sadar pengemudi di\nsebelahmu juga punya dunia batin"
+"t": "Kamu sadar pengemudi di\nsebelahmu juga punya dunia batin",
+"w": [
+[
+"Kamu",
+95.86,
+96.24
+],
+[
+"sadar",
+96.24,
+96.52
+],
+[
+"pengemudi",
+96.52,
+96.88
+],
+[
+"di",
+96.88,
+97.04
+],
+[
+"sebelahmu",
+97.04,
+97.44
+],
+[
+"juga",
+97.44,
+97.6
+],
+[
+"punya",
+97.6,
+97.84
+],
+[
+"dunia",
+97.84,
+98.1
+],
+[
+"batin",
+98.1,
+98.36
+]
+]
 },
 {
 "s": 98.36,
 "e": 101.32,
-"t": "yang ramai. Mirip kondisi\nflow menurut Csikszentmihalyi,"
+"t": "yang ramai. Mirip kondisi\nflow menurut Csikszentmihalyi,",
+"w": [
+[
+"yang",
+98.36,
+98.46
+],
+[
+"ramai.",
+98.46,
+98.8
+],
+[
+"Mirip",
+99.2,
+99.54
+],
+[
+"kondisi",
+99.54,
+99.8
+],
+[
+"flow",
+99.8,
+100.1
+],
+[
+"menurut",
+100.1,
+100.4
+],
+[
+"Csikszentmihalyi,",
+100.4,
+101.12
+]
+]
 },
 {
 "s": 101.36,
 "e": 104.72,
-"t": "atau astronaut yang melihat Bumi\ndan merasa semuanya terhubung."
+"t": "atau astronaut yang melihat Bumi\ndan merasa semuanya terhubung.",
+"w": [
+[
+"atau",
+101.36,
+101.72
+],
+[
+"astronaut",
+101.72,
+102.18
+],
+[
+"yang",
+102.18,
+102.28
+],
+[
+"melihat",
+102.28,
+102.54
+],
+[
+"Bumi",
+102.54,
+102.96
+],
+[
+"dan",
+102.96,
+103.22
+],
+[
+"merasa",
+103.22,
+103.56
+],
+[
+"semuanya",
+103.56,
+103.96
+],
+[
+"terhubung.",
+103.96,
+104.42
+]
+]
 },
 {
 "s": 105.08,
 "e": 109.78,
-"t": "Level tujuh, kesadaran murni.\nPikiran datang dan pergi,"
+"t": "Level tujuh, kesadaran murni.\nPikiran datang dan pergi,",
+"w": [
+[
+"Level",
+105.08,
+105.6
+],
+[
+"tujuh,",
+105.6,
+105.9
+],
+[
+"kesadaran",
+106.58,
+107.16
+],
+[
+"murni.",
+107.16,
+107.52
+],
+[
+"Pikiran",
+108.22,
+108.7
+],
+[
+"datang",
+108.7,
+109.02
+],
+[
+"dan",
+109.02,
+109.14
+],
+[
+"pergi,",
+109.14,
+109.48
+]
+]
 },
 {
 "s": 109.9,
 "e": 111.53999999999999,
-"t": "perasaan datang dan pergi,"
+"t": "perasaan datang dan pergi,",
+"w": [
+[
+"perasaan",
+109.9,
+110.46
+],
+[
+"datang",
+110.46,
+110.78
+],
+[
+"dan",
+110.78,
+110.92
+],
+[
+"pergi,",
+110.92,
+111.24
+]
+]
 },
 {
 "s": 111.58,
 "e": 113.36,
-"t": "tapi yang menyaksikannya\ntetap sama."
+"t": "tapi yang menyaksikannya\ntetap sama.",
+"w": [
+[
+"tapi",
+111.58,
+111.82
+],
+[
+"yang",
+111.82,
+111.96
+],
+[
+"menyaksikannya",
+111.96,
+112.7
+],
+[
+"tetap",
+112.98,
+113.18
+],
+[
+"sama.",
+113.18,
+113.4
+]
+]
 },
 {
 "s": 113.4,
 "e": 116.22,
-"t": "Kebanyakan orang hanya\nmerasakannya sekilas:"
+"t": "Kebanyakan orang hanya\nmerasakannya sekilas:",
+"w": [
+[
+"Kebanyakan",
+113.4,
+114.56
+],
+[
+"orang",
+114.56,
+114.8
+],
+[
+"hanya",
+114.8,
+115.08
+],
+[
+"merasakannya",
+115.08,
+115.58
+],
+[
+"sekilas:",
+115.58,
+116.1
+]
+]
 },
 {
 "s": 116.26,
 "e": 120.3,
-"t": "menatap senja, atau berdiri\ndi halte saat hujan."
+"t": "menatap senja, atau berdiri\ndi halte saat hujan.",
+"w": [
+[
+"menatap",
+116.26,
+116.92
+],
+[
+"senja,",
+116.92,
+117.48
+],
+[
+"atau",
+117.48,
+118.1
+],
+[
+"berdiri",
+118.1,
+118.74
+],
+[
+"di",
+118.74,
+119.0
+],
+[
+"halte",
+119.0,
+119.38
+],
+[
+"saat",
+119.38,
+119.62
+],
+[
+"hujan.",
+119.62,
+120.0
+]
+]
 },
 {
 "s": 120.62,
 "e": 124.44,
-"t": "Tapi ini bukan tangga yang\ndipanjat sekali lalu menetap."
+"t": "Tapi ini bukan tangga yang\ndipanjat sekali lalu menetap.",
+"w": [
+[
+"Tapi",
+120.62,
+121.08
+],
+[
+"ini",
+121.08,
+121.64
+],
+[
+"bukan",
+121.64,
+121.86
+],
+[
+"tangga",
+121.86,
+122.34
+],
+[
+"yang",
+122.34,
+122.54
+],
+[
+"dipanjat",
+122.54,
+123.02
+],
+[
+"sekali",
+123.02,
+123.32
+],
+[
+"lalu",
+123.32,
+123.66
+],
+[
+"menetap.",
+123.66,
+124.14
+]
+]
 },
 {
 "s": 124.64,
 "e": 127.72,
-"t": "Level enam saat fajar,\nlevel satu lagi saat siang,"
+"t": "Level enam saat fajar,\nlevel satu lagi saat siang,",
+"w": [
+[
+"Level",
+124.64,
+124.92
+],
+[
+"enam",
+124.92,
+125.18
+],
+[
+"saat",
+125.18,
+125.38
+],
+[
+"fajar,",
+125.38,
+125.9
+],
+[
+"level",
+126.2,
+126.4
+],
+[
+"satu",
+126.4,
+126.66
+],
+[
+"lagi",
+126.66,
+127.02
+],
+[
+"saat",
+127.02,
+127.22
+],
+[
+"siang,",
+127.22,
+127.58
+]
+]
 },
 {
 "s": 127.76,
 "e": 130.6,
-"t": "scroll tanpa sadar.\nTujuannya bukan di puncak,"
+"t": "scroll tanpa sadar.\nTujuannya bukan di puncak,",
+"w": [
+[
+"scroll",
+127.76,
+128.1
+],
+[
+"tanpa",
+128.1,
+128.4
+],
+[
+"sadar.",
+128.4,
+128.74
+],
+[
+"Tujuannya",
+129.26,
+129.66
+],
+[
+"bukan",
+129.66,
+129.84
+],
+[
+"di",
+129.84,
+130.08
+],
+[
+"puncak,",
+130.08,
+130.32
+]
+]
 },
 {
 "s": 130.64,
 "e": 132.68,
-"t": "tapi menyadari kamu di mana."
+"t": "tapi menyadari kamu di mana.",
+"w": [
+[
+"tapi",
+130.64,
+130.92
+],
+[
+"menyadari",
+130.92,
+131.5
+],
+[
+"kamu",
+131.5,
+131.92
+],
+[
+"di",
+131.92,
+132.15
+],
+[
+"mana.",
+132.15,
+132.38
+]
+]
 },
 {
 "s": 132.98,
 "e": 135.48000000000002,
-"t": "Kalau terpikir \"aku\npasti level lima\","
+"t": "Kalau terpikir \"aku\npasti level lima\",",
+"w": [
+[
+"Kalau",
+132.98,
+133.38
+],
+[
+"terpikir",
+133.38,
+133.76
+],
+[
+"\"aku",
+134.1,
+134.3
+],
+[
+"pasti",
+134.3,
+134.66
+],
+[
+"level",
+134.66,
+134.9
+],
+[
+"lima\",",
+134.9,
+135.18
+]
+]
 },
 {
 "s": 135.56,
 "e": 138.68,
-"t": "itu suara level tiga. Dan\nkalau kamu menyadarinya,"
+"t": "itu suara level tiga. Dan\nkalau kamu menyadarinya,",
+"w": [
+[
+"itu",
+135.56,
+135.76
+],
+[
+"suara",
+135.76,
+136.18
+],
+[
+"level",
+136.18,
+136.4
+],
+[
+"tiga.",
+136.4,
+136.68
+],
+[
+"Dan",
+137.12,
+137.36
+],
+[
+"kalau",
+137.36,
+137.56
+],
+[
+"kamu",
+137.56,
+137.78
+],
+[
+"menyadarinya,",
+137.78,
+138.38
+]
+]
 },
 {
 "s": 138.78,
 "e": 140.26000000000002,
-"t": "selamat datang di level empat."
+"t": "selamat datang di level empat.",
+"w": [
+[
+"selamat",
+138.78,
+139.14
+],
+[
+"datang",
+139.14,
+139.6
+],
+[
+"di",
+139.6,
+139.76
+],
+[
+"level",
+139.76,
+140.02
+],
+[
+"empat.",
+140.02,
+140.3
+]
+]
 },
 {
 "s": 140.3,
 "e": 144.28,
-"t": "Oh iya, ini\nsumbernya: Wood, Asch,"
+"t": "Oh iya, ini\nsumbernya: Wood, Asch,",
+"w": [
+[
+"Oh",
+140.3,
+141.32
+],
+[
+"iya,",
+141.32,
+141.54
+],
+[
+"ini",
+141.76,
+141.88
+],
+[
+"sumbernya:",
+141.88,
+142.32
+],
+[
+"Wood,",
+142.82,
+143.12
+],
+[
+"Asch,",
+143.6,
+144.32
+]
+]
 },
 {
 "s": 144.32,
 "e": 146.8,
-"t": "Killingsworth dan\nGilbert, Lieberman,"
+"t": "Killingsworth dan\nGilbert, Lieberman,",
+"w": [
+[
+"Killingsworth",
+144.32,
+145.04
+],
+[
+"dan",
+145.04,
+145.2
+],
+[
+"Gilbert,",
+145.2,
+145.48
+],
+[
+"Lieberman,",
+145.98,
+146.5
+]
+]
 },
 {
 "s": 146.86,
 "e": 150.20000000000002,
-"t": "serta Csikszentmihalyi. Daftar\nlengkapnya ada di layar."
+"t": "serta Csikszentmihalyi. Daftar\nlengkapnya ada di layar.",
+"w": [
+[
+"serta",
+146.86,
+147.14
+],
+[
+"Csikszentmihalyi.",
+147.14,
+147.86
+],
+[
+"Daftar",
+148.2,
+148.8
+],
+[
+"lengkapnya",
+148.8,
+149.24
+],
+[
+"ada",
+149.24,
+149.42
+],
+[
+"di",
+149.42,
+149.56
+],
+[
+"layar.",
+149.56,
+149.9
+]
+]
 },
 {
 "s": 150.36,
 "e": 153.66000000000003,
-"t": "Ingat, tujuh level ini\nbukan teori ilmiah baku."
+"t": "Ingat, tujuh level ini\nbukan teori ilmiah baku.",
+"w": [
+[
+"Ingat,",
+150.36,
+150.68
+],
+[
+"tujuh",
+151.12,
+151.38
+],
+[
+"level",
+151.38,
+151.58
+],
+[
+"ini",
+151.58,
+151.86
+],
+[
+"bukan",
+151.86,
+152.24
+],
+[
+"teori",
+152.24,
+152.66
+],
+[
+"ilmiah",
+152.66,
+153.0
+],
+[
+"baku.",
+153.0,
+153.36
+]
+]
 },
 {
 "s": 153.96,
 "e": 156.72,
-"t": "Kamu paling sering di level\nberapa? Tulis di komentar."
+"t": "Kamu paling sering di level\nberapa? Tulis di komentar.",
+"w": [
+[
+"Kamu",
+153.96,
+154.3
+],
+[
+"paling",
+154.3,
+154.46
+],
+[
+"sering",
+154.46,
+154.7
+],
+[
+"di",
+154.7,
+154.8
+],
+[
+"level",
+154.8,
+154.98
+],
+[
+"berapa?",
+154.98,
+155.24
+],
+[
+"Tulis",
+155.76,
+156.04
+],
+[
+"di",
+156.04,
+156.14
+],
+[
+"komentar.",
+156.14,
+156.42
+]
+]
 },
 {
 "s": 156.88,
 "e": 157.78,
-"t": "Like dan follow,"
+"t": "Like dan follow,",
+"w": [
+[
+"Like",
+156.88,
+157.08
+],
+[
+"dan",
+157.08,
+157.24
+],
+[
+"follow,",
+157.24,
+157.48
+]
+]
 },
 {
 "s": 157.98,
 "e": 160.9,
-"t": "biar kita jelajahi sisi\nlain pikiran manusia."
+"t": "biar kita jelajahi sisi\nlain pikiran manusia.",
+"w": [
+[
+"biar",
+157.98,
+158.18
+],
+[
+"kita",
+158.18,
+158.4
+],
+[
+"jelajahi",
+158.4,
+159.0
+],
+[
+"sisi",
+159.0,
+159.32
+],
+[
+"lain",
+159.32,
+159.6
+],
+[
+"pikiran",
+159.6,
+159.98
+],
+[
+"manusia.",
+159.98,
+160.4
+]
+]
 }
 ]

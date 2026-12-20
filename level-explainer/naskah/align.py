@@ -39,7 +39,7 @@ for pi, p in enumerate(paras):
         global wi
         if not cur: return
         txt = " ".join(cur); n = len(toks(txt))
-        caps.append([out[wi]["s"], out[wi + n - 1]["e"], txt]); wi += n
+        caps.append([out[wi]["s"], out[wi + n - 1]["e"], txt, [[out[j]["w"], out[j]["s"], out[j]["e"]] for j in range(wi, wi + n)]]); wi += n
     LIM = MAXC * 2 - 6
     pieces = []
     for part in parts:  # split long clauses into word groups that fit two lines
@@ -56,7 +56,7 @@ for pi, p in enumerate(paras):
 merged = []
 for c in caps:
     if merged and len(c[2].split()) <= 2 and len(merged[-1][2] + " " + c[2]) <= 64:
-        merged[-1] = [merged[-1][0], c[1], merged[-1][2] + " " + c[2]]
+        merged[-1] = [merged[-1][0], c[1], merged[-1][2] + " " + c[2], merged[-1][3] + c[3]]
     else:
         merged.append(c)
 caps = merged
@@ -68,6 +68,6 @@ for i in range(len(caps) - 1):
     caps[i][1] = min(max(caps[i][1] + 0.3, caps[i][0] + 0.7), caps[i + 1][0] - 0.04)
 caps[-1][1] += 0.5
 ts = lambda t: "%02d:%02d:%02d,%03d" % (t // 3600, t % 3600 // 60, int(t % 60), round((t % 1) * 1000) % 1000)
-open("naskah/narasi.srt", "w").write("\n".join(f"{k+1}\n{ts(s)} --> {ts(e)}\n{wrap(t)}\n" for k, (s, e, t) in enumerate(caps)))
-json.dump([{"s": s, "e": e, "t": wrap(t)} for s, e, t in caps], open("src/captions.json", "w"), ensure_ascii=False, indent=0)
+open("naskah/narasi.srt", "w").write("\n".join(f"{k+1}\n{ts(s)} --> {ts(e)}\n{wrap(t)}\n" for k, (s, e, t, _w) in enumerate(caps)))
+json.dump([{"s": s, "e": e, "t": wrap(t), "w": w} for s, e, t, w in caps], open("src/captions.json", "w"), ensure_ascii=False, indent=0)
 print("captions", len(caps), "last", caps[-1][1])

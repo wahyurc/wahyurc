@@ -23,6 +23,13 @@
 - Tau TENANG: tanpa getar, napas, pantulan, atau miring mengikuti suara. Hanya mulut yang bergerak saat bicara (`tauSprite.tsx` versi `level-explainer`).
 - Tau JANGAN terlalu besar supaya fokus penonton ke objek: seluruh badan `scale≈0.62`, setengah badan `scale≈0.8` dengan `pos y≈-0.3`; cover `scale≈0.68`.
 
+## Caption & efek objek (berlaku mulai video "7 level kesadaran")
+- Caption KARAOKE: kata yang sedang diucapkan disorot (latar oranye, sedikit membesar) mengikuti suara; kata yang sudah diucap putih, yang belum redup.
+  Data waktu per kata ada di `captions.json` (`w`), dibuat oleh `naskah/align.py`; komponen `Captions` di `src/fx.tsx`.
+- Objek penting (chip, emoji, kartu, meter, ponsel, label level) muncul dengan efek sinematik `Cine` (`src/cine.tsx`):
+  fokus blur→tajam, overshoot, kilau cahaya, sapuan cahaya, percikan bintang. Antar adegan: light-leak hangat + push-in pelan.
+  Menara 3D naik lantai demi lantai; otak berputar masuk.
+
 ## Ekspresi Tau harus presisi dengan isi kalimat
 Pilih pose per kalimat/frasa (bukan per adegan), dan ganti tepat di kata kuncinya. Panduan:
 - Mengenalkan/menyapa, menutup: `senyum`, `senang`; ajakan/CTA semangat: `antusias`.
