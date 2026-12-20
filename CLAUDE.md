@@ -19,6 +19,10 @@
   Boleh dicampur per adegan: setengah badan saat objek butuh ruang besar (close-up), seluruh tubuh saat pembukaan/penutup.
   Pastikan bagian yang terpotong rapi di tepi bawah, tidak tertutup caption secara janggal.
 
+## Gerak & ukuran Tau (berlaku mulai video "7 level kesadaran")
+- Tau TENANG: tanpa getar, napas, pantulan, atau miring mengikuti suara. Hanya mulut yang bergerak saat bicara (`tauSprite.tsx` versi `level-explainer`).
+- Tau JANGAN terlalu besar supaya fokus penonton ke objek: seluruh badan `scale≈0.62`, setengah badan `scale≈0.8` dengan `pos y≈-0.3`; cover `scale≈0.68`.
+
 ## Ekspresi Tau harus presisi dengan isi kalimat
 Pilih pose per kalimat/frasa (bukan per adegan), dan ganti tepat di kata kuncinya. Panduan:
 - Mengenalkan/menyapa, menutup: `senyum`, `senang`; ajakan/CTA semangat: `antusias`.

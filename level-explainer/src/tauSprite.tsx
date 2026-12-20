@@ -85,11 +85,12 @@ export const TauSprite: React.FC<{ t: number; keys: Key[]; cam: Cam; pos: V3; sc
   const since = t - cur[0];
   const fade = prev ? clamp(since / 0.2, 0, 1) : 1;
 
-  const br = 0.5 - 0.5 * Math.cos((2 * Math.PI * t) / 3);
-  const talk = voEnv(t);
-  const sy = 1 + 0.012 * br + 0.006 * talk;
-  const sx = 1 + 0.005 * br;
-  const lift = -H * 0.008 * br;
+  // tenang: tanpa napas/getar/pantulan; hanya mulut yang bergerak saat bicara
+  const br = 0;
+  const talk = 0;
+  const sy = 1;
+  const sx = 1;
+  const lift = 0;
 
   const mo = mouthAt(t);
   const layer = (key: Key, op: number, sc: number) => {
@@ -123,8 +124,8 @@ export const TauSprite: React.FC<{ t: number; keys: Key[]; cam: Cam; pos: V3; sc
           background: "radial-gradient(ellipse 50% 50% at 50% 50%, rgba(20,24,32,0.32) 0%, rgba(20,24,32,0.16) 45%, rgba(20,24,32,0) 72%)",
         }}
       />
-      {prev && fade < 1 && layer(prev, 1 - fade, 0.98 + 0.02 * (1 - fade))}
-      {layer(cur, fade, prev ? bounce(since) : 1)}
+      {prev && fade < 1 && layer(prev, 1 - fade, 1)}
+      {layer(cur, fade, 1)}
     </div>
   );
 };

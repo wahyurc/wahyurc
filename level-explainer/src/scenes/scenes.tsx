@@ -29,7 +29,7 @@ const Tau: React.FC<{ t: number; side: "l" | "r"; keys: TK; half?: boolean }> = 
   const inner = (
     <TauSprite
       t={t} face={side === "r" ? "l" : "r"} cam={TAU_CAM} keys={keys}
-      pos={half ? [x * 1.05, -0.78, 0.45] : [x, 0, 0.45]} scale={half ? 1.12 : 0.86}
+      pos={half ? [x * 1.05, -0.3, 0.45] : [x, 0, 0.45]} scale={half ? 0.8 : 0.62}
     />
   );
   if (!half) return inner;

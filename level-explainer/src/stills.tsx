@@ -45,7 +45,7 @@ export const Cover: React.FC = () => (
     <div style={{ position: "absolute", left: 50, right: 50, top: 370, textAlign: "center", fontFamily: font, fontWeight: 900, fontSize: 112, lineHeight: 1.0, letterSpacing: -3, color: C.ink, textShadow: "0 6px 0 #fff" }}>
       Kamu stuck<br />di level <span style={{ color: C.orange }}>berapa?</span>
     </div>
-    <TauSprite t={0} talk={false} face="r" cam={{ pos: [0, 1.45, 6.0], look: [0, 1.3, 0], fov: 40 }} pos={[-0.95, 0, 0.45]} scale={0.86} keys={[[0, "penasaran"]]} />
+    <TauSprite t={0} talk={false} face="r" cam={{ pos: [0, 1.45, 6.0], look: [0, 1.3, 0], fov: 40 }} pos={[-0.95, 0, 0.45]} scale={0.68} keys={[[0, "penasaran"]]} />
     <div style={{ position: "absolute", left: 0, right: 0, top: 1630, textAlign: "center" }}>
       <span style={{ display: "inline-block", padding: "18px 34px", borderRadius: 28, background: C.ink, color: "#fff", fontFamily: font, fontWeight: 900, fontSize: 48 }}>
         Kebanyakan orang berhenti di <span style={{ color: C.orangeL }}>level 3</span>
