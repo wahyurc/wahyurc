@@ -2,7 +2,7 @@
 - 👀 I’m interested in Networking and Programming
 - 🌱 I’m currently learning Electrical Engineering
 - 💞️ I’m looking to collaborate on Facebook (fb.com/wahyu_elektro)
-- 📫 You can reach me on email wahyu--it@live.com 
+- 📫 You can reach me on email *********
 
 <!---
 wahyurc/wahyurc is a ✨ special ✨ repository because its `README.md` (this file) appears on your GitHub profile.
