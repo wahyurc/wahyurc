@@ -1,0 +1,19 @@
+#pragma once
+#include "sdf.hpp"
+#define GL_GLEXT_PROTOTYPES
+#include <GL/gl.h>
+#include <GL/glext.h>
+#include <EGL/egl.h>
+#include <EGL/eglext.h>
+#include <glm/gtc/type_ptr.hpp>
+#include "shaders.hpp"
+inline float sqr(float x) { return x * x; }
+struct Tile { int o, n; vec3 c; float r; };
+struct Mesh { GLuint vao = 0, vb = 0, eb = 0; int n = 0;  std::vector<Tile> tl; };
+inline Mesh upload(const MeshData &d, GLenum us = GL_STATIC_DRAW) { Mesh m; if (d.i.empty()) return m; glGenVertexArrays(1, &m.vao); glBindVertexArray(m.vao); glGenBuffers(1, &m.vb); glBindBuffer(GL_ARRAY_BUFFER, m.vb); glBufferData(GL_ARRAY_BUFFER, d.v.size() * sizeof(Vtx), d.v.data(), us); glGenBuffers(1, &m.eb); glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m.eb); glBufferData(GL_ELEMENT_ARRAY_BUFFER, d.i.size() * 4, d.i.data(), GL_STATIC_DRAW); int sz[6] = {3, 3, 3, 2, 4, 4}; size_t o = 0; for (int k = 0; k < 6; k++) { glEnableVertexAttribArray(k); glVertexAttribPointer(k, sz[k], GL_FLOAT, 0, sizeof(Vtx), (void *)o); o += sz[k] * 4; } m.n = d.i.size(); return m; }
+struct Prog { GLuint id = 0; std::map<std::string, GLint> c; GLint u(const char *n) { auto it = c.find(n); if (it != c.end()) return it->second; return c[n] = glGetUniformLocation(id, n); }
+  void f(const char *n, float x) { glUniform1f(u(n), x); } void i(const char *n, int x) { glUniform1i(u(n), x); } void v2(const char *n, vec2 x) { glUniform2fv(u(n), 1, value_ptr(x)); } void v3(const char *n, vec3 x) { glUniform3fv(u(n), 1, value_ptr(x)); } void v4(const char *n, vec4 x) { glUniform4fv(u(n), 1, value_ptr(x)); } void m4(const char *n, const mat4 &x) { glUniformMatrix4fv(u(n), 1, 0, value_ptr(x)); } void use() { glUseProgram(id); } };
+inline Prog mkProg(const std::string &v, const std::string &f, const char *nm) { Prog P; P.id = glCreateProgram(); for (int k = 0; k < 2; k++) { GLuint s = glCreateShader(k ? GL_FRAGMENT_SHADER : GL_VERTEX_SHADER); std::string src = k ? f : v; const char *p = src.c_str(); glShaderSource(s, 1, &p, 0); glCompileShader(s); int ok; glGetShaderiv(s, GL_COMPILE_STATUS, &ok); if (!ok) { char b[4000]; glGetShaderInfoLog(s, 4000, 0, b); fprintf(stderr, "SHADER %s %d: %s\n", nm, k, b); exit(1); } glAttachShader(P.id, s); } glLinkProgram(P.id); int ok; glGetProgramiv(P.id, GL_LINK_STATUS, &ok); if (!ok) { char b[4000]; glGetProgramInfoLog(P.id, 4000, 0, b); fprintf(stderr, "LINK %s: %s\n", nm, b); exit(1); } return P; }
+inline void initGL() { auto gp = (PFNEGLGETPLATFORMDISPLAYEXTPROC)eglGetProcAddress("eglGetPlatformDisplayEXT"); EGLDisplay d = gp(EGL_PLATFORM_SURFACELESS_MESA, EGL_DEFAULT_DISPLAY, 0); if (!eglInitialize(d, 0, 0)) { fprintf(stderr, "egl fail\n"); exit(1); } eglBindAPI(EGL_OPENGL_API); EGLint ca[] = {EGL_RENDERABLE_TYPE, EGL_OPENGL_BIT, EGL_NONE}; EGLConfig cf; EGLint n; eglChooseConfig(d, ca, &cf, 1, &n); EGLint xa[] = {EGL_CONTEXT_MAJOR_VERSION, 4, EGL_CONTEXT_MINOR_VERSION, 5, EGL_CONTEXT_OPENGL_PROFILE_MASK, EGL_CONTEXT_OPENGL_CORE_PROFILE_BIT, EGL_NONE}; EGLContext x = eglCreateContext(d, n ? cf : EGL_NO_CONFIG_KHR, EGL_NO_CONTEXT, xa); if (!x || !eglMakeCurrent(d, EGL_NO_SURFACE, EGL_NO_SURFACE, x)) { fprintf(stderr, "ctx fail %x\n", eglGetError()); exit(1); } }
+struct Tex { GLuint t = 0, f = 0; int w, h; };
+inline Tex mkTex(int w, int h, GLenum fmt) { Tex T; T.w = w; T.h = h; glGenTextures(1, &T.t); glBindTexture(GL_TEXTURE_2D, T.t); glTexStorage2D(GL_TEXTURE_2D, 1, fmt, w, h); for (auto p : {GL_TEXTURE_MIN_FILTER, GL_TEXTURE_MAG_FILTER}) glTexParameteri(GL_TEXTURE_2D, p, GL_LINEAR); for (auto p : {GL_TEXTURE_WRAP_S, GL_TEXTURE_WRAP_T}) glTexParameteri(GL_TEXTURE_2D, p, GL_CLAMP_TO_EDGE); glGenFramebuffers(1, &T.f); glBindFramebuffer(GL_FRAMEBUFFER, T.f); glFramebufferTexture2D(GL_FRAMEBUFFER, fmt == GL_DEPTH_COMPONENT32F ? GL_DEPTH_ATTACHMENT : GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, T.t, 0); return T; }
