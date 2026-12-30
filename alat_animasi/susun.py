@@ -113,7 +113,7 @@ def overlay(c,t,A):
         tag(c,n,11.2,16.1,"HAWU MEHARA",(an[5][0],an[5][1]-150,an[5][2]))
     title(c,n,8.5,11.2,"KELABBA MAJA",290,112,"Pulau Sabu, NTT")
     for a,b,s,g in((17.4,18.2,"MERAH",[(255,150,120),(215,50,30)]),(18.3,19.4,"PUTIH",[(255,255,255),(225,215,200)]),(19.5,20.6,"COKELAT",[(240,185,130),(160,95,50)]),(20.7,21.9,"UNGU",[(240,180,225),(165,80,140)])): title(c,n,a,b,s,330,128,k='Tebal',grad=g)
-    title(c,n,24.35,26.55,"GRAND CANYON",230,98,"dari Nusa Tenggara Timur")
+    title(c,n,24.35,26.55,"GRAND CANYON",205,98,"dari Nusa Tenggara Timur")
     hy=min(hd-34,240) if hd<3000 else 240
     title(c,n,30.5,32.65,"KELABBA = TANAH ABU",hy,60,k='Tebal'); title(c,n,33.4,34.9,"MAJA = NAMA DEWA",hy,60,k='Tebal')
     title(c,n,36.7,38.15,"VERSI LAIN: BATU PUTIH",240,64,k='Tebal')
