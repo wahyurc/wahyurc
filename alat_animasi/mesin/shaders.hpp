@@ -63,7 +63,7 @@ void main(){ vec3 N=normalize(wn),V=normalize(uEye-wp); if(!gl_FrontFacing&&uKin
  else if(m==22){ al=ibase(pal[2]*1.05,pal[3],vec2(q.x*2.2+q.z*2.,(q.x+q.y)*1.4)); bump=1.2; gl=.004; bp=q*vec3(20.,8.,20.); }
  else if(m==23){ al=pal[7]*(.94+.06*sin(q.x*700.)); bump=2.; gl=.005; bp=q*vec3(14.,6.,14.); }
  else if(m==24){ al=vec3(.09,.05,.03); gl=.1; }
- else if(m==6){ gSt=1.-smoothstep(.45,.80,N.y); al=strata(wp); bump=3.4*gSt; bp=wp*vec3(2.3,.16,2.3); float fl=smoothstep(.70,.93,N.y); if(fl>0.){ vec3 sand=mix(vec3(.33,.155,.095),vec3(.46,.28,.185),fbm(wp*.7)); al=mix(al,sand*(.80+.35*vn(wp*9.)),fl*.88); } gl=.03*uWet+.015; ro=mix(.8,.3,uWet); al*=1.-.35*uWet; 
+ else if(m==6){ gSt=1.-smoothstep(.45,.80,N.y); al=strata(wp); bump=3.4*gSt; bp=wp*vec3(2.3,.16,2.3); float fl=smoothstep(.70,.93,N.y); if(fl>0.){ vec3 sand=mix(vec3(.33,.155,.095),vec3(.46,.28,.185),fbm(wp*.7)); al=mix(al,sand*(.80+.35*vn(wp*9.)),fl*.88); } gl=.004*uWet+.015; ro=mix(.8,.5,uWet); al*=1.-.35*uWet; 
    float gr=smoothstep(.62,.72,fb2(wp*.35))*fl; al=mix(al,vec3(.33,.29,.12)*(.7+.6*vn(wp*22.)),gr*.55); bp=mix(bp,wp*3.7,fl); }
  else if(m==7){ al=vec3(.23,.125,.062)*(.6+.8*vn(q*vec3(26.,3.,26.))); bump=1.2; bp=q*vec3(30.,4.,30.); }
  else if(m==8){ al=vec3(.42,.31,.165)*(.45+.95*vn(q*vec3(46.,7.,46.))); bump=3.; bp=q*vec3(40.,6.,40.); }
