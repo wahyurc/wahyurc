@@ -1,0 +1,3 @@
+#!/bin/bash
+# campur.sh VIDEO VO MUSIC SFX OUT : ducked music + SFX + VO (VO starts at 1 s), 150 s
+ffmpeg -v error -y -i "$1" -i "$2" -i "$3" -i "$4" -filter_complex "[1:a]adelay=1000|1000,aresample=48000,aformat=channel_layouts=stereo,apad,asplit=2[vo][sc];[2:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.6,afade=t=in:d=1.5,afade=t=out:st=146.5:d=3.4[mu];[mu][sc]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=400[duck];[3:a]aresample=48000,volume=0.55[fx];[vo][duck][fx]amix=inputs=3:duration=shortest,volume=3,alimiter=limit=0.8:level=0,atrim=0:150[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -t 150 -movflags +faststart "$5"
