@@ -109,7 +109,7 @@ def overlay(c,t,A):
     n=t-1; an=A[3:24].reshape(7,3); BOX.clear(); hd=float(A[2]); sc=int(A[0])
     title(c,n,4.7,7.2,"LEMBAH SANG DEWA?",300,86)
     if sc==1:
-        for i,s in enumerate(("SABU","RAIJUA","SUMBA","FLORES","TIMOR")): place(c,s,an[i],U(n,8.0,8.4)*(U(n,13.6,13.2) if i==0 else U(n,11.0,10.7)),46 if i<2 else 40)
+        for i,s in enumerate(("SABU","RAIJUA","SUMBA","FLORES","TIMOR")): place(c,s,an[i],U(n,8.0,8.4)*U(n,11.0,10.7),46 if i<2 else 40)
         tag(c,n,11.2,16.1,"HAWU MEHARA",(an[5][0],an[5][1]-150,an[5][2]))
     title(c,n,8.5,11.2,"KELABBA MAJA",290,112,"Pulau Sabu, NTT")
     for a,b,s,g in((17.4,18.2,"MERAH",[(255,150,120),(215,50,30)]),(18.3,19.4,"PUTIH",[(255,255,255),(225,215,200)]),(19.5,20.6,"COKELAT",[(240,185,130),(160,95,50)]),(20.7,21.9,"UNGU",[(240,180,225),(165,80,140)])): title(c,n,a,b,s,330,128,k='Tebal',grad=g)
